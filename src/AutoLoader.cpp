@@ -1,0 +1,495 @@
+#include "AutoLoader.h"
+#include "Ballistics.h"
+#include "Config.h"
+#include "Forms.h"
+#include "Perks.h"
+#include "Trigger.h"
+#include "V4Weapons.h"
+
+namespace Gunslinger
+{
+	namespace
+	{
+		struct AutoFeedState
+		{
+			std::mutex                            mutex;
+			RE::AttackBlockHandler*               abHandler{ nullptr };
+
+			// Physical-hold auto-loader state (11 auto-loader weapons only)
+			bool                                  triggerHeld{ false };
+			bool                                  autoActive{ false };
+			bool                                  feeding{ false };
+			bool                                  firedAny{ false };
+			const AutoLoaderConfig*               activeCfg{ nullptr };
+			float                                 timer{ 0.0f };
+			std::int32_t                          roundsLeft{ 0 };
+			std::chrono::steady_clock::time_point autoArmedAt{};
+
+			bool                                  suppressedQuickShot{ false };
+			const RE::TESObjectWEAP*              lastEquippedAuto{ nullptr };
+			std::uint32_t                         logCount{ 0 };
+		};
+
+		AutoFeedState g_feed;
+
+		float ElapsedSec(std::chrono::steady_clock::time_point a_then, std::chrono::steady_clock::time_point a_now)
+		{
+			if (a_then.time_since_epoch().count() == 0) {
+				return 999.0f;
+			}
+			return std::chrono::duration<float>(a_now - a_then).count();
+		}
+
+		void ClearHeldRight(RE::AttackBlockHandler* a_ab)
+		{
+			if (!a_ab) {
+				return;
+			}
+#ifdef ENABLE_SKYRIM_AE
+			auto& rd = a_ab->GetRuntimeData();
+#else
+			auto& rd = *a_ab;
+#endif
+			rd.heldRight = false;
+			if (!rd.heldLeft) {
+				a_ab->SetHeldStateActive(false);
+			}
+		}
+
+		bool IsGameplayBlockedByUI()
+		{
+			auto* ui = RE::UI::GetSingleton();
+			if (!ui) {
+				return false;
+			}
+			return ui->GameIsPaused() ||
+				ui->IsApplicationMenuOpen() ||
+				ui->IsItemMenuOpen() ||
+				ui->IsModalMenuOpen();
+		}
+
+		bool CanFireCrossbowNow(RE::PlayerCharacter* a_pl)
+		{
+			if (!a_pl || a_pl->IsDead() || IsGameplayBlockedByUI()) {
+				return false;
+			}
+			auto* st = a_pl->AsActorState();
+			if (!st || !st->IsWeaponDrawn() || st->IsSprinting() || st->IsStaggered() || st->IsSwimming()) {
+				return false;
+			}
+			if (a_pl->IsOnMount() || a_pl->IsInKillMove()) {
+				return false;
+			}
+			return true;
+		}
+
+		void PlaySound(RE::BGSSoundDescriptorForm* a_sound)
+		{
+			if (!a_sound) {
+				return;
+			}
+			if (auto* am = RE::BSAudioManager::GetSingleton()) {
+				am->Play(a_sound);
+			}
+		}
+
+		void QueueAttackStop()
+		{
+			if (auto* tasks = SKSE::GetTaskInterface()) {
+				tasks->AddTask([]() {
+					if (auto* p = RE::PlayerCharacter::GetSingleton(); p && !p->IsDead()) {
+						p->NotifyAnimationGraph("attackStop");
+					}
+				});
+			}
+		}
+
+		bool FireAutoRound(RE::PlayerCharacter* a_pl, RE::TESObjectWEAP* a_weap)
+		{
+			if (!a_pl || !a_weap || a_pl->IsDead()) {
+				return false;
+			}
+
+			const auto&  f = Forms::Get();
+			auto*        ammo = a_pl->GetCurrentAmmo();
+			auto         countAmmo = [&](RE::TESAmmo* a_check) -> std::int32_t {
+				if (!a_check) return 0;
+				const auto inv = a_pl->GetInventory([a_check](const RE::TESBoundObject& a_obj) {
+					return &a_obj == a_check;
+				});
+				if (auto it = inv.find(a_check); it != inv.end()) {
+					return it->second.first;
+				}
+				return 0;
+			};
+
+			// If no ammo or wrong ammo type is equipped (e.g. Alchemist's Maw needs Alchemical Fuel Canister),
+			// try to auto-switch to a valid carried ammo before dry-firing.
+			std::int32_t carried = countAmmo(ammo);
+			if (!ammo || carried <= 0 || !f.IsAmmoValidForWeapon(a_weap, ammo)) {
+				RE::TESAmmo* fallback = nullptr;
+				const auto   allAmmo = a_pl->GetInventory([](const RE::TESBoundObject& a_obj) {
+					return a_obj.GetFormType() == RE::FormType::Ammo;
+				});
+				for (const auto& [obj, data] : allAmmo) {
+					if (data.first <= 0) continue;
+					auto* cand = obj->As<RE::TESAmmo>();
+					if (cand && f.IsAmmoValidForWeapon(a_weap, cand)) {
+						fallback = cand;
+						carried = data.first;
+						break;
+					}
+				}
+				if (fallback) {
+					ammo = fallback;
+					if (auto* em = RE::ActorEquipManager::GetSingleton()) {
+						em->EquipObject(a_pl, ammo);
+					}
+				} else if (a_weap == f.weapAlchemistsMaw) {
+					PlaySound(a_weap->attackFailSound);
+					RE::SendHUDMessage::ShowHUDMessage("Alchemist's Maw requires Alchemical Fuel Canisters!");
+					return false;
+				}
+			}
+
+			if (!ammo || !ammo->GetRuntimeData().data.projectile || carried <= 0) {
+				PlaySound(a_weap->attackFailSound);
+				return false;
+			}
+
+			RE::NiPoint3 origin = a_pl->GetPosition();
+			origin.z += a_pl->IsSneaking() ? 75.0f : 115.0f;
+			if (auto* root3d = a_pl->GetCurrent3D()) {
+				if (auto* fireNode = a_weap->GetFireNode(root3d)) {
+					origin = fireNode->world.translate;
+				} else if (auto* proc = a_pl->GetActorRuntimeData().currentProcess) {
+					if (auto* node = proc->GetMagicNode(a_pl->GetBiped2())) {
+						origin = node->world.translate;
+					}
+				}
+			}
+
+			// Projectile::Launch MinHook in Ballistics automatically enforces exact crosshair aim,
+			// spawns shotgun pellets (e.g. Starkwedder), and applies camera kick.
+			RE::Projectile::ProjectileRot angles{ a_pl->GetAimAngle(), a_pl->GetAimHeading() };
+			RE::ProjectileHandle          handle{};
+			RE::Projectile::LaunchArrow(&handle, a_pl, ammo, a_weap, origin, angles);
+
+			if (a_weap == f.weapAlchemistsMaw) {
+				static std::atomic<std::uint32_t> s_mawBursts{ 0 };
+				const std::uint32_t               n = s_mawBursts.fetch_add(1);
+				if ((n % 3) == 0) {
+					a_pl->RemoveItem(ammo, 1, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
+				}
+				if ((n % 2) == 0) {
+					PlaySound(a_weap->attackSound);
+				}
+			} else {
+				a_pl->RemoveItem(ammo, 1, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
+				PlaySound(a_weap->attackSound);
+			}
+			Perks::OnShotFired(a_weap, false);
+			return true;
+		}
+
+		class AnimEventSink final : public RE::BSTEventSink<RE::BSAnimationGraphEvent>
+		{
+		public:
+			static AnimEventSink* GetSingleton()
+			{
+				static AnimEventSink instance;
+				return &instance;
+			}
+
+			RE::BSEventNotifyControl ProcessEvent(const RE::BSAnimationGraphEvent* a_event, RE::BSTEventSource<RE::BSAnimationGraphEvent>*) override
+			{
+				if (!a_event) {
+					return RE::BSEventNotifyControl::kContinue;
+				}
+				const std::string_view tag = a_event->tag.data() ? a_event->tag.data() : "";
+				Trigger::OnAnimEvent(tag);
+				if (tag == "FootLeft" || tag == "FootRight" || tag == "JumpUp") {
+					Perks::OnPlayerMoved();
+					return RE::BSEventNotifyControl::kContinue;
+				}
+				if (tag == "weaponDraw") {
+					Perks::OnWeaponDraw();
+					return RE::BSEventNotifyControl::kContinue;
+				}
+
+				auto* pl = RE::PlayerCharacter::GetSingleton();
+				if (!pl) {
+					return RE::BSEventNotifyControl::kContinue;
+				}
+
+				const bool isLeftSpell = (tag == "MLh_SpellFire_Event");
+				const bool isRightSpell = (tag == "MRh_SpellFire_Event");
+				const bool isArrow = (tag == "arrowRelease");
+
+				if (isLeftSpell || isRightSpell || isArrow) {
+					auto* eq = pl->GetEquippedObject(isLeftSpell);
+					auto* weap = eq ? eq->As<RE::TESObjectWEAP>() : nullptr;
+					if (!weap) {
+						eq = pl->GetEquippedObject(!isLeftSpell);
+						weap = eq ? eq->As<RE::TESObjectWEAP>() : nullptr;
+					}
+					if (weap && Forms::Get().IsGunslingerGun(weap)) {
+						Perks::OnShotFired(weap, isLeftSpell);
+					}
+				}
+
+				if (tag == "weaponSheathe" || tag == "staggerStart" || tag == "SprintStart") {
+					RE::BGSSoundDescriptorForm* windDown = nullptr;
+					{
+						std::scoped_lock lk(g_feed.mutex);
+						if (g_feed.feeding && g_feed.activeCfg) {
+							windDown = g_feed.activeCfg->windDownSound;
+						}
+						g_feed.feeding = false;
+						g_feed.triggerHeld = false;
+						g_feed.autoActive = false;
+						g_feed.firedAny = false;
+						ClearHeldRight(g_feed.abHandler);
+					}
+					PlaySound(windDown);
+				}
+
+				return RE::BSEventNotifyControl::kContinue;
+			}
+		};
+
+		struct PlayerUpdateHook
+		{
+			static void Thunk(RE::Actor* a_this, float a_delta)
+			{
+				func(a_this, a_delta);
+
+				const auto& cfg = Settings::Get();
+				const auto& f = Forms::Get();
+				auto*       pl = RE::PlayerCharacter::GetSingleton();
+				if (!pl || a_this != pl || !f.loaded) {
+					return;
+				}
+				Trigger::Update(pl);
+				V4Weapons::Update(pl, a_delta);
+
+				if (!cfg.bEnableNativeAutoLoaders) {
+					return;
+				}
+
+				// QuickShot suppression while holding an auto-loader weapon
+				auto*       eq = pl->GetEquippedObject(false);
+				auto*       weap = eq ? eq->As<RE::TESObjectWEAP>() : nullptr;
+				const auto* autoCfg = f.FindAutoLoader(weap);
+
+				if (autoCfg && !g_feed.suppressedQuickShot && f.pkVanillaQuickShot && pl->HasPerk(f.pkVanillaQuickShot)) {
+					g_feed.suppressedQuickShot = true;
+					g_feed.lastEquippedAuto = weap;
+					pl->RemovePerk(f.pkVanillaQuickShot);
+					pl->SetGraphVariableBool("bperkquickdraw", false);
+				} else if (!autoCfg && g_feed.suppressedQuickShot) {
+					g_feed.suppressedQuickShot = false;
+					g_feed.lastEquippedAuto = nullptr;
+					if (f.pkVanillaQuickShot) {
+						pl->AddPerk(f.pkVanillaQuickShot);
+						pl->SetGraphVariableBool("bperkquickdraw", true);
+					}
+				}
+
+				const auto                  now = std::chrono::steady_clock::now();
+				RE::TESObjectWEAP*          fireWeap = nullptr;
+				RE::BGSSoundDescriptorForm* stopWindDown = nullptr;
+				bool                        stopAutoAnim = false;
+				{
+					std::scoped_lock lk(g_feed.mutex);
+					if (g_feed.autoActive) {
+						const bool stillValid = g_feed.triggerHeld &&
+							autoCfg && g_feed.activeCfg == autoCfg &&
+							CanFireCrossbowNow(pl);
+						if (!stillValid) {
+							if (g_feed.feeding && g_feed.activeCfg) {
+								stopWindDown = g_feed.activeCfg->windDownSound;
+							}
+							if (g_feed.firedAny) {
+								stopAutoAnim = true;
+							}
+							g_feed.feeding = false;
+							g_feed.triggerHeld = false;
+							g_feed.autoActive = false;
+							g_feed.firedAny = false;
+						} else {
+							// Begin feeding once weapon has finished its ~0.20s aim raise while LMB is physically held
+							if (!g_feed.feeding) {
+								const bool drawn = (pl->AsActorState()->GetAttackState() == RE::ATTACK_STATE_ENUM::kBowDrawn);
+								if (drawn || ElapsedSec(g_feed.autoArmedAt, now) >= 0.22f) {
+									g_feed.feeding = true;
+									g_feed.timer = 0.0f;
+								}
+							}
+							if (g_feed.feeding) {
+								g_feed.timer -= a_delta;
+								if (g_feed.timer <= 0.0f) {
+									if (g_feed.roundsLeft > 0) {
+										float nextInterval = autoCfg->interval;
+										bool  allowFire = true;
+										if (autoCfg->weapon == f.weapEmbermill) {
+											allowFire = V4Weapons::OnEmbermillPreFire(pl, nextInterval);
+										}
+										if (allowFire) {
+											g_feed.roundsLeft -= 1;
+											g_feed.timer = nextInterval;
+											g_feed.firedAny = true;
+											fireWeap = autoCfg->weapon;
+										} else {
+											g_feed.feeding = false;
+											stopAutoAnim = true;
+										}
+									} else {
+										if (g_feed.activeCfg) {
+											stopWindDown = g_feed.activeCfg->windDownSound;
+										}
+										g_feed.feeding = false;
+										stopAutoAnim = true;
+									}
+								}
+							}
+						}
+					}
+				}
+
+				PlaySound(stopWindDown);
+				if (stopAutoAnim) {
+					pl->NotifyAnimationGraph("attackStop");
+				}
+				if (fireWeap) {
+					if (!FireAutoRound(pl, fireWeap)) {
+						RE::BGSSoundDescriptorForm* dryWindDown = nullptr;
+						{
+							std::scoped_lock lk(g_feed.mutex);
+							if (g_feed.feeding && g_feed.activeCfg) {
+								dryWindDown = g_feed.activeCfg->windDownSound;
+							}
+							g_feed.feeding = false;
+						}
+						PlaySound(dryWindDown);
+						pl->NotifyAnimationGraph("attackStop");
+					}
+				}
+			}
+
+			static inline REL::Relocation<decltype(Thunk)> func;
+		};
+	}
+
+	void AutoLoader::Install()
+	{
+		const std::size_t               updateSlot = REL::Module::IsVR() ? 0x0AF : 0x0AD;
+		REL::Relocation<std::uintptr_t> playerVT{ RE::VTABLE_PlayerCharacter[0] };
+		PlayerUpdateHook::func = playerVT.write_vfunc(updateSlot, PlayerUpdateHook::Thunk);
+
+		logger::info("Installed AutoLoader hook (PlayerCharacter::Update).");
+	}
+
+	void AutoLoader::RegisterPlayerSink()
+	{
+		if (auto* pl = RE::PlayerCharacter::GetSingleton()) {
+			pl->RemoveAnimationGraphEventSink(AnimEventSink::GetSingleton());
+			pl->AddAnimationGraphEventSink(AnimEventSink::GetSingleton());
+		}
+	}
+
+	void AutoLoader::ResetState()
+	{
+		std::scoped_lock lk(g_feed.mutex);
+		g_feed.abHandler = nullptr;
+		g_feed.triggerHeld = false;
+		g_feed.autoActive = false;
+		g_feed.feeding = false;
+		g_feed.firedAny = false;
+		g_feed.activeCfg = nullptr;
+		g_feed.roundsLeft = 0;
+		g_feed.timer = 0.0f;
+		g_feed.autoArmedAt = {};
+		g_feed.suppressedQuickShot = false;
+		g_feed.lastEquippedAuto = nullptr;
+		g_feed.logCount = 0;
+	}
+
+	bool AutoLoader::OnRightAttackButton(RE::AttackBlockHandler* a_handler, RE::PlayerCharacter* a_player, bool a_isDown)
+	{
+		const auto now = std::chrono::steady_clock::now();
+
+		if (!a_isDown) {
+			bool                        swallow = false;
+			bool                        sendStop = false;
+			RE::BGSSoundDescriptorForm* windDown = nullptr;
+			{
+				std::scoped_lock lk(g_feed.mutex);
+				g_feed.triggerHeld = false;
+				if (g_feed.autoActive) {
+					if (g_feed.feeding && g_feed.activeCfg) {
+						windDown = g_feed.activeCfg->windDownSound;
+					}
+					const bool alreadyFired = g_feed.firedAny;
+					g_feed.autoActive = false;
+					g_feed.feeding = false;
+					g_feed.firedAny = false;
+					if (alreadyFired) {
+						// Stop cleanly after auto-feed burst without triggering an extra vanilla release/reload
+						ClearHeldRight(a_handler);
+						swallow = true;
+						sendStop = true;
+					}
+					// If released before 0.22s (quick single tap), let native release fire 1 clean shot!
+				}
+			}
+			PlaySound(windDown);
+			if (sendStop) {
+				QueueAttackStop();
+			}
+			return swallow;
+		}
+
+		// Non-auto-loader Family B crossbows keep 100% native hold-to-aim and release-to-fire.
+		const auto& f = Forms::Get();
+		const auto& cfg = Settings::Get();
+		if (!f.loaded || !cfg.bEnableNativeAutoLoaders || !CanFireCrossbowNow(a_player)) {
+			return false;
+		}
+
+		auto* eq = a_player->GetEquippedObject(false);
+		auto* weap = eq ? eq->As<RE::TESObjectWEAP>() : nullptr;
+		if (!weap || !weap->IsCrossbow()) {
+			return false;
+		}
+
+		const auto* autoCfg = f.FindAutoLoader(weap);
+		if (!autoCfg) {
+			return false;
+		}
+
+		bool shouldLog = false;
+		{
+			std::scoped_lock lk(g_feed.mutex);
+			g_feed.abHandler = a_handler;
+			g_feed.triggerHeld = true;
+			g_feed.autoActive = true;
+			g_feed.feeding = false;
+			g_feed.firedAny = false;
+			g_feed.activeCfg = autoCfg;
+			g_feed.roundsLeft = autoCfg->roundsPerFeed;
+			g_feed.timer = 0.0f;
+			g_feed.autoArmedAt = now;
+			if (g_feed.logCount < 25) {
+				++g_feed.logCount;
+				shouldLog = true;
+			}
+		}
+		if (shouldLog) {
+			logger::info("[AutoLoader] IsDown auto weap='{}' (0x{:08X}) interval={:.2f}",
+				weap->GetName(), weap->GetFormID(), autoCfg->interval);
+		}
+		// Pass IsDown through so the character raises into crossbow_aim.hkx naturally
+		return false;
+	}
+}
