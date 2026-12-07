@@ -63,7 +63,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 	SetupLog();
 	SKSE::Init(a_skse);
 
-	logger::info("Gunslinger v4.0.0 loading...");
+	logger::info("Gunslinger v4.0.1 loading...");
 
 	if (auto* messaging = SKSE::GetMessagingInterface()) {
 		messaging->RegisterListener(OnSKSEMessage);

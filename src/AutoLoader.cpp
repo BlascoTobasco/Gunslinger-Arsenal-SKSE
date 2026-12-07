@@ -159,21 +159,29 @@ namespace Gunslinger
 
 			RE::NiPoint3 origin = a_pl->GetPosition();
 			origin.z += a_pl->IsSneaking() ? 75.0f : 115.0f;
-			if (auto* root3d = a_pl->GetCurrent3D()) {
-				if (auto* fireNode = a_weap->GetFireNode(root3d)) {
-					origin = fireNode->world.translate;
-				} else if (auto* proc = a_pl->GetActorRuntimeData().currentProcess) {
-					if (auto* node = proc->GetMagicNode(a_pl->GetBiped2())) {
-						origin = node->world.translate;
-					}
+			RE::NiAVObject* fireNode = nullptr;
+			if (auto* proc = a_pl->GetActorRuntimeData().currentProcess) {
+				const auto& biped = a_pl->GetBiped2();
+				fireNode = a_weap->IsCrossbow() ? proc->GetMagicNode(biped) : proc->GetWeaponNode(biped);
+			}
+			if (!fireNode) {
+				if (auto* root3d = a_pl->GetCurrent3D()) {
+					fireNode = a_weap->GetFireNode(root3d);
 				}
 			}
 
-			// Projectile::Launch MinHook in Ballistics automatically enforces exact crosshair aim,
-			// spawns shotgun pellets (e.g. Starkwedder), and applies camera kick.
+			// Use Skyrim's native Actor::Unk_A0 aim calculation + autoAim=true + power=1.0f so
+			// auto-loaders natively honor vanilla 1P/3P crosshair convergence, SmoothCam, and TDM Target Lock.
 			RE::Projectile::ProjectileRot angles{ a_pl->GetAimAngle(), a_pl->GetAimHeading() };
-			RE::ProjectileHandle          handle{};
-			RE::Projectile::LaunchArrow(&handle, a_pl, ammo, a_weap, origin, angles);
+			if (fireNode) {
+				origin = fireNode->world.translate;
+				a_pl->Unk_A0(fireNode, angles.x, angles.z, origin);
+			}
+			RE::Projectile::LaunchData ld(a_pl, origin, angles, ammo, a_weap);
+			ld.autoAim = true;
+			ld.power = 1.0f;
+			RE::ProjectileHandle handle{};
+			RE::Projectile::Launch(&handle, ld);
 
 			if (a_weap == f.weapAlchemistsMaw) {
 				static std::atomic<std::uint32_t> s_mawBursts{ 0 };
@@ -272,6 +280,9 @@ namespace Gunslinger
 				}
 				Trigger::Update(pl);
 				V4Weapons::Update(pl, a_delta);
+				if (cfg.bCrosshairAimCorrection) {
+					Ballistics::UpdateCrosshairScreenPos(pl);
+				}
 
 				if (!cfg.bEnableNativeAutoLoaders) {
 					return;

@@ -5,7 +5,7 @@ namespace Gunslinger
 	struct Settings
 	{
 		// [Ballistics]
-		bool bCrosshairAimCorrection{ true };
+		bool bCrosshairAimCorrection{ false };
 		bool bMultiBarrelVolley{ true };
 		bool bAutoEquipValidAmmo{ true };
 		bool bAmmoMismatchPenalty{ true };

@@ -2,6 +2,7 @@
 #include "Config.h"
 #include "Forms.h"
 #include "Perks.h"
+#include "TrueDirectionalMovementAPI.h"
 #include "V4Weapons.h"
 
 #include <MinHook.h>
@@ -11,7 +12,8 @@ namespace Gunslinger
 	namespace
 	{
 		using Launch_t = RE::ProjectileHandle* (*)(RE::ProjectileHandle* a_result, RE::Projectile::LaunchData& a_data);
-		Launch_t g_origLaunch{ nullptr };
+		Launch_t          g_origLaunch{ nullptr };
+		TDM_API::IVTDM1*  g_tdmApi{ nullptr };
 
 		struct DesiredTrajectory
 		{
@@ -20,26 +22,128 @@ namespace Gunslinger
 			float        angleX{ 0.0f };
 			float        angleZ{ 0.0f };
 			bool         zeroGrav{ true };
-			bool         isPrimary{ false };
+			bool         tdmLocked{ false };
+			bool enforce{ false };
+			bool isPrimary{ false };
 			std::uint8_t ticks{ 0 };
-			bool         loggedImpact{ false };
+			bool loggedImpact{ false };
 		};
 
 		std::mutex                                        g_trajMutex;
 		std::unordered_map<RE::FormID, DesiredTrajectory> g_desiredTraj;
-		std::uint32_t                                     g_shotLogCount{ 0 };
+		std::uint32_t                                     g_tdmLogCount{ 0 };
+		std::uint32_t                                     g_freeLogCount{ 0 };
+		std::atomic<float>                                g_crosshairNormX{ 0.5f };
+		std::atomic<float>                                g_crosshairNormY{ 0.5f };
+		std::atomic<float>                                g_crosshairRawX{ 0.0f };
+		std::atomic<float>                                g_crosshairRawY{ 0.0f };
+		std::atomic<float>                                g_crosshairRectL{ 0.0f };
+		std::atomic<float>                                g_crosshairRectT{ 0.0f };
+		std::atomic<float>                                g_crosshairRectR{ 0.0f };
+		std::atomic<float>                                g_crosshairRectB{ 0.0f };
+		std::atomic<int>                                  g_rayYMode{ 0 };  // 0=unprobed, 1=topIsZero, -1=bottomIsZero
 		thread_local bool                                 g_spawningExtra{ false };
 		thread_local RE::TESObjectREFR*                   g_lastPickRef{ nullptr };
+		thread_local int                                  g_lastPickLayer{ -1 };
 		thread_local RE::NiPoint3                         g_lastCamPos{};
+		thread_local bool                                 g_lastPulledOrigin{ false };
 
 		void RecordDesiredTrajectory(RE::FormID a_id, const RE::NiPoint3& a_origin, const RE::NiPoint3& a_aimPoint,
-			float a_angleX, float a_angleZ, bool a_zeroGrav, bool a_isPrimary)
+			float a_angleX, float a_angleZ, bool a_zeroGrav, bool a_tdmLocked, bool a_enforce, bool a_isPrimary)
 		{
 			std::scoped_lock lk(g_trajMutex);
 			if (g_desiredTraj.size() > 1024) {
 				g_desiredTraj.clear();
 			}
-			g_desiredTraj[a_id] = { a_origin, a_aimPoint, a_angleX, a_angleZ, a_zeroGrav, a_isPrimary, 0, false };
+			g_desiredTraj[a_id] = { a_origin, a_aimPoint, a_angleX, a_angleZ, a_zeroGrav, a_tdmLocked, a_enforce, a_isPrimary, 0, false };
+		}
+
+		bool IsSolidAimLayer(RE::COL_LAYER a_layer)
+		{
+			switch (a_layer) {
+			case RE::COL_LAYER::kStatic:
+			case RE::COL_LAYER::kAnimStatic:
+			case RE::COL_LAYER::kTransparent:
+			case RE::COL_LAYER::kClutter:
+			case RE::COL_LAYER::kWeapon:
+			case RE::COL_LAYER::kBiped:
+			case RE::COL_LAYER::kTrees:
+			case RE::COL_LAYER::kProps:
+			case RE::COL_LAYER::kTerrain:
+			case RE::COL_LAYER::kGround:
+			case RE::COL_LAYER::kDebrisLarge:
+			case RE::COL_LAYER::kTransparentSmall:
+			case RE::COL_LAYER::kTransparentSmallAnim:
+			case RE::COL_LAYER::kWard:
+			case RE::COL_LAYER::kStairHelper:
+			case RE::COL_LAYER::kDeadBip:
+			case RE::COL_LAYER::kBipedNoCC:
+				return true;
+			default:
+				return false;
+			}
+		}
+
+		bool IsSolidAimHit(const RE::hkpCollidable* a_col, RE::TESObjectREFR* a_hitRef, RE::PlayerCharacter* a_player)
+		{
+			if (!a_col) {
+				return false;
+			}
+			// Reject all Havok phantoms (e.g. hkpSimpleShapePhantom / NPC Senses NPCAura2.nif) and phase borders
+			if (a_col->broadPhaseHandle.type != static_cast<std::int8_t>(RE::hkpWorldObject::BroadPhaseType::kEntity)) {
+				return false;
+			}
+			const RE::COL_LAYER layer = a_col->GetCollisionLayer();
+			if (!IsSolidAimLayer(layer)) {
+				return false;
+			}
+			if (a_hitRef) {
+				if (a_hitRef == a_player) {
+					return false;
+				}
+				if (a_player) {
+					RE::NiPointer<RE::Actor> mount;
+					if (a_player->GetMount(mount) && mount.get() == a_hitRef) {
+						return false;
+					}
+				}
+				// Reject dynamically spawned 0xFFxxxxxx non-actor aura/trigger activators
+				if (!a_hitRef->As<RE::Actor>() &&
+					a_hitRef->GetBaseObject() &&
+					a_hitRef->GetBaseObject()->GetFormType() == RE::FormType::Activator &&
+					(a_hitRef->GetFormID() >> 24) == 0xFF) {
+					return false;
+				}
+			}
+			return true;
+		}
+
+		RE::NiPoint3 ResolveTargetLockPoint(RE::Actor* a_target)
+		{
+			if (auto* root3d = a_target->Get3D()) {
+				static constexpr const char* kTorsoBones[] = {
+					"NPC Spine2 [Spn2]",
+					"NPC Spine1 [Spn1]",
+					"NPC Spine [Spn0]",
+					"NPC Spine2",
+					"NPC Spine1",
+					"NPC COM [COM ]",
+					"Torso",
+					"Body"
+				};
+				for (const char* bone : kTorsoBones) {
+					if (auto* node = root3d->GetObjectByName(bone)) {
+						return node->world.translate;
+					}
+				}
+			}
+			const RE::NiPoint3 basePos = a_target->GetPosition();
+			const RE::NiPoint3 eyePos = a_target->GetLookingAtLocation();
+			const float        eyeDz = eyePos.z - basePos.z;
+			if (eyeDz > 15.0f && eyeDz < 400.0f) {
+				return { basePos.x, basePos.y, basePos.z + eyeDz * 0.72f };
+			}
+			return { basePos.x, basePos.y, basePos.z + 65.0f * a_target->GetScale() };
 		}
 
 		int GetVolleyExtraCount(const RE::TESObjectWEAP* a_weap, const Forms& a_f)
@@ -162,22 +266,22 @@ namespace Gunslinger
 			const float preAngZ = a_proj->data.angle.z * (180.0f / std::numbers::pi_v<float>);
 			const float preDist = rt.distanceMoved;
 
-			// Guard against Skyrim's unrotated +Y bounding-box advance between Launch and UpdateImpl t=1
-			// (e.g. GS_BulletTracer +168, GS_GorgonIceSpike +58.8, GS_Harpoon +32.3, GS_BallistaBolt +17.9).
 			bool snappedOrigin = false;
-			if (a_outTick == 1 && (prePos - a_outTraj.origin).Length() > 2.0f) {
-				a_proj->data.location = a_outTraj.origin;
-				rt.unk0A8.translate = a_outTraj.origin;
-				rt.distanceMoved = 0.0f;
-				if (auto* obj3d = a_proj->Get3D()) {
-					obj3d->local.translate = a_outTraj.origin;
-					obj3d->world.translate = a_outTraj.origin;
+			if (a_outTraj.enforce) {
+				// Guard against Skyrim's unrotated +Y bounding-box advance between Launch and UpdateImpl t=1
+				if (a_outTick == 1 && (prePos - a_outTraj.origin).Length() > 2.0f) {
+					a_proj->data.location = a_outTraj.origin;
+					rt.unk0A8.translate = a_outTraj.origin;
+					rt.distanceMoved = 0.0f;
+					if (auto* obj3d = a_proj->Get3D()) {
+						obj3d->local.translate = a_outTraj.origin;
+						obj3d->world.translate = a_outTraj.origin;
+					}
+					snappedOrigin = true;
 				}
-				snappedOrigin = true;
-			}
-
-			if (a_outTraj.zeroGrav || a_outTick == 1) {
-				EnforceVelocity(a_proj, a_outTraj.angleX, a_outTraj.angleZ, a_outTraj.zeroGrav);
+				if (a_outTick == 1 || (a_outTraj.zeroGrav && !a_outTraj.tdmLocked)) {
+					EnforceVelocity(a_proj, a_outTraj.angleX, a_outTraj.angleZ, a_outTraj.zeroGrav);
+				}
 			}
 			(void)preVel;
 			(void)preAngX;
@@ -309,6 +413,7 @@ namespace Gunslinger
 			RE::NiPoint3                   aimPoint{};
 			RE::NiPoint3                   dir{};
 			bool                           zeroGrav{ true };
+			bool                           tdmLocked{ false };
 			bool                           crosshairAim{ true };
 			bool                           isShotgun{ false };
 			int                            pellets{ 1 };
@@ -367,9 +472,11 @@ namespace Gunslinger
 						g_spawningExtra = false;
 
 						if (auto extraProj = handle.get()) {
-							if (w.crosshairAim) {
+							if (w.crosshairAim || extraProj->GetProjectileRuntimeData().linearVelocity.Length() <= 10.0f) {
 								EnforceVelocity(extraProj.get(), ld.angleX, ld.angleZ, w.zeroGrav);
-								RecordDesiredTrajectory(extraProj->GetFormID(), w.origin, w.aimPoint, ld.angleX, ld.angleZ, w.zeroGrav, false);
+							}
+							if (w.crosshairAim) {
+								RecordDesiredTrajectory(extraProj->GetFormID(), w.origin, w.aimPoint, ld.angleX, ld.angleZ, w.zeroGrav, w.tdmLocked, true, false);
 							}
 							const RE::FormID sid = extraProj->GetFormID();
 							if (a_isPellet) {
@@ -454,7 +561,10 @@ namespace Gunslinger
 			const bool         useOrigIn = a_data.useOrigin;
 			const bool         autoAimIn = a_data.autoAim;
 			const RE::NiPoint3 inOrigin = a_data.origin;
-			const RE::NiPoint3 origin = ResolveMuzzleOrigin(pl, weap, a_data, isArrow);
+			RE::NiPoint3       origin = ResolveMuzzleOrigin(pl, weap, a_data, isArrow);
+			RE::NiPoint3       playerChest = pl->GetPosition();
+			playerChest.z += pl->IsSneaking() ? 68.0f : 98.0f;
+			g_lastPulledOrigin = false;
 			RE::NiPoint3       camFwd{};
 			RE::NiPoint3       aimPoint{};
 			RE::NiPoint3       dir{
@@ -467,9 +577,68 @@ namespace Gunslinger
 			float       targetAngleZ = a_data.angleZ;
 			const float grav = a_data.projectileBase ? a_data.projectileBase->data.gravity : 0.0f;
 			const bool  zeroGrav = (grav <= 0.0001f);
+			bool        tdmLocked = false;
 
 			if (cfg.bCrosshairAimCorrection) {
-				if (Ballistics::ComputeCrosshairAimPoint(pl, origin, aimPoint, &camFwd)) {
+				bool gotAim = false;
+				// 1. Honor True Directional Movement target lock directly (aim straight at locked torso
+				//    instead of screen center, and yield tick >= 2 velocity to TDM ProjectileAimSupport).
+				if (g_tdmApi && g_tdmApi->GetTargetLockState()) {
+					if (auto tgtPtr = g_tdmApi->GetCurrentTarget().get(); tgtPtr && !tgtPtr->IsDead()) {
+						auto* tgt = tgtPtr.get();
+						aimPoint = ResolveTargetLockPoint(tgt);
+						RE::NiPoint3 dummyCam{};
+						Ballistics::GetCameraForward(pl, dummyCam, camFwd);
+						g_lastCamPos = dummyCam;
+						g_lastPickRef = tgt;
+						g_lastPickLayer = static_cast<int>(RE::COL_LAYER::kBiped);
+
+						// At point-blank range, the outstretched gun barrel can poke past or beside
+						// the locked target's torso; pull spawn origin back to player chest so the
+						// Havok sweep enters the enemy cleanly from the front.
+						RE::NiPoint3 toTgt = aimPoint - playerChest;
+						const float  toTgtLen = toTgt.Length();
+						const RE::NiPoint3 toTgtDir = (toTgtLen > 1.0f) ? (toTgt / toTgtLen) : camFwd;
+						const float  rawDist = (aimPoint - origin).Length();
+						if (rawDist < 65.0f || (aimPoint - origin).Dot(toTgtDir) < 35.0f) {
+							origin = playerChest + toTgtDir * std::min(10.0f, toTgtLen * 0.25f);
+							g_lastPulledOrigin = true;
+						}
+
+						dir = aimPoint - origin;
+						hitDist = dir.Length();
+						if (hitDist > 1.0f) {
+							dir /= hitDist;
+						} else {
+							dir = toTgtDir;
+						}
+						DirToSkyrimAngles(dir, targetAngleX, targetAngleZ);
+						a_data.origin = origin;
+						a_data.useOrigin = true;
+						a_data.autoAim = false;
+						a_data.deferInitialization = false;
+						a_data.angleZ = targetAngleZ;
+						a_data.angleX = targetAngleX;
+						tdmLocked = true;
+						gotAim = true;
+					}
+				}
+
+				// 2. Free-aim crosshair raycast (live HUD crosshair pixel + solid-only Havok entity & layer filter)
+				if (!gotAim && Ballistics::ComputeCrosshairAimPoint(pl, origin, aimPoint, &camFwd)) {
+					const float rawDist = (aimPoint - origin).Length();
+					const float aimAheadOfMuzzle = (aimPoint - origin).Dot(camFwd);
+					const float aimAheadOfPlayer = (aimPoint - playerChest).Dot(camFwd);
+
+					// At close range in 3P (or when the gun muzzle pokes past/beside a close enemy),
+					// pull origin back to player's upper chest so shots fire cleanly into the target
+					// instead of sideways or falling back to parallel camFwd.
+					if ((g_lastPickRef != nullptr || rawDist < 120.0f) &&
+						(aimAheadOfMuzzle < 45.0f || rawDist < 65.0f)) {
+						origin = (aimAheadOfPlayer > 15.0f) ? (playerChest + camFwd * 10.0f) : playerChest;
+						g_lastPulledOrigin = true;
+					}
+
 					dir = aimPoint - origin;
 					hitDist = dir.Length();
 					if (hitDist > 1.0f) {
@@ -477,9 +646,7 @@ namespace Gunslinger
 					} else {
 						dir = camFwd;
 					}
-					if (dir.Dot(camFwd) < 0.90f && hitDist < 220.0f) {
-						dir = camFwd;
-					} else if (dir.Dot(camFwd) < 0.35f) {
+					if (hitDist < 8.0f || (g_lastPickRef == nullptr && dir.Dot(camFwd) < 0.50f)) {
 						dir = camFwd;
 					}
 					DirToSkyrimAngles(dir, targetAngleX, targetAngleZ);
@@ -512,15 +679,39 @@ namespace Gunslinger
 			bool logShot = false;
 			{
 				std::scoped_lock lk(g_trajMutex);
-				if (g_shotLogCount < 10) {
-					++g_shotLogCount;
-					logShot = true;
+				if (tdmLocked) {
+					if (g_tdmLogCount < 10) {
+						++g_tdmLogCount;
+						logShot = true;
+					}
+				} else {
+					if (g_freeLogCount < 15) {
+						++g_freeLogCount;
+						logShot = true;
+					}
 				}
 			}
 
 			if (cfg.bCrosshairAimCorrection) {
 				EnforceVelocity(spawned.get(), targetAngleX, targetAngleZ, zeroGrav);
-				RecordDesiredTrajectory(spawned->GetFormID(), origin, aimPoint, targetAngleX, targetAngleZ, zeroGrav, logShot);
+				RecordDesiredTrajectory(spawned->GetFormID(), origin, aimPoint, targetAngleX, targetAngleZ, zeroGrav, tdmLocked, true, logShot);
+			} else {
+				// Native Skyrim / SmoothCam / TDM aiming: do NOT override primary shot velocity or angles!
+				// Read the engine's actual launched position & direction so extra shotgun pellets / volleys
+				// spread around the exact native shot trajectory.
+				if (postLaunchPos.SqrLength() > 1.0f) {
+					origin = postLaunchPos;
+				}
+				targetAngleX = spawned->data.angle.x;
+				targetAngleZ = spawned->data.angle.z;
+				dir = {
+					std::sin(targetAngleZ) * std::cos(targetAngleX),
+					std::cos(targetAngleZ) * std::cos(targetAngleX),
+					-std::sin(targetAngleX)
+				};
+				if (logShot) {
+					RecordDesiredTrajectory(spawned->GetFormID(), origin, origin + dir * 1000.0f, targetAngleX, targetAngleZ, zeroGrav, false, false, true);
+				}
 			}
 
 			bool mismatched = false;
@@ -567,6 +758,7 @@ namespace Gunslinger
 				work.aimPoint = aimPoint;
 				work.dir = dir;
 				work.zeroGrav = zeroGrav;
+				work.tdmLocked = tdmLocked;
 				work.crosshairAim = cfg.bCrosshairAimCorrection;
 				work.isShotgun = spawnSpread;
 				work.pellets = pellets;
@@ -616,21 +808,33 @@ namespace Gunslinger
 					origXDeg, origZDeg,
 					targetAngleX * (180.0f / std::numbers::pi_v<float>), targetAngleZ * (180.0f / std::numbers::pi_v<float>),
 					postLaunchAngX, postLaunchAngZ);
-				logger::info("[Ballistics:geom] fid=0x{:08X} inOrig=({:.1f},{:.1f},{:.1f}) spawnPos=({:.1f},{:.1f},{:.1f}) relRFU=({:.1f},{:.1f},{:.1f}) aimPt=({:.1f},{:.1f},{:.1f}) aimScr=({:.3f},{:.3f}) hitDist={:.0f} pick='{}'(0x{:08X}) postVel=({:.0f},{:.0f},{:.0f})",
+				logger::info("[Ballistics:geom] fid=0x{:08X} inOrig=({:.1f},{:.1f},{:.1f}) spawnPos=({:.1f},{:.1f},{:.1f}) pull={} relRFU=({:.1f},{:.1f},{:.1f}) aimPt=({:.1f},{:.1f},{:.1f}) aimScr=({:.3f},{:.3f}) hitDist={:.0f} pick='{}'(0x{:08X},L={}) tdmLock={} postVel=({:.0f},{:.0f},{:.0f})",
 					spawned->GetFormID(),
 					inOrigin.x, inOrigin.y, inOrigin.z,
 					postLaunchPos.x, postLaunchPos.y, postLaunchPos.z,
+					g_lastPulledOrigin,
 					oR, oF, oU,
 					aimPoint.x, aimPoint.y, aimPoint.z, aimSX, aimSY,
-					hitDist, pickName, pickId,
+					hitDist, pickName, pickId, g_lastPickLayer, tdmLocked,
 					postLaunchVel.x, postLaunchVel.y, postLaunchVel.z);
-				logger::info("[Ballistics:cam] fid=0x{:08X} scr={}x{} port=({:.2f},{:.2f}) camPos=({:.1f},{:.1f},{:.1f}) wPos=({:.1f},{:.1f},{:.1f}) camFwd=({:.2f},{:.2f},{:.2f}) wX=({:.2f},{:.2f},{:.2f}) rY=({:.2f},{:.2f},{:.2f})",
-					spawned->GetFormID(), scr.width, scr.height, portW, portH,
+				logger::info("[Ballistics:cam] fid=0x{:08X} scr={}x{} xhScr=({:.3f},{:.3f}) xhRaw=({:.1f},{:.1f}) rect=({:.0f},{:.0f},{:.0f},{:.0f}) yMode={} camPos=({:.1f},{:.1f},{:.1f}) camFwd=({:.2f},{:.2f},{:.2f})",
+					spawned->GetFormID(), scr.width, scr.height,
+					g_crosshairNormX.load(std::memory_order_relaxed),
+					g_crosshairNormY.load(std::memory_order_relaxed),
+					g_crosshairRawX.load(std::memory_order_relaxed),
+					g_crosshairRawY.load(std::memory_order_relaxed),
+					g_crosshairRectL.load(std::memory_order_relaxed),
+					g_crosshairRectT.load(std::memory_order_relaxed),
+					g_crosshairRectR.load(std::memory_order_relaxed),
+					g_crosshairRectB.load(std::memory_order_relaxed),
+					g_rayYMode.load(std::memory_order_relaxed),
 					g_lastCamPos.x, g_lastCamPos.y, g_lastCamPos.z,
-					wPos.x, wPos.y, wPos.z,
-					camFwd.x, camFwd.y, camFwd.z,
-					wX.x, wX.y, wX.z,
-					rY.x, rY.y, rY.z);
+					camFwd.x, camFwd.y, camFwd.z);
+				(void)portW;
+				(void)portH;
+				(void)wPos;
+				(void)wX;
+				(void)rY;
 			}
 
 			return res;
@@ -712,13 +916,62 @@ namespace Gunslinger
 		if (auto* holder = RE::ScriptEventSourceHolder::GetSingleton()) {
 			holder->AddEventSink(EquipEventSink::GetSingleton());
 		}
+
+		g_tdmApi = reinterpret_cast<TDM_API::IVTDM1*>(TDM_API::RequestPluginAPI(TDM_API::InterfaceVersion::V1));
+		if (g_tdmApi) {
+			logger::info("Connected to True Directional Movement API (Target Lock aiming enabled).");
+		}
 	}
 
 	void Ballistics::ResetState()
 	{
 		std::scoped_lock lk(g_trajMutex);
 		g_desiredTraj.clear();
-		g_shotLogCount = 0;
+		g_tdmLogCount = 0;
+		g_freeLogCount = 0;
+		g_crosshairNormX.store(0.5f, std::memory_order_relaxed);
+		g_crosshairNormY.store(0.5f, std::memory_order_relaxed);
+	}
+
+	void Ballistics::UpdateCrosshairScreenPos(RE::PlayerCharacter* a_player)
+	{
+		float nx = 0.5f;
+		float ny = 0.5f;
+
+		auto*      pcam = RE::PlayerCamera::GetSingleton();
+		const bool is1P = !pcam || pcam->IsInFirstPerson();
+		if (a_player && !is1P) {
+			if (auto* ui = RE::UI::GetSingleton()) {
+				if (auto hud = ui->GetMenu<RE::HUDMenu>(RE::HUDMenu::MENU_NAME); hud && hud->uiMovie) {
+					RE::GFxValue vx;
+					RE::GFxValue vy;
+					if (hud->uiMovie->GetVariable(&vx, "_root.HUDMovieBaseInstance.CrosshairInstance._x") &&
+						hud->uiMovie->GetVariable(&vy, "_root.HUDMovieBaseInstance.CrosshairInstance._y") &&
+						vx.IsNumber() && vy.IsNumber()) {
+						const auto  rect = hud->uiMovie->GetVisibleFrameRect();
+						const float rw = rect.right - rect.left;
+						const float rh = rect.bottom - rect.top;
+						if (rw > 1.0f && rh > 1.0f) {
+							const float x = static_cast<float>(vx.GetNumber());
+							const float y = static_cast<float>(vy.GetNumber());
+							g_crosshairRawX.store(x, std::memory_order_relaxed);
+							g_crosshairRawY.store(y, std::memory_order_relaxed);
+							g_crosshairRectL.store(rect.left, std::memory_order_relaxed);
+							g_crosshairRectT.store(rect.top, std::memory_order_relaxed);
+							g_crosshairRectR.store(rect.right, std::memory_order_relaxed);
+							g_crosshairRectB.store(rect.bottom, std::memory_order_relaxed);
+							if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+								nx = std::clamp((x - rect.left) / rw, 0.05f, 0.95f);
+								ny = std::clamp((y - rect.top) / rh, 0.05f, 0.95f);
+							}
+						}
+					}
+				}
+			}
+		}
+
+		g_crosshairNormX.store(nx, std::memory_order_relaxed);
+		g_crosshairNormY.store(ny, std::memory_order_relaxed);
 	}
 
 	std::pair<int, float> Ballistics::GetShotgunPelletParams(const RE::TESObjectWEAP* a_weap)
@@ -779,17 +1032,57 @@ namespace Gunslinger
 			return (l > 0.0001f) ? (v / l) : RE::NiPoint3{};
 		};
 
-		// Prefer NiCamera::WindowPointToRay at exact screen center (w/2, h/2):
-		// mathematically guaranteed to match the rendered center-of-screen crosshair
-		// under SmoothCam, Improved Camera SE, and vanilla FOV/projection.
+		// Prefer NiCamera::WindowPointToRay at the live HUD crosshair screen pixel:
+		// matches centered crosshairs in 1P/vanilla AND SmoothCam's dynamically moved
+		// Scaleform HUD crosshair (_root.HUDMovieBaseInstance.CrosshairInstance) in 3P.
 		if (auto* worldCam = RE::Main::WorldRootCamera()) {
 			const auto screen = RE::BSGraphics::Renderer::GetScreenSize();
 			if (screen.width > 0 && screen.height > 0) {
-				RE::NiPoint3 rayOrigin{};
-				RE::NiPoint3 rayDir{};
+				auto*      pcam = RE::PlayerCamera::GetSingleton();
+				const bool is1P = pcam && pcam->IsInFirstPerson();
+				const float nx = is1P ? 0.5f : g_crosshairNormX.load(std::memory_order_relaxed);
+				const float ny = is1P ? 0.5f : g_crosshairNormY.load(std::memory_order_relaxed);
+
+				// One-time self-check of WindowPointToRay's Y-axis origin (0=top vs 0=bottom)
+				// so Scaleform Y (always 0=top) can never be inverted.
+				int yMode = g_rayYMode.load(std::memory_order_relaxed);
+				if (yMode == 0) {
+					RE::NiPoint3 cOrig{}, cDir{}, qOrig{}, qDir{};
+					if (worldCam->WindowPointToRay(
+							static_cast<std::int32_t>(screen.width / 2),
+							static_cast<std::int32_t>(screen.height / 2),
+							cOrig, cDir,
+							static_cast<float>(screen.width),
+							static_cast<float>(screen.height)) &&
+						worldCam->WindowPointToRay(
+							static_cast<std::int32_t>(screen.width / 2),
+							static_cast<std::int32_t>(screen.height / 4),
+							qOrig, qDir,
+							static_cast<float>(screen.width),
+							static_cast<float>(screen.height))) {
+						cDir = norm(cDir);
+						qDir = norm(qDir);
+						if (cDir.Length() > 0.5f && qDir.Length() > 0.5f && std::abs(cDir.z) < 0.92f) {
+							RE::NiPoint3 camRight = cDir.Cross(RE::NiPoint3{ 0.0f, 0.0f, 1.0f });
+							camRight.Unitize();
+							RE::NiPoint3 camUp = camRight.Cross(cDir);
+							camUp.Unitize();
+							const float dotUp = (qDir - cDir).Dot(camUp);
+							if (std::abs(dotUp) > 0.005f) {
+								yMode = (dotUp > 0.0f) ? 1 : -1;
+								g_rayYMode.store(yMode, std::memory_order_relaxed);
+							}
+						}
+					}
+				}
+
+				const float        rayNormY = (yMode < 0) ? (1.0f - ny) : ny;
+				const std::int32_t px = std::clamp(static_cast<std::int32_t>(std::lround(nx * static_cast<float>(screen.width))), 1, static_cast<std::int32_t>(screen.width) - 2);
+				const std::int32_t py = std::clamp(static_cast<std::int32_t>(std::lround(rayNormY * static_cast<float>(screen.height))), 1, static_cast<std::int32_t>(screen.height) - 2);
+				RE::NiPoint3       rayOrigin{};
+				RE::NiPoint3       rayDir{};
 				if (worldCam->WindowPointToRay(
-						static_cast<std::int32_t>(screen.width / 2),
-						static_cast<std::int32_t>(screen.height / 2),
+						px, py,
 						rayOrigin, rayDir,
 						static_cast<float>(screen.width),
 						static_cast<float>(screen.height))) {
@@ -843,6 +1136,7 @@ namespace Gunslinger
 		}
 		g_lastCamPos = camPos;
 		g_lastPickRef = nullptr;
+		g_lastPickLayer = -1;
 
 		if (a_outCamFwd) {
 			*a_outCamFwd = camFwd;
@@ -850,16 +1144,44 @@ namespace Gunslinger
 
 		auto*           pcam = RE::PlayerCamera::GetSingleton();
 		const bool      is1P = pcam && pcam->IsInFirstPerson();
-		const float     alongOrigin = (a_muzzleOrigin - camPos).Dot(camFwd);
-		float           startOffset = is1P ? std::max(alongOrigin + 20.0f, 35.0f) : std::max(alongOrigin + 60.0f, 90.0f);
+		RE::NiPoint3    playerChest = a_player->GetPosition();
+		playerChest.z += a_player->IsSneaking() ? 68.0f : 98.0f;
+		const float     playerAlong = (playerChest - camPos).Dot(camFwd);
+		// Start right at the player's torso plane in 3P (NOT past the outstretched gun muzzle!)
+		// so close-range enemies directly in front of the player are never skipped.
+		float           startOffset = is1P ? 15.0f : std::max(playerAlong + 5.0f, 20.0f);
 		constexpr float kMaxRange = 20000.0f;
 		const float     worldScale = RE::bhkWorld::GetWorldScale();
+		(void)a_muzzleOrigin;
 
 		RE::CFilter filter;
 		a_player->GetCollisionFilterInfo(filter);
 		filter.SetCollisionLayer(RE::COL_LAYER::kProjectile);
 
-		for (int attempt = 0; attempt < 3; ++attempt) {
+		// Living-actor kCharController fallback: if the ray enters a living enemy's body cylinder
+		// and then leaks through a kBiped bone gap to distant background geometry (>70u behind),
+		// lock onto the enemy instead of shifting the shot 40-55u sideways into the background.
+		RE::Actor*   fallbackCCActor = nullptr;
+		RE::NiPoint3 fallbackCCHit{};
+		float        fallbackCCAlong = 0.0f;
+
+		auto resolveFallbackCCPoint = [&]() -> RE::NiPoint3 {
+			const RE::NiPoint3 torso = ResolveTargetLockPoint(fallbackCCActor);
+			const RE::NiPoint3 basePos = fallbackCCActor->GetPosition();
+			const RE::NiPoint3 eyePos = fallbackCCActor->GetLookingAtLocation();
+			const float        minZ = basePos.z + 15.0f;
+			const float        maxZ = std::max(minZ + 10.0f, eyePos.z + 8.0f);
+			return {
+				fallbackCCHit.x * 0.40f + torso.x * 0.60f,
+				fallbackCCHit.y * 0.40f + torso.y * 0.60f,
+				std::clamp(fallbackCCHit.z, minZ, maxZ)
+			};
+		};
+
+		for (int attempt = 0; attempt < 16; ++attempt) {
+			if (startOffset >= kMaxRange - 50.0f) {
+				break;
+			}
 			const RE::NiPoint3 startPos = camPos + camFwd * startOffset;
 			const RE::NiPoint3 endPos = camPos + camFwd * kMaxRange;
 
@@ -875,22 +1197,60 @@ namespace Gunslinger
 				hit = bhkWorld->PickObject(pickData) && pickData.rayOutput.HasHit();
 			}
 			if (!hit) {
+				if (fallbackCCActor) {
+					g_lastPickRef = fallbackCCActor;
+					g_lastPickLayer = static_cast<int>(RE::COL_LAYER::kCharController);
+					a_outPoint = resolveFallbackCCPoint();
+					return true;
+				}
 				a_outPoint = endPos;
 				return true;
 			}
 
-			const RE::NiPoint3 hitPoint = startPos + (endPos - startPos) * pickData.rayOutput.hitFraction;
-			RE::TESObjectREFR* hitRef = pickData.rayOutput.rootCollidable
-				? RE::TESHavokUtilities::FindCollidableRef(*pickData.rayOutput.rootCollidable)
-				: nullptr;
+			const RE::NiPoint3       hitPoint = startPos + (endPos - startPos) * pickData.rayOutput.hitFraction;
+			const float              hitAlong = (hitPoint - camPos).Dot(camFwd);
+			const RE::hkpCollidable* col = pickData.rayOutput.rootCollidable;
+			RE::TESObjectREFR*       hitRef = col ? RE::TESHavokUtilities::FindCollidableRef(*col) : nullptr;
 
-			if (hitRef == a_player) {
-				startOffset = (hitPoint - camPos).Dot(camFwd) + 30.0f;
+			if (!IsSolidAimHit(col, hitRef, a_player)) {
+				// Record living non-player kCharController (Layer 30) as a bone-gap fallback, then
+				// step a few units deeper to prefer an exact kBiped bone hit (head/chest) if present.
+				if (!fallbackCCActor && col && hitRef && hitRef != a_player &&
+					col->broadPhaseHandle.type == static_cast<std::int8_t>(RE::hkpWorldObject::BroadPhaseType::kEntity) &&
+					col->GetCollisionLayer() == RE::COL_LAYER::kCharController) {
+					if (auto* act = hitRef->As<RE::Actor>(); act && !act->IsDead()) {
+						RE::NiPointer<RE::Actor> mount;
+						const bool               isMount = a_player->GetMount(mount) && mount.get() == act;
+						if (!isMount) {
+							fallbackCCActor = act;
+							fallbackCCHit = hitPoint;
+							fallbackCCAlong = hitAlong;
+						}
+					}
+				}
+				startOffset = std::max(startOffset + 4.0f, hitAlong + (hitRef == a_player ? 10.0f : 4.0f));
 				continue;
 			}
 
+			// If we passed through a living enemy's kCharController and the next solid hit is >70u
+			// behind them, the ray slipped through a kBiped gap into the background — hit the enemy!
+			if (fallbackCCActor && (hitAlong - fallbackCCAlong) > 70.0f) {
+				g_lastPickRef = fallbackCCActor;
+				g_lastPickLayer = static_cast<int>(RE::COL_LAYER::kCharController);
+				a_outPoint = resolveFallbackCCPoint();
+				return true;
+			}
+
 			g_lastPickRef = hitRef;
+			g_lastPickLayer = static_cast<int>(col->GetCollisionLayer());
 			a_outPoint = hitPoint;
+			return true;
+		}
+
+		if (fallbackCCActor) {
+			g_lastPickRef = fallbackCCActor;
+			g_lastPickLayer = static_cast<int>(RE::COL_LAYER::kCharController);
+			a_outPoint = resolveFallbackCCPoint();
 			return true;
 		}
 
