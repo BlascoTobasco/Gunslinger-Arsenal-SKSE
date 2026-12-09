@@ -390,11 +390,13 @@ namespace Gunslinger
 					auto&        rt = a_this->GetProjectileRuntimeData();
 					std::string  hitName = "none";
 					RE::FormID   hitId = 0;
-					if (auto* imp = rt.impacts.front()) {
-						if (auto ref = imp->collidee.get()) {
-							hitId = ref->GetFormID();
-							if (const char* n = ref->GetName(); n && n[0]) {
-								hitName = n;
+					if (!rt.impacts.empty()) {  // BSSimpleList::front() is assert-only on empty lists (null deref in Release)
+						if (auto* imp = rt.impacts.front()) {
+							if (auto ref = imp->collidee.get()) {
+								hitId = ref->GetFormID();
+								if (const char* n = ref->GetName(); n && n[0]) {
+									hitName = n;
+								}
 							}
 						}
 					}
@@ -415,11 +417,13 @@ namespace Gunslinger
 					auto&        rt = a_this->GetProjectileRuntimeData();
 					std::string  hitName = "none";
 					RE::FormID   hitId = 0;
-					if (auto* imp = rt.impacts.front()) {
-						if (auto ref = imp->collidee.get()) {
-							hitId = ref->GetFormID();
-							if (const char* n = ref->GetName(); n && n[0]) {
-								hitName = n;
+					if (!rt.impacts.empty()) {  // BSSimpleList::front() is assert-only on empty lists (null deref in Release)
+						if (auto* imp = rt.impacts.front()) {
+							if (auto ref = imp->collidee.get()) {
+								hitId = ref->GetFormID();
+								if (const char* n = ref->GetName(); n && n[0]) {
+									hitName = n;
+								}
 							}
 						}
 					}
