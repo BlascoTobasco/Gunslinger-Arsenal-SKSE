@@ -499,6 +499,12 @@ namespace Gunslinger
 							const RE::FormID sid = extraProj->GetFormID();
 							if (a_isPellet) {
 								// pellet-scale registry removed (was write-only, never read)
+								static std::atomic<int> s_pelletLog{ 0 };
+								if (s_pelletLog.fetch_add(1) < 25) {
+									logger::info("[Ballistics:pellet] fid=0x{:08X} origin=({:.1f},{:.1f},{:.1f}) ang=({:.2f},{:.2f})",
+										sid, ld.origin.x, ld.origin.y, ld.origin.z,
+										ld.angleX * (180.0f / std::numbers::pi_v<float>), ld.angleZ * (180.0f / std::numbers::pi_v<float>));
+								}
 							}
 							if (w.mismatched) {
 								// mismatch registry removed (was write-only, never read)
@@ -506,18 +512,11 @@ namespace Gunslinger
 						}
 					};
 
-					// With crosshair correction OFF, re-derive the spread centre from CURRENT aim at execution
-					// (the captured dir is one task-hop stale). ON mode keeps the captured raycast dir.
+					// Spread centre is always the captured primary direction (converged since
+					// Phase 3 in OFF mode, raycast dir in ON mode). Re-deriving from GetAim*
+					// at execution used a different vector than the native primary flew,
+					// which sent 3P shotgun pellets diagonally (2026-12-10 finding).
 					RE::NiPoint3 centerDir = w.dir;
-					if (!w.crosshairAim) {
-						const float hdNow = pl->GetAimHeading();
-						const float ptNow = pl->GetAimAngle();
-						centerDir = {
-							std::sin(hdNow) * std::cos(ptNow),
-							std::cos(hdNow) * std::cos(ptNow),
-							-std::sin(ptNow)
-						};
-					}
 
 					// Shotgun conical multi-pellet spread (primary barrel)
 					if (w.isShotgun && w.pellets > 1) {
@@ -689,6 +688,49 @@ namespace Gunslinger
 					a_data.deferInitialization = false;
 					a_data.angleZ = targetAngleZ;
 					a_data.angleX = targetAngleX;
+				}
+			}
+
+			if (!cfg.bCrosshairAimCorrection) {
+				// Phase 3 convergence (2026-12-10): mirror AutoLoader::FireAutoRound exactly —
+				// resolve the spawn node (fire node for Arrow, magic node for staff Missiles),
+				// run Actor::Unk_A0 to converge origin+angles onto the aim ray, and write them
+				// into LaunchData before the engine launch. Native launches fly parallel from
+				// the off-axis node, landing beside the crosshair at every range (staff ~12u
+				// right in 1P; crossbow fire-node vs right-hand visual barrel much larger).
+				// Idempotent for AutoLoader shots, which already converged identically.
+				RE::NiAVObject* convergeNode = nullptr;
+				if (isArrow) {
+					if (auto* root3d = pl->GetCurrent3D()) {
+						convergeNode = weap->GetFireNode(root3d);
+					}
+				} else if (a_data.spell) {
+					if (auto* caster = pl->GetMagicCaster(a_data.castingSource)) {
+						convergeNode = caster->GetMagicNode();
+					}
+					if (!convergeNode) {
+						if (auto* proc = pl->GetActorRuntimeData().currentProcess) {
+							convergeNode = proc->GetMagicNode(pl->GetBiped2());
+						}
+					}
+				}
+				if (convergeNode) {
+					RE::NiPoint3                  convergeOrigin = convergeNode->world.translate;
+					RE::Projectile::ProjectileRot angles{ pl->GetAimAngle(), pl->GetAimHeading() };
+					pl->Unk_A0(convergeNode, angles.x, angles.z, convergeOrigin);
+					a_data.origin = convergeOrigin;
+					a_data.useOrigin = true;
+					a_data.angleX = angles.x;
+					a_data.angleZ = angles.z;
+					a_data.autoAim = true;
+					origin = convergeOrigin;
+					targetAngleX = angles.x;
+					targetAngleZ = angles.z;
+					dir = {
+						std::sin(angles.z) * std::cos(angles.x),
+						std::cos(angles.z) * std::cos(angles.x),
+						-std::sin(angles.x)
+					};
 				}
 			}
 

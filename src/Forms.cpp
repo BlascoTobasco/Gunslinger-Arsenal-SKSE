@@ -245,6 +245,7 @@ namespace Gunslinger
 		addAuto(0x09A5, 0.35f, 0x7FFFFFFF);                       // Stake Driver
 		addAuto(0x08F5, 0.15f, 0x7FFFFFFF);                       // Starkwedder
 		addAuto(0x0976, 0.16f, 6);                                // Dwarven Thumper
+		addAuto(0x0BD4, 0.16f, 7);                                // Trinity Breaker (7-barrel feed, Sunder on every hit)
 		addAuto(0x0BD0, 0.10f, 0x7FFFFFFF);                       // Alchemist's Maw (3-mode continuous liquid stream)
 		addAuto(0x0BD7, 0.25f, 0x7FFFFFFF, sndGatlingWindDown);   // Embermill (spin-up furnace rifle)
 

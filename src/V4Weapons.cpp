@@ -28,9 +28,7 @@ namespace Gunslinger
 			std::chrono::steady_clock::time_point tonalLastRelease{};
 
 			// 4. Trinity Breaker: 1 -> 2 -> 3 simultaneous 3-hammer volley
-			int                                   trinityShotCount{ 0 };
-			int                                   trinityVolleyPending{ 0 };
-			std::chrono::steady_clock::time_point trinityVolleyTime{};
+
 
 			// 5. Chainbound: pellet hit counter per victim within 0.20s
 			struct PelletBurst
@@ -136,9 +134,7 @@ namespace Gunslinger
 		g_v4.tonalHoldStart = {};
 		g_v4.tonalLastTier = 1;
 		g_v4.tonalLastRelease = {};
-		g_v4.trinityShotCount = 0;
-		g_v4.trinityVolleyPending = 0;
-		g_v4.trinityVolleyTime = {};
+
 		g_v4.chainBursts.clear();
 		g_v4.chainShackledUntil.clear();
 		g_v4.silverStacks.clear();
@@ -394,22 +390,6 @@ namespace Gunslinger
 			return 0;
 		}
 
-		// Trinity Breaker: shots 1 & 2 single; shot 3 drops all 3 hammers simultaneously (+2 extra!)
-		if (a_weap == f.weapTrinityBreaker) {
-			bool fireVolley = false;
-			{
-				std::scoped_lock lk(g_v4.mutex);
-				g_v4.trinityShotCount = (g_v4.trinityShotCount + 1) % 3;
-				fireVolley = (g_v4.trinityShotCount == 0);
-				if (fireVolley) {
-					// Damage hooks cannot see which projectile hit, so attribute by pending
-					// count: the next 3 hits (within the flight window) are the volley hammers.
-					g_v4.trinityVolleyPending = 3;
-					g_v4.trinityVolleyTime = std::chrono::steady_clock::now();
-				}
-			}
-			return fireVolley ? 2 : 0;
-		}
 
 		return 0;
 	}
@@ -571,21 +551,10 @@ namespace Gunslinger
 			return;
 		}
 
-		// 4. Trinity Breaker: 3-hammer volley applies Trinity Sunder (-150 Armor for 8s)
+		// 4. Trinity Breaker: seven-barrel autoloader feed (2026-12-10 redesign, no volley
+		// tracking): every hammer hit applies Trinity Sunder (-150 Armor for 8s)
 		if (a_weap == f.weapTrinityBreaker) {
-			bool volley = false;
-			{
-				std::scoped_lock lk(g_v4.mutex);
-				if (g_v4.trinityVolleyPending > 0) {
-					if (ElapsedSec(g_v4.trinityVolleyTime, now) <= 2.0f) {
-						g_v4.trinityVolleyPending -= 1;
-						volley = true;
-					} else {
-						g_v4.trinityVolleyPending = 0;  // volley hammers never landed; drop attribution
-					}
-				}
-			}
-			if (volley && f.spTrinitySunder) {
+			if (f.spTrinitySunder) {
 				if (auto* tasks = SKSE::GetTaskInterface()) {
 					tasks->AddTask([vHandle]() {
 						auto* p = RE::PlayerCharacter::GetSingleton();
