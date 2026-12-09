@@ -691,65 +691,10 @@ namespace Gunslinger
 				}
 			}
 
-			if (!cfg.bCrosshairAimCorrection) {
-				// Phase 3 convergence (2026-12-10, v2): resolve the spawn node (fire node for
-				// Arrow, magic node for staff Missiles) and converge origin+angles onto the
-				// crosshair surface point before the engine launch. Native launches fly
-				// parallel from the off-axis node, landing beside the crosshair at every
-				// range (staff ~12u right in 1P; crossbow fire-node vs right-hand visual
-				// barrel much larger). AutoLoader shots converge to the same target point,
-				// so recomputation here is harmless.
-				RE::NiAVObject* convergeNode = nullptr;
-				if (isArrow) {
-					if (auto* root3d = pl->GetCurrent3D()) {
-						convergeNode = weap->GetFireNode(root3d);
-					}
-				} else if (a_data.spell) {
-					if (auto* caster = pl->GetMagicCaster(a_data.castingSource)) {
-						convergeNode = caster->GetMagicNode();
-					}
-					if (!convergeNode) {
-						if (auto* proc = pl->GetActorRuntimeData().currentProcess) {
-							convergeNode = proc->GetMagicNode(pl->GetBiped2());
-						}
-					}
-				}
-				if (convergeNode) {
-					// v2 (2026-12-10): Unk_A0 does NOT yaw-converge — v1 live log showed a
-					// pitch-only delta (exactly -2.0deg pitch, 0.000deg yaw, offsets intact).
-					// Converge explicitly: aim from the spawn node at the crosshair surface
-					// point (camera-ray pick), falling back to 2000u along the camera ray.
-					RE::NiPoint3 convergeOrigin = convergeNode->world.translate;
-					RE::NiPoint3 targetPoint{};
-					RE::NiPoint3 camFwdTmp{};
-					bool         haveTarget = Ballistics::ComputeCrosshairAimPoint(pl, convergeOrigin, targetPoint, &camFwdTmp);
-					if (!haveTarget) {
-						RE::NiPoint3 camPos{};
-						if (Ballistics::GetCameraForward(pl, camPos, camFwdTmp)) {
-							targetPoint = camPos + camFwdTmp * 2000.0f;
-							haveTarget = true;
-						}
-					}
-					RE::NiPoint3 toTarget = targetPoint - convergeOrigin;
-					const float  toTargetDist = toTarget.Length();
-					// Skip point-blank/behind-muzzle targets: keep the native launch untouched there.
-					if (haveTarget && toTargetDist > 20.0f && toTarget.Dot(camFwdTmp) > 0.0f) {
-						toTarget /= toTargetDist;
-						float convX = 0.0f, convZ = 0.0f;
-						DirToSkyrimAngles(toTarget, convX, convZ);
-						a_data.origin = convergeOrigin;
-						a_data.useOrigin = true;
-						a_data.angleX = convX;
-						a_data.angleZ = convZ;
-						a_data.autoAim = true;
-						origin = convergeOrigin;
-						targetAngleX = convX;
-						targetAngleZ = convZ;
-						dir = toTarget;
-					}
-				}
-			}
-
+			// Phase-3 DLL convergence experiments (2026-12-10) reverted same day: v1 Unk_A0
+			// adjusted pitch only (yaw delta 0.000deg live), v2 explicit ray convergence never
+			// engaged for Arrow (GetFireNode null on our meshes). Vanilla aiming is pose-driven;
+			// OFF mode is pass-through again. Pellet centre fix (captured dir) retained.
 			const bool isAlchStream = (weap == f.weapAlchemistsMaw);
 			if (isAlchStream && a_data.power < 0.5f) {
 				a_data.power = 1.0f;
