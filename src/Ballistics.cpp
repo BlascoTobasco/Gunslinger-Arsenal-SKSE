@@ -692,13 +692,13 @@ namespace Gunslinger
 			}
 
 			if (!cfg.bCrosshairAimCorrection) {
-				// Phase 3 convergence (2026-12-10): mirror AutoLoader::FireAutoRound exactly —
-				// resolve the spawn node (fire node for Arrow, magic node for staff Missiles),
-				// run Actor::Unk_A0 to converge origin+angles onto the aim ray, and write them
-				// into LaunchData before the engine launch. Native launches fly parallel from
-				// the off-axis node, landing beside the crosshair at every range (staff ~12u
-				// right in 1P; crossbow fire-node vs right-hand visual barrel much larger).
-				// Idempotent for AutoLoader shots, which already converged identically.
+				// Phase 3 convergence (2026-12-10, v2): resolve the spawn node (fire node for
+				// Arrow, magic node for staff Missiles) and converge origin+angles onto the
+				// crosshair surface point before the engine launch. Native launches fly
+				// parallel from the off-axis node, landing beside the crosshair at every
+				// range (staff ~12u right in 1P; crossbow fire-node vs right-hand visual
+				// barrel much larger). AutoLoader shots converge to the same target point,
+				// so recomputation here is harmless.
 				RE::NiAVObject* convergeNode = nullptr;
 				if (isArrow) {
 					if (auto* root3d = pl->GetCurrent3D()) {
@@ -715,22 +715,38 @@ namespace Gunslinger
 					}
 				}
 				if (convergeNode) {
-					RE::NiPoint3                  convergeOrigin = convergeNode->world.translate;
-					RE::Projectile::ProjectileRot angles{ pl->GetAimAngle(), pl->GetAimHeading() };
-					pl->Unk_A0(convergeNode, angles.x, angles.z, convergeOrigin);
-					a_data.origin = convergeOrigin;
-					a_data.useOrigin = true;
-					a_data.angleX = angles.x;
-					a_data.angleZ = angles.z;
-					a_data.autoAim = true;
-					origin = convergeOrigin;
-					targetAngleX = angles.x;
-					targetAngleZ = angles.z;
-					dir = {
-						std::sin(angles.z) * std::cos(angles.x),
-						std::cos(angles.z) * std::cos(angles.x),
-						-std::sin(angles.x)
-					};
+					// v2 (2026-12-10): Unk_A0 does NOT yaw-converge — v1 live log showed a
+					// pitch-only delta (exactly -2.0deg pitch, 0.000deg yaw, offsets intact).
+					// Converge explicitly: aim from the spawn node at the crosshair surface
+					// point (camera-ray pick), falling back to 2000u along the camera ray.
+					RE::NiPoint3 convergeOrigin = convergeNode->world.translate;
+					RE::NiPoint3 targetPoint{};
+					RE::NiPoint3 camFwdTmp{};
+					bool         haveTarget = Ballistics::ComputeCrosshairAimPoint(pl, convergeOrigin, targetPoint, &camFwdTmp);
+					if (!haveTarget) {
+						RE::NiPoint3 camPos{};
+						if (Ballistics::GetCameraForward(pl, camPos, camFwdTmp)) {
+							targetPoint = camPos + camFwdTmp * 2000.0f;
+							haveTarget = true;
+						}
+					}
+					RE::NiPoint3 toTarget = targetPoint - convergeOrigin;
+					const float  toTargetDist = toTarget.Length();
+					// Skip point-blank/behind-muzzle targets: keep the native launch untouched there.
+					if (haveTarget && toTargetDist > 20.0f && toTarget.Dot(camFwdTmp) > 0.0f) {
+						toTarget /= toTargetDist;
+						float convX = 0.0f, convZ = 0.0f;
+						DirToSkyrimAngles(toTarget, convX, convZ);
+						a_data.origin = convergeOrigin;
+						a_data.useOrigin = true;
+						a_data.angleX = convX;
+						a_data.angleZ = convZ;
+						a_data.autoAim = true;
+						origin = convergeOrigin;
+						targetAngleX = convX;
+						targetAngleZ = convZ;
+						dir = toTarget;
+					}
 				}
 			}
 
