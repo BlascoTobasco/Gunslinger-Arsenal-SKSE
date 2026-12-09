@@ -385,10 +385,22 @@ namespace Gunslinger
 				static std::atomic<int> s_mtFires{ 0 };
 				if (s_mtFires.fetch_add(1) == 0) {
 					logger::info("[Perks] MT hook fired (first), casterIsPlayer={}", a_data.caster == RE::PlayerCharacter::GetSingleton());
-				static std::atomic<int> s_mtProbe{ 0 };
-				if (s_mtProbe.fetch_add(1) < 25) {
-					logger::info("[Probe] MT entry tid={} casterIsPlayer={}", GetCurrentThreadId(), a_data.caster == RE::PlayerCharacter::GetSingleton());
 				}
+				// Entry probe (diagnostic): player-caster only, so ambient NPC-cast volume at
+				// load cannot exhaust the log budget before a Gunslinger shot. Runs before all
+				// gates so entry stays observable even if keyword/weapon gates fail downstream.
+				if (a_data.caster == RE::PlayerCharacter::GetSingleton()) {
+					static std::atomic<int> s_mtPlayerProbe{ 0 };
+					if (s_mtPlayerProbe.fetch_add(1) < 50) {
+						auto* statsObj    = a_this ? a_this->GetTargetStatsObject() : nullptr;
+						auto* victimActor = statsObj ? statsObj->As<RE::Actor>() : nullptr;
+						logger::info("[Probe] MT player-caster entry tid={} victim={} spell={} effect={} mag={:.2f}",
+							GetCurrentThreadId(),
+							victimActor ? victimActor->GetFormID() : RE::FormID{ 0 },
+							a_data.magicItem ? a_data.magicItem->GetFormID() : RE::FormID{ 0 },
+							a_data.effect && a_data.effect->baseEffect ? a_data.effect->baseEffect->GetFormID() : RE::FormID{ 0 },
+							a_data.magnitude);
+					}
 				}
 				const auto& cfg = Settings::Get();
 				const auto& f = Forms::Get();
