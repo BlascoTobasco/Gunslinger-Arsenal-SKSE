@@ -58,6 +58,12 @@ namespace Gunslinger
 			g_desiredTraj[a_id] = { a_origin, a_aimPoint, a_angleX, a_angleZ, a_zeroGrav, a_tdmLocked, a_enforce, a_isPrimary, 0, false };
 		}
 
+		void EraseDesiredTrajectory(RE::FormID a_id)
+		{
+			std::scoped_lock lk(g_trajMutex);
+			g_desiredTraj.erase(a_id);
+		}
+
 		bool IsSolidAimLayer(RE::COL_LAYER a_layer)
 		{
 			switch (a_layer) {
@@ -305,7 +311,7 @@ namespace Gunslinger
 					std::scoped_lock lk(g_trajMutex);
 					auto             it = g_desiredTraj.find(a_proj->GetFormID());
 					if (it != g_desiredTraj.end() && !it->second.loggedImpact) {
-						it->second.loggedImpact = true;
+						g_desiredTraj.erase(it);  // consume on log: recycled FormIDs must not inherit this entry
 						doLog = true;
 					}
 				}
@@ -322,14 +328,21 @@ namespace Gunslinger
 							}
 						}
 					}
-					float sx = -1.0f, sy = -1.0f, sz = -1.0f;
-					ProjectWorldToScreen(impLoc, sx, sy, sz);
-					const float errDist = (impLoc - a_traj.aimPoint).Length();
-					logger::info("[Ballistics:imp] fid=0x{:08X} t={} impPos=({:.1f},{:.1f},{:.1f}) aimPt=({:.1f},{:.1f},{:.1f}) err={:.1f} impScr=({:.3f},{:.3f}) hit='{}'(0x{:08X})",
-						a_proj->GetFormID(), a_tick,
-						impLoc.x, impLoc.y, impLoc.z,
-						a_traj.aimPoint.x, a_traj.aimPoint.y, a_traj.aimPoint.z,
-						errDist, sx, sy, colName, colId);
+					const float      errDist = (impLoc - a_traj.aimPoint).Length();
+					const RE::FormID impFid = a_proj->GetFormID();
+					// Screen projection deferred to a main-thread task: this hook runs on
+					// BSJobs job threads, where touching WorldRootCamera races rendering.
+					if (auto* tasks = SKSE::GetTaskInterface()) {
+						tasks->AddTask([impFid, a_tick, impLoc, aimPoint = a_traj.aimPoint, errDist, colName, colId]() {
+							float sx = -1.0f, sy = -1.0f, sz = -1.0f;
+							ProjectWorldToScreen(impLoc, sx, sy, sz);
+							logger::info("[Ballistics:imp] fid=0x{:08X} t={} impPos=({:.1f},{:.1f},{:.1f}) aimPt=({:.1f},{:.1f},{:.1f}) err={:.1f} impScr=({:.3f},{:.3f}) hit='{}'(0x{:08X})",
+								impFid, a_tick,
+								impLoc.x, impLoc.y, impLoc.z,
+								aimPoint.x, aimPoint.y, aimPoint.z,
+								errDist, sx, sy, colName, colId);
+						});
+					}
 				}
 			}
 		}
@@ -360,6 +373,60 @@ namespace Gunslinger
 				if (tracked) {
 					PostUpdateCheck(a_this, traj, tick);
 				}
+			}
+			static inline REL::Relocation<decltype(Thunk)> func;
+		};
+
+		// Thread-affinity probe only (passthrough, no behaviour change): logs which
+		// thread runs ProcessImpacts and what it is about to hit. Slot 0xAC SE/AE, 0xAD VR
+		// (CommonLibVR RE/ArrowProjectile.h). Foundation test for a possible Future
+		// ProcessImpacts-side Family B damage hook - do not scale damage here yet.
+		struct ArrowProcessImpactsHook
+		{
+			static bool Thunk(RE::Projectile* a_this)
+			{
+				static std::atomic<int> s_probe{ 0 };
+				if (s_probe.fetch_add(1) < 25) {
+					auto&        rt = a_this->GetProjectileRuntimeData();
+					std::string  hitName = "none";
+					RE::FormID   hitId = 0;
+					if (auto* imp = rt.impacts.front()) {
+						if (auto ref = imp->collidee.get()) {
+							hitId = ref->GetFormID();
+							if (const char* n = ref->GetName(); n && n[0]) {
+								hitName = n;
+							}
+						}
+					}
+					logger::info("[Probe] Arrow ProcessImpacts tid={} fid=0x{:08X} shooterPlayer={} impacts={} weapDmg={:.1f} hit='{}'(0x{:08X})",
+						GetCurrentThreadId(), a_this->GetFormID(), rt.shooter.native_handle() == 0x100000, rt.impacts.size(), rt.weaponDamage, hitName, hitId);
+				}
+				return func(a_this);
+			}
+			static inline REL::Relocation<decltype(Thunk)> func;
+		};
+
+		struct MissileProcessImpactsHook
+		{
+			static bool Thunk(RE::Projectile* a_this)
+			{
+				static std::atomic<int> s_probe{ 0 };
+				if (s_probe.fetch_add(1) < 25) {
+					auto&        rt = a_this->GetProjectileRuntimeData();
+					std::string  hitName = "none";
+					RE::FormID   hitId = 0;
+					if (auto* imp = rt.impacts.front()) {
+						if (auto ref = imp->collidee.get()) {
+							hitId = ref->GetFormID();
+							if (const char* n = ref->GetName(); n && n[0]) {
+								hitName = n;
+							}
+						}
+					}
+					logger::info("[Probe] Missile ProcessImpacts tid={} fid=0x{:08X} shooterPlayer={} impacts={} weapDmg={:.1f} hit='{}'(0x{:08X})",
+						GetCurrentThreadId(), a_this->GetFormID(), rt.shooter.native_handle() == 0x100000, rt.impacts.size(), rt.weaponDamage, hitName, hitId);
+				}
+				return func(a_this);
 			}
 			static inline REL::Relocation<decltype(Thunk)> func;
 		};
@@ -474,6 +541,7 @@ namespace Gunslinger
 						g_spawningExtra = false;
 
 						if (auto extraProj = handle.get()) {
+							EraseDesiredTrajectory(extraProj->GetFormID());
 							if (w.crosshairAim || extraProj->GetProjectileRuntimeData().linearVelocity.Length() <= 10.0f) {
 								EnforceVelocity(extraProj.get(), ld.angleX, ld.angleZ, w.zeroGrav);
 							}
@@ -482,10 +550,10 @@ namespace Gunslinger
 							}
 							const RE::FormID sid = extraProj->GetFormID();
 							if (a_isPellet) {
-								Perks::RegisterPelletScale(sid, w.pelletScale);
+								// pellet-scale registry removed (was write-only, never read)
 							}
 							if (w.mismatched) {
-								Perks::RegisterMismatchedProjectile(sid);
+								// mismatch registry removed (was write-only, never read)
 							}
 						}
 					};
@@ -686,6 +754,7 @@ namespace Gunslinger
 				return res;
 			}
 
+			EraseDesiredTrajectory(spawned->GetFormID());  // drop any stale entry recycled onto this FormID before recording ours
 			const auto  postLaunchPos = spawned->GetPosition();
 			const auto  postLaunchVel = spawned->GetProjectileRuntimeData().linearVelocity;
 			const float postLaunchAngX = spawned->data.angle.x * (180.0f / std::numbers::pi_v<float>);
@@ -733,7 +802,7 @@ namespace Gunslinger
 			if (cfg.bAmmoMismatchPenalty && isArrow && a_data.ammoSource) {
 				if (!f.IsAmmoValidForWeapon(weap, a_data.ammoSource)) {
 					mismatched = true;
-					Perks::RegisterMismatchedProjectile(spawned->GetFormID());
+					// mismatch registry removed (was write-only, never read)
 				}
 			}
 
@@ -744,7 +813,7 @@ namespace Gunslinger
 			if (isShotgun) {
 				std::tie(pellets, spreadDeg) = Ballistics::GetShotgunPelletParams(weap);
 				pelletScale = cfg.fPelletDamageTotalMult / static_cast<float>(pellets);
-				Perks::RegisterPelletScale(spawned->GetFormID(), pelletScale);
+				// pellet-scale registry removed (was write-only, never read)
 			} else if (isAlchStream) {
 				// Alchemist's Maw pressurized liquid stream: 3 tight-cone gravity-arcing globs per 0.10s burst
 				pellets = 3;
@@ -791,29 +860,16 @@ namespace Gunslinger
 				DispatchDeferredShotWork(std::move(work));
 			}
 
-			if (logShot) {
-				RE::NiPoint3 cpTmp{};
-				if (Ballistics::GetCameraForward(pl, cpTmp, camFwd)) {
-					g_lastCamPos = cpTmp;
-				}
-			}
+			// (camera probing for diagnostics deferred to a main-thread task below)
 			if (logShot) {
 				auto*       pcam = RE::PlayerCamera::GetSingleton();
-				auto*       wcam = RE::Main::WorldRootCamera();
+				// wcam removed: job-thread camera reads deferred to main-thread task
 				const bool  is1P = pcam && pcam->IsInFirstPerson();
 				const float plYawDeg = pl->GetAngleZ() * (180.0f / std::numbers::pi_v<float>);
-				float       aimSX = -1.0f, aimSY = -1.0f, aimSZ = -1.0f;
-				ProjectWorldToScreen(aimPoint, aimSX, aimSY, aimSZ);
+				// aim screen projection deferred to main-thread task
+				// (ProjectWorldToScreen deferred)
 
-				RE::NiPoint3 worldUp{ 0.0f, 0.0f, 1.0f };
-				RE::NiPoint3 camRight = camFwd.Cross(worldUp);
-				camRight.Unitize();
-				RE::NiPoint3 camUp = camRight.Cross(camFwd);
-				camUp.Unitize();
-				const RE::NiPoint3 relOrig = postLaunchPos - g_lastCamPos;
-				const float        oR = relOrig.Dot(camRight);
-				const float        oF = relOrig.Dot(camFwd);
-				const float        oU = relOrig.Dot(camUp);
+				// relRFU camera-frame offsets removed (job-thread camera reads deferred)
 
 				std::string pickName = "none";
 				RE::FormID  pickId = 0;
@@ -823,54 +879,49 @@ namespace Gunslinger
 						pickName = n;
 					}
 				}
-				const auto  scr = RE::BSGraphics::Renderer::GetScreenSize();
-				const float portW = wcam ? wcam->GetRuntimeData2().port.GetWidth() : 0.0f;
-				const float portH = wcam ? wcam->GetRuntimeData2().port.GetHeight() : 0.0f;
-				const auto  wPos = wcam ? wcam->world.translate : RE::NiPoint3{};
-				const auto  wX = wcam ? wcam->world.rotate.GetVectorX() : RE::NiPoint3{};
-				const auto  rY = (pcam && pcam->cameraRoot) ? pcam->cameraRoot->world.rotate.GetVectorY() : RE::NiPoint3{};
+				// screen/camera reads removed here (deferred to main-thread task)
 
 				logger::info("[Ballistics:launch] fid=0x{:08X} weap='{}' 1P={} arrow={} useOrigIn={} autoAimIn={} plYaw={:.1f} origAng=({:.1f},{:.1f}) wantAng=({:.1f},{:.1f}) postAng=({:.1f},{:.1f})",
 					spawned->GetFormID(), weap->GetName(), is1P, isArrow, useOrigIn, autoAimIn, plYawDeg,
 					origXDeg, origZDeg,
 					targetAngleX * (180.0f / std::numbers::pi_v<float>), targetAngleZ * (180.0f / std::numbers::pi_v<float>),
 					postLaunchAngX, postLaunchAngZ);
-				logger::info("[Ballistics:geom] fid=0x{:08X} inOrig=({:.1f},{:.1f},{:.1f}) spawnPos=({:.1f},{:.1f},{:.1f}) pull={} relRFU=({:.1f},{:.1f},{:.1f}) aimPt=({:.1f},{:.1f},{:.1f}) aimScr=({:.3f},{:.3f}) hitDist={:.0f} pick='{}'(0x{:08X},L={}) tdmLock={} postVel=({:.0f},{:.0f},{:.0f})",
+				logger::info("[Ballistics:geom] fid=0x{:08X} inOrig=({:.1f},{:.1f},{:.1f}) spawnPos=({:.1f},{:.1f},{:.1f}) pull={} aimPt=({:.1f},{:.1f},{:.1f}) hitDist={:.0f} pick='{}'(0x{:08X},L={}) tdmLock={} postVel=({:.0f},{:.0f},{:.0f})",
 					spawned->GetFormID(),
 					inOrigin.x, inOrigin.y, inOrigin.z,
 					postLaunchPos.x, postLaunchPos.y, postLaunchPos.z,
 					g_lastPulledOrigin,
-					oR, oF, oU,
-					aimPoint.x, aimPoint.y, aimPoint.z, aimSX, aimSY,
+					aimPoint.x, aimPoint.y, aimPoint.z,
 					hitDist, pickName, pickId, g_lastPickLayer, tdmLocked,
 					postLaunchVel.x, postLaunchVel.y, postLaunchVel.z);
-				logger::info("[Ballistics:cam] fid=0x{:08X} scr={}x{} xhScr=({:.3f},{:.3f}) xhRaw=({:.1f},{:.1f}) rect=({:.0f},{:.0f},{:.0f},{:.0f}) yMode={} camPos=({:.1f},{:.1f},{:.1f}) camFwd=({:.2f},{:.2f},{:.2f})",
-					spawned->GetFormID(), scr.width, scr.height,
-					g_crosshairNormX.load(std::memory_order_relaxed),
-					g_crosshairNormY.load(std::memory_order_relaxed),
-					g_crosshairRawX.load(std::memory_order_relaxed),
-					g_crosshairRawY.load(std::memory_order_relaxed),
-					g_crosshairRectL.load(std::memory_order_relaxed),
-					g_crosshairRectT.load(std::memory_order_relaxed),
-					g_crosshairRectR.load(std::memory_order_relaxed),
-					g_crosshairRectB.load(std::memory_order_relaxed),
-					g_rayYMode.load(std::memory_order_relaxed),
-					g_lastCamPos.x, g_lastCamPos.y, g_lastCamPos.z,
-					camFwd.x, camFwd.y, camFwd.z);
-				(void)portW;
-				(void)portH;
-				(void)wPos;
-				(void)wX;
-				(void)rY;
-				{
-					const RE::NiPoint3 relCam = postLaunchPos - g_lastCamPos;
-					const float fwdAlong = relCam.Dot(camFwd);
-					const RE::NiPoint3 latVec = relCam - camFwd * fwdAlong;
-					const float latOff = latVec.Length();
-					const float camPitchDeg = std::asin(std::clamp(camFwd.z, -1.0f, 1.0f)) * (180.0f / std::numbers::pi_v<float>);
-					const bool tdmLockedNow = g_tdmApi && g_tdmApi->GetTargetLockState();
-					logger::info("[Ballistics:aimdiag] fid=0x{:08X} 1P={} crosshairCfg={} tdmLockNow={} postPitch={:.1f} camPitch={:.1f} latOff={:.1f} fwdAlong={:.1f}",
-						spawned->GetFormID(), is1P, cfg.bCrosshairAimCorrection, tdmLockedNow, postLaunchAngX, camPitchDeg, latOff, fwdAlong);
+				// Camera diagnostics deferred to a main-thread task: this thunk can run
+				// on BSJobs job threads, where WindowPointToRay / camera reads race rendering.
+				if (auto* tasks = SKSE::GetTaskInterface()) {
+					const RE::FormID diagFid = spawned->GetFormID();
+					const RE::NiPoint3 diagSpawnPos = postLaunchPos;
+					const float diagPostAngX = postLaunchAngX;
+					const bool diagCrosshair = cfg.bCrosshairAimCorrection;
+					tasks->AddTask([diagFid, diagSpawnPos, diagPostAngX, diagCrosshair]() {
+						auto* pl2 = RE::PlayerCharacter::GetSingleton();
+						if (!pl2) {
+							return;
+						}
+						auto* pcam2 = RE::PlayerCamera::GetSingleton();
+						const bool is1P2 = pcam2 && pcam2->IsInFirstPerson();
+						RE::NiPoint3 camPos2{}, camFwd2{};
+						if (!Ballistics::GetCameraForward(pl2, camPos2, camFwd2)) {
+							return;
+						}
+						const RE::NiPoint3 relCam = diagSpawnPos - camPos2;
+						const float fwdAlong = relCam.Dot(camFwd2);
+						const RE::NiPoint3 latVec = relCam - camFwd2 * fwdAlong;
+						const float latOff = latVec.Length();
+						const float camPitchDeg = std::asin(std::clamp(camFwd2.z, -1.0f, 1.0f)) * (180.0f / std::numbers::pi_v<float>);
+						const float postPitchUpDeg = -diagPostAngX;  // angle.x is down-positive; camPitch is up-positive
+						const bool tdmLockedNow = g_tdmApi && g_tdmApi->GetTargetLockState();
+						logger::info("[Ballistics:aimdiag] fid=0x{:08X} 1P={} crosshairCfg={} tdmLockNow={} postAngX={:.1f} postPitchUp={:.1f} camPitch={:.1f} pitchGap={:.1f} latOff={:.1f} fwdAlong={:.1f}",
+							diagFid, is1P2, diagCrosshair, tdmLockedNow, diagPostAngX, postPitchUpDeg, camPitchDeg, postPitchUpDeg - camPitchDeg, latOff, fwdAlong);
+					});
 				}
 			}
 
@@ -949,6 +1000,11 @@ namespace Gunslinger
 		ArrowUpdateImplHook::func = arrowVT.write_vfunc(updateImplSlot, ArrowUpdateImplHook::Thunk);
 		REL::Relocation<std::uintptr_t> missileVT{ RE::VTABLE_MissileProjectile[0] };
 		MissileUpdateImplHook::func = missileVT.write_vfunc(updateImplSlot, MissileUpdateImplHook::Thunk);
+
+		const std::size_t               impactsSlot = REL::Module::IsVR() ? 0xAD : 0xAC;
+		ArrowProcessImpactsHook::func = arrowVT.write_vfunc(impactsSlot, ArrowProcessImpactsHook::Thunk);
+		MissileProcessImpactsHook::func = missileVT.write_vfunc(impactsSlot, MissileProcessImpactsHook::Thunk);
+		logger::info("Installed ProcessImpacts thread probes (slot 0x{:X}).", impactsSlot);
 
 		if (auto* holder = RE::ScriptEventSourceHolder::GetSingleton()) {
 			holder->AddEventSink(EquipEventSink::GetSingleton());

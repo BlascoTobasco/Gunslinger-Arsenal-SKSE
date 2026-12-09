@@ -221,6 +221,10 @@ namespace Gunslinger
 					return RE::BSEventNotifyControl::kContinue;
 				}
 				const std::string_view tag = a_event->tag.data() ? a_event->tag.data() : "";
+				static std::atomic<int> s_animProbe{ 0 };
+				if (s_animProbe.fetch_add(1) < 25) {
+					logger::info("[Probe] AnimEvent tid={} tag={}", GetCurrentThreadId(), tag);
+				}
 				Trigger::OnAnimEvent(tag);
 				if (tag == "FootLeft" || tag == "FootRight" || tag == "JumpUp") {
 					Perks::OnPlayerMoved();
@@ -403,6 +407,16 @@ namespace Gunslinger
 				}
 
 				PlaySound(stopWindDown);
+				// stopAutoAnim stops (mag empty / Embermill overheat / invalid state) must also
+				// clear autoActive, otherwise next frame re-arms feeding and respams attackStop
+				// + wind-down every frame while LMB is held.
+				if (stopAutoAnim) {
+					std::scoped_lock lk(g_feed.mutex);
+					if (g_feed.autoActive) {
+						g_feed.autoActive = false;
+						ClearHeldRight(g_feed.abHandler);
+					}
+				}
 				if (stopAutoAnim) {
 					pl->NotifyAnimationGraph("attackStop");
 				}
@@ -415,6 +429,11 @@ namespace Gunslinger
 								dryWindDown = g_feed.activeCfg->windDownSound;
 							}
 							g_feed.feeding = false;
+						}
+						{
+							std::scoped_lock lk(g_feed.mutex);
+							g_feed.autoActive = false;
+							ClearHeldRight(g_feed.abHandler);
 						}
 						PlaySound(dryWindDown);
 						pl->NotifyAnimationGraph("attackStop");

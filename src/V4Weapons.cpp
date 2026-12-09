@@ -498,7 +498,7 @@ namespace Gunslinger
 			int tier = 1;
 			{
 				std::scoped_lock lk(g_v4.mutex);
-				if (ElapsedSec(g_v4.tonalLastRelease, now) <= 6.0f) {
+				if (ElapsedSec(g_v4.tonalLastRelease, now) <= 1.5f) {  // match the launch-side tier window (was 6.0f: stale tiers stuck long after an aborted charge)
 					tier = g_v4.tonalLastTier;
 				}
 			}

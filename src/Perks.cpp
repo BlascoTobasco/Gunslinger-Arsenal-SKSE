@@ -30,8 +30,6 @@ namespace Gunslinger
 			RE::FormID               chamberTarget{ 0 };
 			bool                     chamberReady{ false };
 
-			std::unordered_map<RE::FormID, float>      pelletScales;
-			std::unordered_set<RE::FormID>             mismatchedProjs;
 			std::unordered_map<RE::FormID, std::chrono::steady_clock::time_point> proneTargets;
 		};
 
@@ -387,6 +385,10 @@ namespace Gunslinger
 				static std::atomic<int> s_mtFires{ 0 };
 				if (s_mtFires.fetch_add(1) == 0) {
 					logger::info("[Perks] MT hook fired (first), casterIsPlayer={}", a_data.caster == RE::PlayerCharacter::GetSingleton());
+				static std::atomic<int> s_mtProbe{ 0 };
+				if (s_mtProbe.fetch_add(1) < 25) {
+					logger::info("[Probe] MT entry tid={} casterIsPlayer={}", GetCurrentThreadId(), a_data.caster == RE::PlayerCharacter::GetSingleton());
+				}
 				}
 				const auto& cfg = Settings::Get();
 				const auto& f = Forms::Get();
@@ -500,7 +502,7 @@ namespace Gunslinger
 					}
 				}
 				const bool res = func(a_this, a_data);
-				if (postEffects && victim && !victim->IsDead()) {
+				if (postEffects && victim) {  // queue even on synchronous kill: Coup III branch needs the dead victim; other branches guard on alive inside the task
 					const RE::ActorHandle victimHandle = victim->GetHandle();
 					if (auto* tasks = SKSE::GetTaskInterface()) {
 						tasks->AddTask([victimHandle, fam, dist, hpPct, akimbo, fresh, detected, leftHand, hStacks, sIdx, knockdown, followupMark, now, coupLethal, coupVictimPos]() {
@@ -761,8 +763,6 @@ namespace Gunslinger
 		g_state.chamberTarget = 0;
 		g_state.chamberReady = false;
 		g_state.lastWeapon = nullptr;
-		g_state.pelletScales.clear();
-		g_state.mismatchedProjs.clear();
 		g_state.proneTargets.clear();
 	}
 
@@ -783,31 +783,6 @@ namespace Gunslinger
 		std::scoped_lock lk(g_state.mutex);
 		g_state.lastWeapon = a_weap;
 		g_state.freshShots += 1;
-	}
-
-	void Perks::RegisterPelletScale(RE::FormID a_projId, float a_scale)
-	{
-		std::scoped_lock lk(g_state.mutex);
-		if (g_state.pelletScales.size() > 1024) {
-			g_state.pelletScales.clear();
-		}
-		g_state.pelletScales[a_projId] = a_scale;
-	}
-
-	void Perks::RegisterMismatchedProjectile(RE::FormID a_projId)
-	{
-		std::scoped_lock lk(g_state.mutex);
-		if (g_state.mismatchedProjs.size() > 1024) {
-			g_state.mismatchedProjs.clear();
-		}
-		g_state.mismatchedProjs.insert(a_projId);
-	}
-
-	void Perks::ClearProjectileState(RE::FormID a_projId)
-	{
-		std::scoped_lock lk(g_state.mutex);
-		g_state.pelletScales.erase(a_projId);
-		g_state.mismatchedProjs.erase(a_projId);
 	}
 
 	float Perks::ComputeBaseFamilyMultiplier(RE::PlayerCharacter* a_player, GunFamily)
