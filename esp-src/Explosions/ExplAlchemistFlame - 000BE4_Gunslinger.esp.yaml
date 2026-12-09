@@ -6,7 +6,6 @@ ObjectBounds:
 Model:
   File: Effects\ImpactEffects\FireballImpact01.nif
 Sound1: 02518E:Skyrim.esm
-PlacedObject: 000BE7:Gunslinger.esp
 Force: 3
 Damage: 14
 Radius: 95

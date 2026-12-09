@@ -6,7 +6,6 @@ ObjectBounds:
 Model:
   File: Effects\ImpactEffects\ImpactFrostSmall01.nif
 Sound1: 03EDD8:Skyrim.esm
-PlacedObject: 000BE8:Gunslinger.esp
 Force: 3
 Damage: 12
 Radius: 95

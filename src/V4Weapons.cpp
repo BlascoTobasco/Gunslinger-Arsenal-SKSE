@@ -420,6 +420,26 @@ namespace Gunslinger
 		const RE::ActorHandle vHandle = a_victim->GetHandle();
 		const float           curHP = a_victim->AsActorValueOwner() ? a_victim->AsActorValueOwner()->GetActorValue(RE::ActorValue::kHealth) : 9999.0f;
 
+		// 0. Alchemist's Maw: impact DoT from the active tank mode. Ground pools removed
+		// 2026-12-10 (sustained PlacedObject hazard placement correlated with the heap-
+		// corruption/hang incidents, and projectile+pool AoE was overpowered); the former
+		// pool spells now apply on hit instead. Skip victims already carrying the effect so
+		// sustained bursts do not recast every glob.
+		if (a_weap == f.weapAlchemistsMaw) {
+			const int              mode = GetAlchemistMode();
+			RE::SpellItem*         dotSpell = (mode == 1) ? f.spAlchFrost : ((mode == 2) ? f.spAlchPoison : f.spAlchFlame);
+			RE::EffectSetting*     dotEffect = (mode == 1) ? f.efAlchFrost : ((mode == 2) ? f.efAlchPoison : f.efAlchFlame);
+			const bool             alreadyDoT = dotEffect && a_victim->AsMagicTarget() && a_victim->AsMagicTarget()->HasMagicEffect(dotEffect);
+			if (dotSpell && !alreadyDoT && !a_victim->IsDead()) {
+				Perks::CastOnDeferred(dotSpell, a_victim, a_player);
+				static std::atomic<int> s_mawDoTLog{ 0 };
+				if (s_mawDoTLog.fetch_add(1) < 25) {
+					logger::info("[V4] Maw impact DoT: mode={} spell=0x{:08X} victim=0x{:08X}", mode, dotSpell->GetFormID(), vid);
+				}
+			}
+			return;
+		}
+
 		// 1. Gilded Sovereign: Opening Salvo (2x + stagger + Gilded Mark); +35% vs Marked; kill bounty
 		if (a_weap == f.weapGildedSovereign) {
 			const bool isMarked = f.efGildedMark && a_victim->AsMagicTarget() && a_victim->AsMagicTarget()->HasMagicEffect(f.efGildedMark);

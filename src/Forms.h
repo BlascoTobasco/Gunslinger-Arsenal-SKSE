@@ -228,6 +228,12 @@ namespace Gunslinger
 		RE::SpellItem*              spEmbermillVent{ nullptr };
 		RE::SpellItem*              spShadowMuffle{ nullptr };
 		RE::SpellItem*              spSithisVeil{ nullptr };
+		RE::SpellItem*              spAlchFlame{ nullptr };
+		RE::SpellItem*              spAlchFrost{ nullptr };
+		RE::SpellItem*              spAlchPoison{ nullptr };
+		RE::EffectSetting*          efAlchFlame{ nullptr };
+		RE::EffectSetting*          efAlchFrost{ nullptr };
+		RE::EffectSetting*          efAlchPoison{ nullptr };
 		RE::TESBoundObject*         itemGold{ nullptr };
 		RE::BGSSoundDescriptorForm* sndGoldfingerCharge{ nullptr };
 

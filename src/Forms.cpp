@@ -213,6 +213,12 @@ namespace Gunslinger
 		spEmbermillVent = Lookup<RE::SpellItem>(dh, 0x0C02);
 		spShadowMuffle = Lookup<RE::SpellItem>(dh, 0x0C36);
 		spSithisVeil = Lookup<RE::SpellItem>(dh, 0x0C38);
+		spAlchFlame = Lookup<RE::SpellItem>(dh, 0x0C12);
+		spAlchFrost = Lookup<RE::SpellItem>(dh, 0x0C14);
+		spAlchPoison = Lookup<RE::SpellItem>(dh, 0x0C17);
+		efAlchFlame = Lookup<RE::EffectSetting>(dh, 0x0C11);
+		efAlchFrost = Lookup<RE::EffectSetting>(dh, 0x0C13);
+		efAlchPoison = Lookup<RE::EffectSetting>(dh, 0x0C15);
 		itemGold = Lookup<RE::TESBoundObject>(dh, 0x00000F, "Skyrim.esm");
 		sndGoldfingerCharge = Lookup<RE::BGSSoundDescriptorForm>(dh, 0x09D3);
 

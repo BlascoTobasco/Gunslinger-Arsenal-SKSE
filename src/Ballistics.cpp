@@ -778,8 +778,9 @@ namespace Gunslinger
 				DeferredShotWork work;
 				work.bproj = a_data.projectileBase;
 				if (isAlchStream) {
-					// Extra globs use no-pool projectile variants: only the primary glob places a hazard.
-					// (Sustained 24 placements/s correlated with heap corruption + hang; see LOGBOOK 2026-12-09.)
+					// Extra globs use no-pool projectile variants. Ground pools were removed
+					// entirely 2026-12-10 (primary explosion no longer places a hazard either);
+					// impact DoT is applied in V4Weapons::OnWeaponHit instead.
 					const int mawMode = V4Weapons::GetAlchemistMode();
 					work.bprojExtra = (mawMode == 1) ? f.projAlchFrostNoPool : ((mawMode == 2) ? f.projAlchPoisonNoPool : f.projAlchFlameNoPool);
 				}

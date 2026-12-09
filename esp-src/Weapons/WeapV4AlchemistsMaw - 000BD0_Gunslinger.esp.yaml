@@ -18,7 +18,7 @@ Keywords:
 - 000C10:Gunslinger.esp
 Description:
   TargetLanguage: English
-  Value: Pressurized alchemical sprayer lobbing gravity-arced Flame, Frost, or Poison liquid hazards. Bash to cycle tanks.
+  Value: Pressurized alchemical sprayer lobbing gravity-arced Flame, Frost, or Poison globs that burn, chill, or corrode on impact. Bash to cycle tanks.
 FirstPersonModel: 000BD8:Gunslinger.esp
 AttackSound: 0009D6:Gunslinger.esp
 AttackSound2D: 0009D6:Gunslinger.esp
