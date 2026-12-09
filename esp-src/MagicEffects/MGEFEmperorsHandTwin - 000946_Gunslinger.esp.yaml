@@ -3,6 +3,8 @@ EditorID: MGEFEmperorsHandTwin
 Name:
   TargetLanguage: English
   Value: Sovereign Execution
+Keywords:
+- 000AED:Gunslinger.esp
 Flags:
 - Hostile
 - Detrimental

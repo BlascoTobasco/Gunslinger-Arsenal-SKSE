@@ -748,6 +748,10 @@ namespace Gunslinger
 			auto*      moodSpell = undetectedNow ? f.spRosemarySedate : f.spRosemaryFrenzy;
 			if (moodSpell) {
 				Perks::CastOnDeferred(moodSpell, a_victim, a_player);
+				static std::atomic<int> s_rosemaryLog{ 0 };
+				if (s_rosemaryLog.fetch_add(1) < 25) {
+					logger::info("[V4] Rosemary mood cast: undetected={} victim=0x{:08X}", undetectedNow, vid);
+				}
 			}
 			return;
 		}

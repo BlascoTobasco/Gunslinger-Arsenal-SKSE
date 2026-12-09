@@ -13,5 +13,5 @@ TargetType: Self
 Effects:
 - BaseEffect: 000C35:Gunslinger.esp
   Data:
-    Magnitude: -1
+    Magnitude: 1
     Duration: 4

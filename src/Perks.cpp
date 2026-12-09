@@ -304,6 +304,10 @@ namespace Gunslinger
 					}
 					if (f.pkBreach3 && a_pl->HasPerk(f.pkBreach3) && f.spStaggerSingle) {
 						// Flinch every other hostile within 300u of the victim (Coup III enumeration precedent)
+						static std::atomic<int> s_breach3Log{ 0 };
+						if (s_breach3Log.fetch_add(1) < 25) {
+							logger::info("[Perks] Breach III flinch enumeration victim=0x{:08X}", a_tgt->GetFormID());
+						}
 						const auto victimPos = a_tgt->GetPosition();
 						if (auto* plists = RE::ProcessLists::GetSingleton()) {
 							for (auto& ah : plists->highActorHandles) {
@@ -336,6 +340,10 @@ namespace Gunslinger
 			};
 			const float shockRange = (f.pkShock2 && a_pl->HasPerk(f.pkShock2)) ? 300.0f : 200.0f;
 			if (a_fam == GunFamily::Shotgun && f.pkShock1 && a_pl->HasPerk(f.pkShock1) && a_dist <= shockRange) {
+				static std::atomic<int> s_shockLog{ 0 };
+				if (s_shockLog.fetch_add(1) < 25) {
+					logger::info("[Perks] Shockwave proc victim=0x{:08X} range={:.0f}", a_tgt->GetFormID(), shockRange);
+				}
 				const auto centre = a_tgt->GetPosition();
 				const bool shock3 = f.pkShock3 && a_pl->HasPerk(f.pkShock3);
 				forEachHostileNear(centre, shockRange, [&](RE::Actor* other) {
@@ -350,6 +358,10 @@ namespace Gunslinger
 				Perks::Knockdown(a_pl, a_fam, a_tgt);
 			}
 			if (a_fam == GunFamily::Shotgun && f.pkNoWitnesses && a_pl->HasPerk(f.pkNoWitnesses) && a_hpPct < 0.20f) {
+				static std::atomic<int> s_fearLog{ 0 };
+				if (s_fearLog.fetch_add(1) < 25) {
+					logger::info("[Perks] No Witnesses proc victim=0x{:08X}", a_tgt->GetFormID());
+				}
 				const auto centre = a_tgt->GetPosition();
 				forEachHostileNear(centre, 400.0f, [&](RE::Actor* other) {
 					Perks::CastOn(f.spFear400, other, a_pl);
@@ -359,6 +371,10 @@ namespace Gunslinger
 				Perks::CastOn(f.spStaggerSingle, a_tgt, a_pl);
 			}
 			if (a_fam == GunFamily::Heavy && a_heavyStacks >= 10 && f.pkCrater1 && a_pl->HasPerk(f.pkCrater1)) {
+				static std::atomic<int> s_craterLog{ 0 };
+				if (s_craterLog.fetch_add(1) < 25) {
+					logger::info("[Perks] Crater proc victim=0x{:08X} stacks={}", a_tgt->GetFormID(), a_heavyStacks);
+				}
 				const auto centre = a_tgt->GetPosition();
 				const bool crater3 = f.pkCrater3 && a_pl->HasPerk(f.pkCrater3);
 				const bool crater2 = f.pkCrater2 && a_pl->HasPerk(f.pkCrater2);
