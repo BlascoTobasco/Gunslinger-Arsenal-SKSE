@@ -5,7 +5,7 @@ Name:
   Value: Sustained Fire III
 Description:
   TargetLanguage: English
-  Value: +1% per consecutive heavy hit on one target, up to +100%.
+  Value: +1% per consecutive heavy hit on one target, up to +100%. Requires Gunslinging 60.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

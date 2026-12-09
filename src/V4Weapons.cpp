@@ -312,7 +312,7 @@ namespace Gunslinger
 				tasks->AddTask([]() {
 					auto* p = RE::PlayerCharacter::GetSingleton();
 					const auto& ff = Forms::Get();
-					if (p && !p->IsDead() && ff.spEmbermillVent) {
+					if (p && !p->IsDead()) {
 						// Vent as a forward-offset explosion sphere (no direct Health effect on the player,
 						// who would otherwise take the spell magnitude as self-damage on top of the blast).
 						const float hdVent = p->GetAimHeading();

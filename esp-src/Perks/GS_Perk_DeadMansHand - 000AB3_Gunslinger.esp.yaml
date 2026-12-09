@@ -5,7 +5,7 @@ Name:
   Value: Dead Man's Hand
 Description:
   TargetLanguage: English
-  Value: 'Akimbo: hit the same target with both hands within 1.5s for +100% and a knockdown.'
+  Value: 'Akimbo: hit the same target with both hands within 1.5s for +100% and a knockdown. Requires Gunslinging 90.'
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

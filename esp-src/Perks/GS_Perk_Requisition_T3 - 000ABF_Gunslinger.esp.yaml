@@ -5,7 +5,7 @@ Name:
   Value: Cold Bore III
 Description:
   TargetLanguage: English
-  Value: +125% against a target that has not detected you, and the shot staggers.
+  Value: +125% against a target that has not detected you, and the shot staggers. Requires Gunslinging 60.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

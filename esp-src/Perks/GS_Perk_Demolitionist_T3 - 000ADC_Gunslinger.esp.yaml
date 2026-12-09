@@ -5,7 +5,7 @@ Name:
   Value: Crater III
 Description:
   TargetLanguage: English
-  Value: Enemies within 150 units are knocked down instead.
+  Value: Enemies within 150 units are knocked down instead. Requires Gunslinging 60.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

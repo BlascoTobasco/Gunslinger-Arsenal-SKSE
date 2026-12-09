@@ -1,0 +1,17 @@
+FormKey: 000C54:Gunslinger.esp
+EditorID: GS_SpellStaggerSingle2s
+Name:
+  TargetLanguage: English
+  Value: Stagger
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000B81:Gunslinger.esp
+  Data:
+    Magnitude: 1.5
+    Duration: 2

@@ -5,7 +5,7 @@ Name:
   Value: Double Tap III
 Description:
   TargetLanguage: English
-  Value: The third shot also knocks the target down.
+  Value: The third shot also knocks the target down. Requires Gunslinging 60.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

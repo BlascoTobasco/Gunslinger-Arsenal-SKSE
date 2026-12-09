@@ -90,6 +90,9 @@ namespace Gunslinger
 				return false;
 			}
 			const auto& f = Forms::Get();
+			if (auto* state = a_tgt->AsActorState(); state && state->GetKnockState() == RE::KNOCK_STATE_ENUM::kDown) {
+				return true;  // genuinely knocked down (explosions, pushes), not only Kneecapper-marked
+			}
 			if (f.efProne && a_tgt->AsMagicTarget() && a_tgt->AsMagicTarget()->HasMagicEffect(f.efProne)) {
 				return true;
 			}
@@ -224,7 +227,8 @@ namespace Gunslinger
 				return 0.50f;
 			}
 			if (a_fam == GunFamily::Shotgun && f.pkDouble1 && a_pl->HasPerk(f.pkDouble1) && g_state.shotIndex >= 2) {
-				if (g_state.shotIndex == 2 || (f.pkDouble2 && a_pl->HasPerk(f.pkDouble2))) {
+				const bool hasDouble2 = f.pkDouble2 && a_pl->HasPerk(f.pkDouble2);
+				if (g_state.shotIndex == 2 || (hasDouble2 && g_state.shotIndex == 3)) {
 					return 0.50f;
 				}
 			}
@@ -298,9 +302,27 @@ namespace Gunslinger
 				bool isBlocking = false;
 				a_tgt->GetGraphVariableBool("IsBlocking", isBlocking);
 				if (isBlocking) {
-					Perks::CastOn(f.spStaggerSingle, a_tgt, a_pl);
-					if (f.pkBreach3 && a_pl->HasPerk(f.pkBreach3)) {
-						Perks::CastOn(f.spStagger300, a_tgt, a_pl);
+					// Breach is C++-only since 2026-12-10 (ESP ModTargetStagger EPs removed:
+					// they double-fired with this branch and could not express T2 duration).
+					if (f.pkBreach2 && a_pl->HasPerk(f.pkBreach2)) {
+						Perks::CastOn(f.spStaggerSingle2s, a_tgt, a_pl);
+					} else {
+						Perks::CastOn(f.spStaggerSingle, a_tgt, a_pl);
+					}
+					if (f.pkBreach3 && a_pl->HasPerk(f.pkBreach3) && f.spStaggerSingle) {
+						// Flinch every other hostile within 300u of the victim (Coup III enumeration precedent)
+						const auto victimPos = a_tgt->GetPosition();
+						if (auto* plists = RE::ProcessLists::GetSingleton()) {
+							for (auto& ah : plists->highActorHandles) {
+								auto optr = ah.get();
+								auto* other = optr.get();
+								if (!other || other == a_tgt || other->IsDead()) continue;
+								if (!other->IsHostileToActor(a_pl)) continue;
+								if (other->GetPosition().GetDistance(victimPos) <= 300.0f) {
+									Perks::CastOn(f.spStaggerSingle, other, a_pl);
+								}
+							}
+						}
 					}
 				}
 			}

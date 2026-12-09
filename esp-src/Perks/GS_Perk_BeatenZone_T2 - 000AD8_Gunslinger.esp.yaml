@@ -5,7 +5,7 @@ Name:
   Value: Beaten Zone II
 Description:
   TargetLanguage: English
-  Value: 'At 10 stacks: +25% damage.'
+  Value: 'At 10 stacks: +25% damage. Requires Gunslinging 40.'
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

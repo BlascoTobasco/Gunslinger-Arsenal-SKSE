@@ -5,7 +5,7 @@ Name:
   Value: Prone Position II
 Description:
   TargetLanguage: English
-  Value: +35% damage while crouched.
+  Value: +35% damage while crouched. Requires Gunslinging 40.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

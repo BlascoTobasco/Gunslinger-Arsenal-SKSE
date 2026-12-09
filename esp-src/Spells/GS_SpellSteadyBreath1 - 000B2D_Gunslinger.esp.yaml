@@ -7,7 +7,7 @@ MenuDisplayObject: 0435A5:Skyrim.esm
 EquipmentType: 013F44:Skyrim.esm
 Description:
   TargetLanguage: English
-  Value: Zooming in with a gun slows time by 25%.
+  Value: Zooming in with a gun slows time by 50%.
 Flags:
 - IgnoreResistance
 - NoAbsorbOrReflect
@@ -16,8 +16,3 @@ Effects:
 - BaseEffect: 103AD7:Skyrim.esm
   Data:
     Magnitude: 0.5
-  Conditions:
-  - MutagenObjectType: ConditionFloat
-    Data:
-      MutagenObjectType: HasPerkConditionData
-      Perk: 000AB8:Gunslinger.esp

@@ -1,0 +1,566 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Exit-9B/CustomSkills/main/docs/schema/CustomSkill.json",
+  "version": 1,
+  "skydome": {
+    "model": "Interface/Gunslinger/GS_PerkSkydome.nif",
+    "cameraRightPoint": 2
+  },
+  "showMenu": "Gunslinger.esp|AE6",
+  "_doc_xp": "XP maths, verified against the Custom Skills Framework source (Skill.cpp). A shot calls CustomSkills.AdvanceSkill('Gunslinging', 1.5), which grants xp = 1.5 * useMult (0.6) = 0.9. The bar fills against threshold(level) = level^fSkillUseCurve(1.95) * improveMult + improveOffset. So shots-per-level = level^1.95 * improveMult / 0.9. With improveMult 1.5 (the old value) that was 327 shots at level 15 and ~12,000 at level 90, i.e. the skill looked frozen. improveMult 0.10 gives ~22 shots at 15, ~50 at 25, ~145 at 40, ~315 at 60, ~880 at 90. To retune, change improveMult only: shots at level 15 = 218 * improveMult.",
+  "skills": [
+    {
+      "$schema": "https://raw.githubusercontent.com/Exit-9B/CustomSkills/main/docs/schema/skill.json",
+      "id": "Gunslinging",
+      "name": "Gunslinging",
+      "description": "The craft of firearms: pistols, rifles, shotguns and heavy ordnance.",
+      "level": "Gunslinger.esp|AE0",
+      "ratio": "Gunslinger.esp|AE1",
+      "legendary": "Gunslinger.esp|AE2",
+      "showLevelup": "Gunslinger.esp|AE3",
+      "experienceFormula": {
+        "useMult": 0.6,
+        "useOffset": 0.0,
+        "improveMult": 0.1,
+        "improveOffset": 0.0,
+        "enableXPPerRank": true
+      },
+      "nodes": [
+        {
+          "id": "Gunslinger",
+          "perk": "Gunslinger.esp|AA0",
+          "x": 0.0,
+          "y": 0.0,
+          "links": [
+            "SteadyNerves",
+            "Akimbo_T1",
+            "BrassRat_T1",
+            "Shockwave_T1",
+            "SustainedFire_T1"
+          ]
+        },
+        {
+          "id": "SteadyNerves",
+          "perk": "Gunslinger.esp|AA1",
+          "x": -0.8,
+          "y": 0.5,
+          "links": [
+            "ThickCoat"
+          ]
+        },
+        {
+          "id": "ThickCoat",
+          "perk": "Gunslinger.esp|AA2",
+          "x": -1.6,
+          "y": 0.5,
+          "links": [
+            "Salvager"
+          ]
+        },
+        {
+          "id": "Salvager",
+          "perk": "Gunslinger.esp|AA3",
+          "x": -2.4,
+          "y": 0.5
+        },
+        {
+          "id": "DuelistsOpening_T1",
+          "perk": "Gunslinger.esp|AA4",
+          "x": -6.0,
+          "y": 1.2,
+          "links": [
+            "DuelistsOpening_T2"
+          ]
+        },
+        {
+          "id": "DuelistsOpening_T2",
+          "perk": "Gunslinger.esp|AA5",
+          "x": -6.0,
+          "y": 2.0,
+          "links": [
+            "DuelistsOpening_T3"
+          ]
+        },
+        {
+          "id": "DuelistsOpening_T3",
+          "perk": "Gunslinger.esp|AA6",
+          "x": -6.0,
+          "y": 2.8
+        },
+        {
+          "id": "GunsmithsKit_T1",
+          "perk": "Gunslinger.esp|AA7",
+          "x": -5.4,
+          "y": 1.2,
+          "links": [
+            "GunsmithsKit_T2"
+          ]
+        },
+        {
+          "id": "GunsmithsKit_T2",
+          "perk": "Gunslinger.esp|AA8",
+          "x": -5.4,
+          "y": 2.0,
+          "links": [
+            "GunsmithsKit_T3"
+          ]
+        },
+        {
+          "id": "GunsmithsKit_T3",
+          "perk": "Gunslinger.esp|AA9",
+          "x": -5.4,
+          "y": 2.8
+        },
+        {
+          "id": "Akimbo_T1",
+          "perk": "Gunslinger.esp|AAA",
+          "x": -4.8,
+          "y": 1.2,
+          "links": [
+            "Akimbo_T2",
+            "DuelistsOpening_T1",
+            "GunsmithsKit_T1",
+            "CoupDeGrace_T1",
+            "Quickdraw_T1"
+          ]
+        },
+        {
+          "id": "Akimbo_T2",
+          "perk": "Gunslinger.esp|AAB",
+          "x": -4.8,
+          "y": 2.0,
+          "links": [
+            "Akimbo_T3"
+          ]
+        },
+        {
+          "id": "Akimbo_T3",
+          "perk": "Gunslinger.esp|AAC",
+          "x": -4.8,
+          "y": 2.8,
+          "links": [
+            "DeadMansHand"
+          ]
+        },
+        {
+          "id": "CoupDeGrace_T1",
+          "perk": "Gunslinger.esp|AAD",
+          "x": -4.2,
+          "y": 1.2,
+          "links": [
+            "CoupDeGrace_T2"
+          ]
+        },
+        {
+          "id": "CoupDeGrace_T2",
+          "perk": "Gunslinger.esp|AAE",
+          "x": -4.2,
+          "y": 2.0,
+          "links": [
+            "CoupDeGrace_T3"
+          ]
+        },
+        {
+          "id": "CoupDeGrace_T3",
+          "perk": "Gunslinger.esp|AAF",
+          "x": -4.2,
+          "y": 2.8
+        },
+        {
+          "id": "Quickdraw_T1",
+          "perk": "Gunslinger.esp|AB0",
+          "x": -3.6,
+          "y": 1.2,
+          "links": [
+            "Quickdraw_T2"
+          ]
+        },
+        {
+          "id": "Quickdraw_T2",
+          "perk": "Gunslinger.esp|AB1",
+          "x": -3.6,
+          "y": 2.0,
+          "links": [
+            "Quickdraw_T3"
+          ]
+        },
+        {
+          "id": "Quickdraw_T3",
+          "perk": "Gunslinger.esp|AB2",
+          "x": -3.6,
+          "y": 2.8
+        },
+        {
+          "id": "DeadMansHand",
+          "perk": "Gunslinger.esp|AB3",
+          "x": -4.8,
+          "y": 3.6
+        },
+        {
+          "id": "OneShotOneKill_T1",
+          "perk": "Gunslinger.esp|AB4",
+          "x": -2.8,
+          "y": 1.2,
+          "links": [
+            "OneShotOneKill_T2"
+          ]
+        },
+        {
+          "id": "OneShotOneKill_T2",
+          "perk": "Gunslinger.esp|AB5",
+          "x": -2.8,
+          "y": 2.0,
+          "links": [
+            "OneShotOneKill_T3"
+          ]
+        },
+        {
+          "id": "OneShotOneKill_T3",
+          "perk": "Gunslinger.esp|AB6",
+          "x": -2.8,
+          "y": 2.8
+        },
+        {
+          "id": "SteadyBreath_T1",
+          "perk": "Gunslinger.esp|AB7",
+          "x": -2.2,
+          "y": 1.2,
+          "links": [
+            "SteadyBreath_T2"
+          ]
+        },
+        {
+          "id": "SteadyBreath_T2",
+          "perk": "Gunslinger.esp|AB8",
+          "x": -2.2,
+          "y": 2.0,
+          "links": [
+            "SteadyBreath_T3"
+          ]
+        },
+        {
+          "id": "SteadyBreath_T3",
+          "perk": "Gunslinger.esp|AB9",
+          "x": -2.2,
+          "y": 2.8
+        },
+        {
+          "id": "BrassRat_T1",
+          "perk": "Gunslinger.esp|ABA",
+          "x": -1.6,
+          "y": 1.2,
+          "links": [
+            "BrassRat_T2",
+            "OneShotOneKill_T1",
+            "SteadyBreath_T1",
+            "Requisition_T1",
+            "PronePosition_T1"
+          ]
+        },
+        {
+          "id": "BrassRat_T2",
+          "perk": "Gunslinger.esp|ABB",
+          "x": -1.6,
+          "y": 2.0,
+          "links": [
+            "BrassRat_T3"
+          ]
+        },
+        {
+          "id": "BrassRat_T3",
+          "perk": "Gunslinger.esp|ABC",
+          "x": -1.6,
+          "y": 2.8,
+          "links": [
+            "Overwatch"
+          ]
+        },
+        {
+          "id": "Requisition_T1",
+          "perk": "Gunslinger.esp|ABD",
+          "x": -1.0,
+          "y": 1.2,
+          "links": [
+            "Requisition_T2"
+          ]
+        },
+        {
+          "id": "Requisition_T2",
+          "perk": "Gunslinger.esp|ABE",
+          "x": -1.0,
+          "y": 2.0,
+          "links": [
+            "Requisition_T3"
+          ]
+        },
+        {
+          "id": "Requisition_T3",
+          "perk": "Gunslinger.esp|ABF",
+          "x": -1.0,
+          "y": 2.8
+        },
+        {
+          "id": "PronePosition_T1",
+          "perk": "Gunslinger.esp|AC0",
+          "x": -0.4,
+          "y": 1.2,
+          "links": [
+            "PronePosition_T2"
+          ]
+        },
+        {
+          "id": "PronePosition_T2",
+          "perk": "Gunslinger.esp|AC1",
+          "x": -0.4,
+          "y": 2.0,
+          "links": [
+            "PronePosition_T3"
+          ]
+        },
+        {
+          "id": "PronePosition_T3",
+          "perk": "Gunslinger.esp|AC2",
+          "x": -0.4,
+          "y": 2.8
+        },
+        {
+          "id": "Overwatch",
+          "perk": "Gunslinger.esp|AC3",
+          "x": -1.6,
+          "y": 3.6
+        },
+        {
+          "id": "Kneecapper_T1",
+          "perk": "Gunslinger.esp|AC4",
+          "x": 0.4,
+          "y": 1.2,
+          "links": [
+            "Kneecapper_T2"
+          ]
+        },
+        {
+          "id": "Kneecapper_T2",
+          "perk": "Gunslinger.esp|AC5",
+          "x": 0.4,
+          "y": 2.0,
+          "links": [
+            "Kneecapper_T3"
+          ]
+        },
+        {
+          "id": "Kneecapper_T3",
+          "perk": "Gunslinger.esp|AC6",
+          "x": 0.4,
+          "y": 2.8
+        },
+        {
+          "id": "ExecutionersBell_T1",
+          "perk": "Gunslinger.esp|AC7",
+          "x": 1.0,
+          "y": 1.2,
+          "links": [
+            "ExecutionersBell_T2"
+          ]
+        },
+        {
+          "id": "ExecutionersBell_T2",
+          "perk": "Gunslinger.esp|AC8",
+          "x": 1.0,
+          "y": 2.0,
+          "links": [
+            "ExecutionersBell_T3"
+          ]
+        },
+        {
+          "id": "ExecutionersBell_T3",
+          "perk": "Gunslinger.esp|AC9",
+          "x": 1.0,
+          "y": 2.8
+        },
+        {
+          "id": "Shockwave_T1",
+          "perk": "Gunslinger.esp|ACA",
+          "x": 1.6,
+          "y": 1.2,
+          "links": [
+            "Shockwave_T2",
+            "Kneecapper_T1",
+            "ExecutionersBell_T1",
+            "Breach_T1",
+            "DoubleTap_T1"
+          ]
+        },
+        {
+          "id": "Shockwave_T2",
+          "perk": "Gunslinger.esp|ACB",
+          "x": 1.6,
+          "y": 2.0,
+          "links": [
+            "Shockwave_T3"
+          ]
+        },
+        {
+          "id": "Shockwave_T3",
+          "perk": "Gunslinger.esp|ACC",
+          "x": 1.6,
+          "y": 2.8,
+          "links": [
+            "NoWitnesses"
+          ]
+        },
+        {
+          "id": "Breach_T1",
+          "perk": "Gunslinger.esp|ACD",
+          "x": 2.2,
+          "y": 1.2,
+          "links": [
+            "Breach_T2"
+          ]
+        },
+        {
+          "id": "Breach_T2",
+          "perk": "Gunslinger.esp|ACE",
+          "x": 2.2,
+          "y": 2.0,
+          "links": [
+            "Breach_T3"
+          ]
+        },
+        {
+          "id": "Breach_T3",
+          "perk": "Gunslinger.esp|ACF",
+          "x": 2.2,
+          "y": 2.8
+        },
+        {
+          "id": "DoubleTap_T1",
+          "perk": "Gunslinger.esp|AD0",
+          "x": 2.8,
+          "y": 1.2,
+          "links": [
+            "DoubleTap_T2"
+          ]
+        },
+        {
+          "id": "DoubleTap_T2",
+          "perk": "Gunslinger.esp|AD1",
+          "x": 2.8,
+          "y": 2.0,
+          "links": [
+            "DoubleTap_T3"
+          ]
+        },
+        {
+          "id": "DoubleTap_T3",
+          "perk": "Gunslinger.esp|AD2",
+          "x": 2.8,
+          "y": 2.8
+        },
+        {
+          "id": "NoWitnesses",
+          "perk": "Gunslinger.esp|AD3",
+          "x": 1.6,
+          "y": 3.6
+        },
+        {
+          "id": "SustainedFire_T1",
+          "perk": "Gunslinger.esp|AD4",
+          "x": 3.9,
+          "y": 1.2,
+          "links": [
+            "SustainedFire_T2",
+            "Demolitionist_T1"
+          ]
+        },
+        {
+          "id": "SustainedFire_T2",
+          "perk": "Gunslinger.esp|AD5",
+          "x": 3.9,
+          "y": 2.0,
+          "links": [
+            "SustainedFire_T3"
+          ]
+        },
+        {
+          "id": "SustainedFire_T3",
+          "perk": "Gunslinger.esp|AD6",
+          "x": 3.9,
+          "y": 2.8
+        },
+        {
+          "id": "BeatenZone_T1",
+          "perk": "Gunslinger.esp|AD7",
+          "x": 4.5,
+          "y": 1.2,
+          "links": [
+            "BeatenZone_T2"
+          ]
+        },
+        {
+          "id": "BeatenZone_T2",
+          "perk": "Gunslinger.esp|AD8",
+          "x": 4.5,
+          "y": 2.0,
+          "links": [
+            "BeatenZone_T3"
+          ]
+        },
+        {
+          "id": "BeatenZone_T3",
+          "perk": "Gunslinger.esp|AD9",
+          "x": 4.5,
+          "y": 2.8
+        },
+        {
+          "id": "Demolitionist_T1",
+          "perk": "Gunslinger.esp|ADA",
+          "x": 5.1,
+          "y": 1.2,
+          "links": [
+            "Demolitionist_T2",
+            "BeatenZone_T1",
+            "WalkingArsenal_T1"
+          ]
+        },
+        {
+          "id": "Demolitionist_T2",
+          "perk": "Gunslinger.esp|ADB",
+          "x": 5.1,
+          "y": 2.0,
+          "links": [
+            "Demolitionist_T3"
+          ]
+        },
+        {
+          "id": "Demolitionist_T3",
+          "perk": "Gunslinger.esp|ADC",
+          "x": 5.1,
+          "y": 2.8,
+          "links": [
+            "Overpressure"
+          ]
+        },
+        {
+          "id": "WalkingArsenal_T1",
+          "perk": "Gunslinger.esp|ADD",
+          "x": 5.7,
+          "y": 1.2,
+          "links": [
+            "WalkingArsenal_T2"
+          ]
+        },
+        {
+          "id": "WalkingArsenal_T2",
+          "perk": "Gunslinger.esp|ADE",
+          "x": 5.7,
+          "y": 2.0
+        },
+        {
+          "id": "Overpressure",
+          "perk": "Gunslinger.esp|ADF",
+          "x": 4.8,
+          "y": 3.6
+        }
+      ]
+    }
+  ]
+}

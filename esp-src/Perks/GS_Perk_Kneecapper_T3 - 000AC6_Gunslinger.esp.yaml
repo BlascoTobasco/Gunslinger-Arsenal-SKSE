@@ -5,7 +5,7 @@ Name:
   Value: Kneecapper III
 Description:
   TargetLanguage: English
-  Value: The knockdown hits far harder.
+  Value: The knockdown hits far harder. Requires Gunslinging 60.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

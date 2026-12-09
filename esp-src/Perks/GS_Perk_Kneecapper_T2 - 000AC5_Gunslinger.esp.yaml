@@ -5,7 +5,7 @@ Name:
   Value: Kneecapper II
 Description:
   TargetLanguage: English
-  Value: The knockdown range rises to 300 units.
+  Value: The knockdown range rises to 300 units. Requires Gunslinging 40.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

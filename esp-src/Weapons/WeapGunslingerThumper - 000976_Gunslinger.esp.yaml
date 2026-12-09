@@ -1,15 +1,5 @@
 FormKey: 000976:Gunslinger.esp
 EditorID: WeapGunslingerThumper
-VirtualMachineAdapter:
-  Scripts:
-  - Name: GS_DourhallowAutoScript
-    Properties:
-    - MutagenObjectType: ScriptObjectProperty
-      Name: AutoLoaderAbility
-      Object: 00096F:Gunslinger.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: DrawSpeedPerk
-      Object: 105F19:Skyrim.esm
 ObjectBounds:
   First: -11, -24, -18
   Second: 2, 44, 11

@@ -5,7 +5,7 @@ Name:
   Value: Overpressure
 Description:
   TargetLanguage: English
-  Value: At maximum Sustained Fire every heavy shot also detonates, staggering everything within 150 units.
+  Value: At maximum Sustained Fire every heavy shot also detonates, staggering everything within 150 units. Requires Gunslinging 90.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

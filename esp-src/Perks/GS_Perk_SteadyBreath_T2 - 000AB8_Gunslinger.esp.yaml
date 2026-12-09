@@ -5,7 +5,7 @@ Name:
   Value: Steady Breath II
 Description:
   TargetLanguage: English
-  Value: Zooming in with a gun slows time by 50%.
+  Value: Zooming in with a gun slows time by 75%. Requires Gunslinging 40.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

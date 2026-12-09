@@ -19,7 +19,7 @@ Keywords:
 - 0937A4:Skyrim.esm
 Description:
   TargetLanguage: English
-  Value: Advanced pistol with a stacking report. Rapid hits compound up to triple damage.
+  Value: Advanced pistol with a stacking report. Rapid hits within 1 second add +8 damage each, up to +64.
 FirstPersonModel: 000885:Gunslinger.esp
 AttackFailSound: 03C730:Skyrim.esm
 EquipSound: 03DE2C:Skyrim.esm

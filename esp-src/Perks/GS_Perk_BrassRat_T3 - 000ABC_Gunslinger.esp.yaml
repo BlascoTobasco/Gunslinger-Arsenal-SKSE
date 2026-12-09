@@ -5,7 +5,7 @@ Name:
   Value: Chamber Check
 Description:
   TargetLanguage: English
-  Value: Every fourth consecutive rifle hit on the same target is +50%.
+  Value: Every fourth consecutive rifle hit on the same target is +50%. Requires Gunslinging 60.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

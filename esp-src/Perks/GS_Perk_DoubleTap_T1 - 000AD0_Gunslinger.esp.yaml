@@ -5,7 +5,7 @@ Name:
   Value: Double Tap 1
 Description:
   TargetLanguage: English
-  Value: The second shot on the same target within 1s is +50%.
+  Value: The second shot on the same target within 1s is +50%. Requires Gunslinging 20.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

@@ -5,7 +5,7 @@ Name:
   Value: Duelist's Opening 1
 Description:
   TargetLanguage: English
-  Value: 'A pistol hit marks the target for 3s: it takes 40% more physical and spell damage.'
+  Value: 'A pistol hit marks the target for 3s: it takes 40% more physical and spell damage. Requires Gunslinging 20.'
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

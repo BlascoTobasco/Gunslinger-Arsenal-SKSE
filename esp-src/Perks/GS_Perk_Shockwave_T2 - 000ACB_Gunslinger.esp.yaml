@@ -5,7 +5,7 @@ Name:
   Value: Shockwave II
 Description:
   TargetLanguage: English
-  Value: The blast reaches 300 units and staggers twice as hard.
+  Value: The blast reaches 300 units and staggers twice as hard. Requires Gunslinging 40.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

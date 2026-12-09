@@ -5,7 +5,7 @@ Name:
   Value: Akimbo 1
 Description:
   TargetLanguage: English
-  Value: +25% damage while a pistol is in each hand.
+  Value: +25% damage while a pistol is in each hand. Requires Gunslinging 20.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

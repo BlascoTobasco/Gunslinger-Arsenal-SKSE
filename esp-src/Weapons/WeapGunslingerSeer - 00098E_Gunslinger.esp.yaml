@@ -26,7 +26,7 @@ Keywords:
 - 0937A4:Skyrim.esm
 Description:
   TargetLanguage: English
-  Value: Baroque emerald pistol of Jarl Idgrod. Spirit rounds burn the dead and reveal the living.
+  Value: Baroque emerald pistol of Jarl Idgrod. Spirit rounds blast the undead, drain their magicka and stamina, and reveal the living.
 FirstPersonModel: 000987:Gunslinger.esp
 AttackFailSound: 03C730:Skyrim.esm
 EquipSound: 03DE2C:Skyrim.esm

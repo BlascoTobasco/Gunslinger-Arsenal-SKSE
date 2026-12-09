@@ -5,7 +5,7 @@ Name:
   Value: Quickdraw III
 Description:
   TargetLanguage: English
-  Value: The bonus covers the second shot from the same gun.
+  Value: The bonus covers the second shot from the same gun. Requires Gunslinging 60.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

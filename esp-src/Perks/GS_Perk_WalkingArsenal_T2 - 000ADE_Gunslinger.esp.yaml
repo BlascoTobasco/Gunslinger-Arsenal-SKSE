@@ -5,7 +5,7 @@ Name:
   Value: Walking Arsenal II
 Description:
   TargetLanguage: English
-  Value: +15% damage with every gun family.
+  Value: +15% damage with every gun family. Requires Gunslinging 40.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

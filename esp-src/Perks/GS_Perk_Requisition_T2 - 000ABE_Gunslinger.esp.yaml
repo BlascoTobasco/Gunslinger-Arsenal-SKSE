@@ -5,7 +5,7 @@ Name:
   Value: Cold Bore II
 Description:
   TargetLanguage: English
-  Value: +100% against a target that has not detected you.
+  Value: +100% against a target that has not detected you. Requires Gunslinging 40.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

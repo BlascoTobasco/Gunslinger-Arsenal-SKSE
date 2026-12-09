@@ -5,7 +5,7 @@ Name:
   Value: Breach 1
 Description:
   TargetLanguage: English
-  Value: A point-blank blast on a blocking enemy breaks the block and staggers.
+  Value: A point-blank blast on a blocking enemy breaks the block and staggers. Requires Gunslinging 20.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo
@@ -24,21 +24,3 @@ Conditions:
     Perk: 000ACE:Gunslinger.esp
 NumRanks: 1
 Playable: True
-Effects:
-- MutagenObjectType: PerkEntryPointModifyValue
-  Conditions:
-  - Conditions:
-    - MutagenObjectType: ConditionFloat
-      Data:
-        MutagenObjectType: HasPerkConditionData
-        Perk: 000ACE:Gunslinger.esp
-  - RunOnTabIndex: 1
-    Conditions:
-    - MutagenObjectType: ConditionFloat
-      Data:
-        MutagenObjectType: IsBlockingConditionData
-      ComparisonValue: 1
-  EntryPoint: ModTargetStagger
-  PerkConditionTabCount: 2
-  Modification: Multiply
-  Value: 2

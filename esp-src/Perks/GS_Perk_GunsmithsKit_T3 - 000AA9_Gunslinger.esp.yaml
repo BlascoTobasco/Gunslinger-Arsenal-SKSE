@@ -5,7 +5,7 @@ Name:
   Value: Gunsmith's Kit III
 Description:
   TargetLanguage: English
-  Value: Round Swap gains piercing and explosive rounds.
+  Value: Round Swap gains piercing and explosive rounds. Requires Gunslinging 60.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

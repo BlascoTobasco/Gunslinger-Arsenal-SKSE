@@ -5,7 +5,7 @@ Name:
   Value: No Witnesses
 Description:
   TargetLanguage: English
-  Value: A shotgun hit on an enemy under 20% health makes every enemy within 400 units flee.
+  Value: A shotgun hit on an enemy under 20% health makes every enemy within 400 units flee. Requires Gunslinging 90.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

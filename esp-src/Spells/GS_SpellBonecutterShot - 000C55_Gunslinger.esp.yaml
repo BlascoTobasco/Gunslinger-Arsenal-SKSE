@@ -1,0 +1,18 @@
+FormKey: 000C55:Gunslinger.esp
+EditorID: GS_SpellBonecutterShot
+Name:
+  TargetLanguage: English
+  Value: Mortar Shot
+Description:
+  TargetLanguage: English
+  Value: Fired on guillotine bash.
+BaseCost: 5
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Aimed
+Effects:
+- BaseEffect: 000C56:Gunslinger.esp
+  Data:
+    Magnitude: 8
+    Duration: 4

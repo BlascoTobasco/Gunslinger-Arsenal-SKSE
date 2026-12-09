@@ -5,7 +5,7 @@ Name:
   Value: Sustained Fire II
 Description:
   TargetLanguage: English
-  Value: +1% per consecutive heavy hit on one target, up to +60%.
+  Value: +1% per consecutive heavy hit on one target, up to +60%. Requires Gunslinging 40.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

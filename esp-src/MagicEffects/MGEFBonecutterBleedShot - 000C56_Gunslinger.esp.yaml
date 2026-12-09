@@ -1,0 +1,28 @@
+FormKey: 000C56:Gunslinger.esp
+EditorID: MGEFBonecutterBleedShot
+Name:
+  TargetLanguage: English
+  Value: Butcher's Bleed
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 00081E:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Sound: 03C8F8:Skyrim.esm
+- Type: Release
+  Sound: 00081F:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: ''

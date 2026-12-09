@@ -5,7 +5,7 @@ Name:
   Value: Beaten Zone III
 Description:
   TargetLanguage: English
-  Value: 'At 10 stacks: +35% damage.'
+  Value: 'At 10 stacks: +35% damage. Requires Gunslinging 60.'
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

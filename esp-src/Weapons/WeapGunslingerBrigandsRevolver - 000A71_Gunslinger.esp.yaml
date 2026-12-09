@@ -20,7 +20,7 @@ Keywords:
 - 0937A4:Skyrim.esm
 Description:
   TargetLanguage: English
-  Value: Compact six-chamber sidearm favored by outlaws. Slower cycling than flintlocks, but fires high-velocity rounds with 5% armor penetration.
+  Value: Compact six-chamber sidearm favored by outlaws. Slower cycling than flintlocks, but fires high-velocity rounds that reduce armor by 35 points for 4 seconds.
 FirstPersonModel: 000A6B:Gunslinger.esp
 AttackSound: 000A69:Gunslinger.esp
 AttackSound2D: 000A69:Gunslinger.esp

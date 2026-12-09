@@ -22,4 +22,4 @@ SkillUsageMultiplier: 1
 DualCastScale: 1
 Description:
   TargetLanguage: English
-  Value: Bypasses armor, reducing target armor rating by 5% (<mag> points) for <dur> seconds.
+  Value: Bypasses armor, reducing target armor rating by <mag> points for <dur> seconds.

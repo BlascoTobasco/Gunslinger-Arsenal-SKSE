@@ -5,7 +5,7 @@ Name:
   Value: Thick Coat
 Description:
   TargetLanguage: English
-  Value: Take 15% less damage while a gun is drawn.
+  Value: Take 15% less damage while a gun is drawn. Requires Gunslinging 20.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

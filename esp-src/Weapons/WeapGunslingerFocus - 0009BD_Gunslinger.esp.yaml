@@ -2,14 +2,6 @@ FormKey: 0009BD:Gunslinger.esp
 EditorID: WeapGunslingerFocus
 VirtualMachineAdapter:
   Scripts:
-  - Name: GS_DourhallowAutoScript
-    Properties:
-    - MutagenObjectType: ScriptObjectProperty
-      Name: AutoLoaderAbility
-      Object: 0009D2:Gunslinger.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: DrawSpeedPerk
-      Object: 105F19:Skyrim.esm
   - Name: GS_FocusChargeScript
     Properties:
     - MutagenObjectType: ScriptFloatProperty

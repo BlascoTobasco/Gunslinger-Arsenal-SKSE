@@ -5,7 +5,7 @@ Name:
   Value: Quickdraw 1
 Description:
   TargetLanguage: English
-  Value: The first shot from a freshly drawn gun is +50%.
+  Value: The first shot from a freshly drawn gun is +50%. Requires Gunslinging 20.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

@@ -5,7 +5,7 @@ Name:
   Value: Executioner's Bell III
 Description:
   TargetLanguage: English
-  Value: Also works on any enemy under 50% health at close range.
+  Value: Also works on any enemy under 50% health at close range. Requires Gunslinging 60.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

@@ -5,7 +5,7 @@ Name:
   Value: Executioner's Bell II
 Description:
   TargetLanguage: English
-  Value: The point-blank window rises to 300 units.
+  Value: The point-blank window rises to 300 units. Requires Gunslinging 40.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

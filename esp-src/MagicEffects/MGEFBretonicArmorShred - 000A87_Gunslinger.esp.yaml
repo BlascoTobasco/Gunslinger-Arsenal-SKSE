@@ -22,4 +22,4 @@ SkillUsageMultiplier: 1
 DualCastScale: 1
 Description:
   TargetLanguage: English
-  Value: Concussive blast shatters armor, reducing target armor rating by 25% (<mag> points) for <dur> seconds.
+  Value: Concussive blast shatters armor, reducing target armor rating by <mag> points for <dur> seconds.

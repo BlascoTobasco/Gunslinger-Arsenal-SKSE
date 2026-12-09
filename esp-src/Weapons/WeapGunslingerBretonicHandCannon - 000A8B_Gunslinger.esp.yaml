@@ -21,7 +21,7 @@ Keywords:
 - 0937A4:Skyrim.esm
 Description:
   TargetLanguage: English
-  Value: Oversized heavy explosive revolver. Direct impacts detonate a concussive blast dealing 2x damage (1x to surrounding foes) and shattering 25% armor.
+  Value: Oversized heavy explosive revolver. Direct impacts detonate a concussive blast dealing 45 damage and shattering 150 points of armor for 6 seconds.
 FirstPersonModel: 000A8A:Gunslinger.esp
 AttackSound: 000A89:Gunslinger.esp
 AttackSound2D: 000A89:Gunslinger.esp

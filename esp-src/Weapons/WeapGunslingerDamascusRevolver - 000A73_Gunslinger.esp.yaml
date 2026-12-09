@@ -20,7 +20,7 @@ Keywords:
 - 0937A4:Skyrim.esm
 Description:
   TargetLanguage: English
-  Value: Formidable hand cannon forged from patterned Damascus steel. Delivers devastating concussive blasts with 5% armor penetration and 2.0x critical damage.
+  Value: Formidable hand cannon forged from patterned Damascus steel. Delivers devastating concussive blasts that reduce armor by 35 points for 4 seconds, with 2.0x critical damage.
 FirstPersonModel: 000A6D:Gunslinger.esp
 AttackSound: 000A6A:Gunslinger.esp
 AttackSound2D: 000A6A:Gunslinger.esp

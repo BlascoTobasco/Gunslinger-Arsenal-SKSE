@@ -5,7 +5,7 @@ Name:
   Value: Lucky Shot
 Description:
   TargetLanguage: English
-  Value: 10% chance for a shot to deal +100%.
+  Value: 10% chance for a shot to deal +100%. Requires Gunslinging 20.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

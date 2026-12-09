@@ -5,7 +5,7 @@ Name:
   Value: Overwatch
 Description:
   TargetLanguage: English
-  Value: 'Stand still for 3s: the next rifle shot is +100% and knocks the target down.'
+  Value: 'Stand still for 3s: the next rifle shot is +100% and knocks the target down. Requires Gunslinging 90.'
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

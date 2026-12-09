@@ -5,7 +5,7 @@ Name:
   Value: Akimbo II
 Description:
   TargetLanguage: English
-  Value: Akimbo shots also stagger the target.
+  Value: Akimbo shots also stagger the target. Requires Gunslinging 40.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

@@ -20,7 +20,7 @@ Keywords:
 - 0937A4:Skyrim.esm
 Description:
   TargetLanguage: English
-  Value: Standard-issue military service revolver. Fires high-pressure conical cartridges with 5% armor penetration and heavy stopping power.
+  Value: Standard-issue military service revolver. Fires high-pressure conical cartridges that reduce armor by 35 points for 4 seconds, with heavy stopping power.
 FirstPersonModel: 000A6C:Gunslinger.esp
 AttackSound: 000A69:Gunslinger.esp
 AttackSound2D: 000A69:Gunslinger.esp

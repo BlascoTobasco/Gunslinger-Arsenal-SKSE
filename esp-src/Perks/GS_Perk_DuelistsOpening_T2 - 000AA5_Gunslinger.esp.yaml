@@ -5,7 +5,7 @@ Name:
   Value: Duelist's Opening II
 Description:
   TargetLanguage: English
-  Value: The mark lasts 5s and slows the target by 25%.
+  Value: The mark lasts 5s and slows the target by 25%. Requires Gunslinging 40.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

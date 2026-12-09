@@ -5,7 +5,7 @@ Name:
   Value: Crater I
 Description:
   TargetLanguage: English
-  Value: At 10+ Sustained Fire stacks, heavy hits stagger everything within 200 units.
+  Value: At 10+ Sustained Fire stacks, heavy hits stagger everything within 200 units. Requires Gunslinging 20.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo
@@ -16,7 +16,7 @@ Conditions:
 - MutagenObjectType: ConditionFloat
   Data:
     MutagenObjectType: HasPerkConditionData
-    Perk: 000AA0:Gunslinger.esp
+    Perk: 000AD4:Gunslinger.esp
   ComparisonValue: 1
 - MutagenObjectType: ConditionFloat
   Data:

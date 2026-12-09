@@ -21,7 +21,7 @@ Keywords:
 - 0C27BD:Skyrim.esm
 Description:
   TargetLanguage: English
-  Value: Heavy single-shot ordnance rifle. Direct impacts deliver 50 kinetic damage and heavy concussive stagger, detonating a 40-damage shockwave.
+  Value: Heavy single-shot ordnance rifle. Direct impacts deliver 50 kinetic damage and heavy concussive stagger, detonating a 110-damage shockwave.
 FirstPersonModel: 000A91:Gunslinger.esp
 AttackSound: 000A90:Gunslinger.esp
 AttackSound2D: 000A90:Gunslinger.esp

@@ -5,7 +5,7 @@ Name:
   Value: Steady Nerves
 Description:
   TargetLanguage: English
-  Value: Incoming stagger is 75% weaker while a gun is drawn.
+  Value: Incoming stagger is 75% weaker while a gun is drawn. Requires Gunslinging 20.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

@@ -128,6 +128,7 @@ namespace Gunslinger
 		spStagger200 = Lookup<RE::SpellItem>(dh, 0x0AFD);
 		spStagger300 = Lookup<RE::SpellItem>(dh, 0x0AFE);
 		spStaggerSingle = Lookup<RE::SpellItem>(dh, 0x0B82);
+		spStaggerSingle2s = Lookup<RE::SpellItem>(dh, 0x0C54);
 		spFear400 = Lookup<RE::SpellItem>(dh, 0x0AFF);
 		spProne = Lookup<RE::SpellItem>(dh, 0x0B00);
 		spBlast = Lookup<RE::SpellItem>(dh, 0x0B01);
@@ -210,7 +211,6 @@ namespace Gunslinger
 		spChainShackle = Lookup<RE::SpellItem>(dh, 0x0BFD);
 		spSilverBurn = Lookup<RE::SpellItem>(dh, 0x0C00);
 		spSilverDebtBurst = Lookup<RE::SpellItem>(dh, 0x0C01);
-		spEmbermillVent = Lookup<RE::SpellItem>(dh, 0x0C02);
 		spShadowMuffle = Lookup<RE::SpellItem>(dh, 0x0C36);
 		spSithisVeil = Lookup<RE::SpellItem>(dh, 0x0C38);
 		spAlchFlame = Lookup<RE::SpellItem>(dh, 0x0C12);

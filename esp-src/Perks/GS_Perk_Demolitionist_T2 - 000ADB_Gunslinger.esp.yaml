@@ -5,7 +5,7 @@ Name:
   Value: Crater II
 Description:
   TargetLanguage: English
-  Value: The crater reaches 300 units.
+  Value: The crater reaches 300 units. Requires Gunslinging 40.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

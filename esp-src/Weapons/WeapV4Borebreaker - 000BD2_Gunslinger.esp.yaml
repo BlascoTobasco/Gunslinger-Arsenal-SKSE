@@ -19,7 +19,7 @@ Keywords:
 - 0937A4:Skyrim.esm
 Description:
   TargetLanguage: English
-  Value: Wide-bore gilded drum hand cannon. Heavy arcing slugs shatter raised shields for 3x block break and shrapnel shock.
+  Value: Wide-bore gilded drum hand cannon. Heavy arcing slugs knock targets down, drain a blocking foe's stamina to break their guard, and burst with shrapnel.
 FirstPersonModel: 000BDA:Gunslinger.esp
 AttackFailSound: 03C730:Skyrim.esm
 EquipSound: 03DE2C:Skyrim.esm

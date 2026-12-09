@@ -5,7 +5,7 @@ Name:
   Value: Executioner's Bell 1
 Description:
   TargetLanguage: English
-  Value: A point-blank shot on a knocked-down enemy is +150%.
+  Value: A point-blank shot on a knocked-down enemy is +150%. Requires Gunslinging 20.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

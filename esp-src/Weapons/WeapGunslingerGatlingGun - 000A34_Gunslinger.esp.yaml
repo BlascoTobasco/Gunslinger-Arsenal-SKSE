@@ -1,15 +1,5 @@
 FormKey: 000A34:Gunslinger.esp
 EditorID: WeapGunslingerGatlingGun
-VirtualMachineAdapter:
-  Scripts:
-  - Name: GS_GatlingGunAutoScript
-    Properties:
-    - MutagenObjectType: ScriptObjectProperty
-      Name: AutoLoaderAbility
-      Object: 000A32:Gunslinger.esp
-    - MutagenObjectType: ScriptObjectProperty
-      Name: DrawSpeedPerk
-      Object: 105F19:Skyrim.esm
 ObjectBounds:
   First: -15, -25, -12
   Second: 15, 44, 12

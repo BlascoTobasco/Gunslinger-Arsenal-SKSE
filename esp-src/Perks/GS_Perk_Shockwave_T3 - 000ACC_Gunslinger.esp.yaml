@@ -5,7 +5,7 @@ Name:
   Value: Shockwave III
 Description:
   TargetLanguage: English
-  Value: Enemies inside 150 units are knocked down instead.
+  Value: Enemies inside 150 units are knocked down instead. Requires Gunslinging 60.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

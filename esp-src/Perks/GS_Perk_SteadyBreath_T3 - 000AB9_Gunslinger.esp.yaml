@@ -5,7 +5,7 @@ Name:
   Value: Steady Breath III
 Description:
   TargetLanguage: English
-  Value: Zooming slows time by 50%; standing still with a rifle for 3s adds +50% damage.
+  Value: Zooming slows time by 75%; standing still with a rifle for 3s adds +50% damage. Requires Gunslinging 60.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

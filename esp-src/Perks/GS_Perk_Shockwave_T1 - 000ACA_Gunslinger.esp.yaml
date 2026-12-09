@@ -5,7 +5,7 @@ Name:
   Value: Shockwave 1
 Description:
   TargetLanguage: English
-  Value: A point-blank blast staggers every enemy within 200 units.
+  Value: A point-blank blast staggers every enemy within 200 units. Requires Gunslinging 20.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

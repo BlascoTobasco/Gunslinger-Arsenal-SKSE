@@ -7,7 +7,7 @@ MenuDisplayObject: 0435A5:Skyrim.esm
 EquipmentType: 013F44:Skyrim.esm
 Description:
   TargetLanguage: English
-  Value: Zooming in with a gun slows time by 50%.
+  Value: Zooming in with a gun slows time by 75%.
 Flags:
 - IgnoreResistance
 - NoAbsorbOrReflect

@@ -5,7 +5,7 @@ Name:
   Value: Duelist's Opening III
 Description:
   TargetLanguage: English
-  Value: The mark also drains 10 stamina a second, so the target cannot power attack.
+  Value: The mark also drains 10 stamina a second, so the target cannot power attack. Requires Gunslinging 60.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

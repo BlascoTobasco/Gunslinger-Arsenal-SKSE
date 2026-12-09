@@ -139,6 +139,7 @@ namespace Gunslinger
 		RE::SpellItem*     spStagger200{ nullptr };
 		RE::SpellItem*     spStagger300{ nullptr };
 		RE::SpellItem*     spStaggerSingle{ nullptr };
+		RE::SpellItem*     spStaggerSingle2s{ nullptr };
 		RE::SpellItem*     spFear400{ nullptr };
 		RE::SpellItem*     spProne{ nullptr };
 		RE::SpellItem*     spBlast{ nullptr };
@@ -225,7 +226,6 @@ namespace Gunslinger
 		RE::SpellItem*              spChainShackle{ nullptr };
 		RE::SpellItem*              spSilverBurn{ nullptr };
 		RE::SpellItem*              spSilverDebtBurst{ nullptr };
-		RE::SpellItem*              spEmbermillVent{ nullptr };
 		RE::SpellItem*              spShadowMuffle{ nullptr };
 		RE::SpellItem*              spSithisVeil{ nullptr };
 		RE::SpellItem*              spAlchFlame{ nullptr };

@@ -5,7 +5,7 @@ Name:
   Value: Coup de Grace III
 Description:
   TargetLanguage: English
-  Value: A Coup de Grace kill marks every enemy within 300 units.
+  Value: A Coup de Grace kill marks every enemy within 300 units. Requires Gunslinging 60.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo

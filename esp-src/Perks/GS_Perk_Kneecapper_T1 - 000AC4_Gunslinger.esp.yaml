@@ -5,7 +5,7 @@ Name:
   Value: Kneecapper 1
 Description:
   TargetLanguage: English
-  Value: A shotgun hit on a sprinting enemy, or at point-blank range, knocks it down.
+  Value: A shotgun hit on a sprinting enemy, or at point-blank range, knocks it down. Requires Gunslinging 20.
 Conditions:
 - MutagenObjectType: ConditionFloat
   CompareOperator: GreaterThanOrEqualTo
