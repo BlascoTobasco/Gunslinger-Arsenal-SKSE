@@ -578,8 +578,12 @@ namespace Gunslinger
 					weap = eq ? eq->As<RE::TESObjectWEAP>() : nullptr;
 				}
 			}
-			if (!weap || !f.IsGunslingerGun(weap)) {
+			if (!weap) {
 				return g_origLaunch(a_result, a_data);
+			}
+			const bool isGS = f.IsGunslingerGun(weap);
+			if (!isGS && cfg.bCrosshairAimCorrection) {
+				return g_origLaunch(a_result, a_data);  // ON-mode machinery is GS-only by design; OFF falls through for diagnostics
 			}
 
 			const int v4VolleyExtra = V4Weapons::OnProjectileLaunch(pl, weap, a_data);
@@ -774,8 +778,8 @@ namespace Gunslinger
 				pellets = 1;
 			}
 
-			const int  volleyNeed = ((cfg.bMultiBarrelVolley && isArrow && a_data.ammoSource) ? GetVolleyExtraCount(weap, f) : 0) + v4VolleyExtra;
-			const bool doShake = (isArrow && weap != f.weapHeadhunter && !isAlchStream);
+			const int  volleyNeed = ((isGS && cfg.bMultiBarrelVolley && isArrow && a_data.ammoSource) ? GetVolleyExtraCount(weap, f) : 0) + v4VolleyExtra;
+			const bool doShake = (isGS && isArrow && weap != f.weapHeadhunter && !isAlchStream);
 			const bool spawnSpread = (isShotgun || isAlchStream) && (pellets > 1);
 
 			if (spawnSpread || volleyNeed > 0 || mismatched || doShake) {
@@ -871,11 +875,36 @@ namespace Gunslinger
 						const float fwdAlong = relCam.Dot(camFwd2);
 						const RE::NiPoint3 latVec = relCam - camFwd2 * fwdAlong;
 						const float latOff = latVec.Length();
+						// Signed lateral/vertical spawn offset (2026-12-10 diagnostic): latOff alone
+						// is unsigned and hid left-vs-right spawn flips between shots.
+						RE::NiPoint3 camRight = camFwd2.Cross(RE::NiPoint3{ 0.0f, 0.0f, 1.0f });
+						if (camRight.Length() > 0.01f) {
+							camRight.Unitize();
+						} else {
+							camRight = { 1.0f, 0.0f, 0.0f };
+						}
+						const RE::NiPoint3 camUp = camRight.Cross(camFwd2);
+						const float latR = latVec.Dot(camRight);
+						const float latU = latVec.Dot(camUp);
+						// Weapon-node bore direction at task time (diagnostic): separates
+						// bore-aligned travel from aim-angle travel on native launches.
+						float boreYaw = 0.0f, borePitch = 0.0f;
+						bool  haveBore = false;
+						if (auto* proc = pl2->GetActorRuntimeData().currentProcess) {
+							if (auto* wnode = proc->GetWeaponNode(pl2->GetBiped2())) {
+								const RE::NiPoint3 boreDir = wnode->world.rotate.GetVectorY();
+								if (boreDir.Length() > 0.5f) {
+									boreYaw = std::atan2(-boreDir.x, boreDir.y) * (180.0f / std::numbers::pi_v<float>);
+									borePitch = std::asin(std::clamp(boreDir.z, -1.0f, 1.0f)) * (180.0f / std::numbers::pi_v<float>);
+									haveBore = true;
+								}
+							}
+						}
 						const float camPitchDeg = std::asin(std::clamp(camFwd2.z, -1.0f, 1.0f)) * (180.0f / std::numbers::pi_v<float>);
 						const float postPitchUpDeg = -diagPostAngX;  // angle.x is down-positive; camPitch is up-positive
 						const bool tdmLockedNow = g_tdmApi && g_tdmApi->GetTargetLockState();
-						logger::info("[Ballistics:aimdiag] fid=0x{:08X} 1P={} crosshairCfg={} tdmLockNow={} postAngX={:.1f} postPitchUp={:.1f} camPitch={:.1f} pitchGap={:.1f} latOff={:.1f} fwdAlong={:.1f}",
-							diagFid, is1P2, diagCrosshair, tdmLockedNow, diagPostAngX, postPitchUpDeg, camPitchDeg, postPitchUpDeg - camPitchDeg, latOff, fwdAlong);
+						logger::info("[Ballistics:aimdiag] fid=0x{:08X} 1P={} crosshairCfg={} tdmLockNow={} postAngX={:.1f} postPitchUp={:.1f} camPitch={:.1f} pitchGap={:.1f} latOff={:.1f} fwdAlong={:.1f} latR={:.1f} latU={:.1f} boreYP=({:.1f},{:.1f}) haveBore={}",
+							diagFid, is1P2, diagCrosshair, tdmLockedNow, diagPostAngX, postPitchUpDeg, camPitchDeg, postPitchUpDeg - camPitchDeg, latOff, fwdAlong, latR, latU, boreYaw, borePitch, haveBore);
 					});
 				}
 			}
