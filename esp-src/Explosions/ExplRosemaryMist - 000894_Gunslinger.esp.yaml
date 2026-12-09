@@ -1,0 +1,14 @@
+FormKey: 000894:Gunslinger.esp
+EditorID: ExplRosemaryMist
+ObjectBounds:
+  First: -110, -110, -110
+  Second: 110, 110, 110
+Model:
+  File: Weapons\Gunslinger\Pistols\Rosemary\GS_RosemaryMist.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Radius: 320
+ISRadius: 320
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

@@ -1,0 +1,21 @@
+FormKey: 000B8A:Gunslinger.esp
+EditorID: MGEFDevilRangerGhostTimer
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_DevilRangerGhostTimerScript
+Name:
+  TargetLanguage: English
+  Value: Spectral Tether
+Flags:
+- NoMagnitude
+- NoArea
+- HideInUI
+- NoDeathDispel
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

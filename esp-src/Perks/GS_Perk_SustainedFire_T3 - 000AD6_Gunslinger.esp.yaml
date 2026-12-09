@@ -1,0 +1,22 @@
+FormKey: 000AD6:Gunslinger.esp
+EditorID: GS_Perk_SustainedFire_T3
+Name:
+  TargetLanguage: English
+  Value: Sustained Fire III
+Description:
+  TargetLanguage: English
+  Value: +1% per consecutive heavy hit on one target, up to +100%.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 60
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AD5:Gunslinger.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

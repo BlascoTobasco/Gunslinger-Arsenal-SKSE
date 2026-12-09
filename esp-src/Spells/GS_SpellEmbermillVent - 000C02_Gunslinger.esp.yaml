@@ -1,0 +1,17 @@
+FormKey: 000C02:Gunslinger.esp
+EditorID: GS_SpellEmbermillVent
+Name:
+  TargetLanguage: English
+  Value: Furnace Vent
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Self
+Effects:
+- BaseEffect: 000C1A:Gunslinger.esp
+  Data:
+    Magnitude: 75
+    Area: 15

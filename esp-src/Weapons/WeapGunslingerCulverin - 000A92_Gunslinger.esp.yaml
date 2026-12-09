@@ -1,0 +1,51 @@
+FormKey: 000A92:Gunslinger.esp
+EditorID: WeapGunslingerCulverin
+ObjectBounds:
+  First: -7, -16, -3
+  Second: 7, 48, 17
+Name:
+  TargetLanguage: English
+  Value: Culverin
+Model:
+  File: Weapons\Gunslinger\Rifles\Strikethrough\GS_StrikethroughRifle.nif
+ObjectEffect: 000A8F:Gunslinger.esp
+EnchantmentAmount: 3000
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000805:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 000A44:Gunslinger.esp
+- 0937A4:Skyrim.esm
+- 0C27BD:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Heavy single-shot ordnance rifle. Direct impacts deliver 50 kinetic damage and heavy concussive stagger, detonating a 40-damage shockwave.
+FirstPersonModel: 000A91:Gunslinger.esp
+AttackSound: 000A90:Gunslinger.esp
+AttackSound2D: 000A90:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 3500
+  Weight: 18
+  Damage: 115
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 0.85
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 2
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

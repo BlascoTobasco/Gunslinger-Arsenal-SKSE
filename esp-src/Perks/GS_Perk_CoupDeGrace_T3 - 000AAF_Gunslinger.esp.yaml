@@ -1,0 +1,22 @@
+FormKey: 000AAF:Gunslinger.esp
+EditorID: GS_Perk_CoupDeGrace_T3
+Name:
+  TargetLanguage: English
+  Value: Coup de Grace III
+Description:
+  TargetLanguage: English
+  Value: A Coup de Grace kill marks every enemy within 300 units.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 60
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AAE:Gunslinger.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

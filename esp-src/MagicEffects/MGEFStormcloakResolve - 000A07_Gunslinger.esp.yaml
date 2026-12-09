@@ -1,0 +1,20 @@
+FormKey: 000A07:Gunslinger.esp
+EditorID: MGEFStormcloakResolve
+Name:
+  TargetLanguage: English
+  Value: Resolve of the Stormcloaks
+Flags:
+- Recover
+- NoDuration
+- NoArea
+- PowerAffectsMagnitude
+BaseCost: 1
+MagicSkill: Restoration
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: ResistFrost
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

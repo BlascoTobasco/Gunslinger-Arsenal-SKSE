@@ -1,0 +1,21 @@
+FormKey: 000C01:Gunslinger.esp
+EditorID: GS_SpellSilverDebtBurst
+Name:
+  TargetLanguage: English
+  Value: Silver Debt
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000B0D:Gunslinger.esp
+  Data:
+    Magnitude: 65
+    Duration: 1
+- BaseEffect: 000B81:Gunslinger.esp
+  Data:
+    Magnitude: 1
+    Duration: 1

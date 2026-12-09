@@ -1,0 +1,19 @@
+FormKey: 000887:Gunslinger.esp
+EditorID: ProjExakiosBolt
+Model:
+  File: Weapons\Gunslinger\Incarnon\GS_ExakiosPod.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+- Supersonic
+Type: Missile
+Speed: 4000
+Range: 60000
+Light: 01CBB3:Skyrim.esm
+Explosion: 00088B:Gunslinger.esp
+FadeDuration: 0.5
+ImpactForce: 4
+CollisionRadius: 2
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

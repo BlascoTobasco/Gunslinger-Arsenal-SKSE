@@ -1,0 +1,32 @@
+FormKey: 000B52:Gunslinger.esp
+EditorID: GS_MGEFClotting
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_ClotBurstEffectScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BurstExplosion
+      Object: 000B55:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BurstSound
+      Object: 000B87:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BurstSpell
+      Object: 000B71:Gunslinger.esp
+Name:
+  TargetLanguage: English
+  Value: Clotting
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

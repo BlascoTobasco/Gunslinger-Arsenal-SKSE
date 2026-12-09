@@ -1,0 +1,24 @@
+FormKey: 000923:Gunslinger.esp
+EditorID: MGEFGhoulRot
+Name:
+  TargetLanguage: English
+  Value: Ghoul Rot
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+ResistValue: PoisonResist
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

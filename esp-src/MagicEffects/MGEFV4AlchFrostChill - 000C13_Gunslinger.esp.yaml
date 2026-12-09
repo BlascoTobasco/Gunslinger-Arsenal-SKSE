@@ -1,0 +1,23 @@
+FormKey: 000C13:Gunslinger.esp
+EditorID: MGEFV4AlchFrostChill
+Name:
+  TargetLanguage: English
+  Value: Cryo-Sludge
+Keywords:
+- 01CEAE:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- FXPersist
+- PowerAffectsMagnitude
+ResistValue: ResistFrost
+HitShader: 01F03A:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Freezing alchemical sludge deals <mag> frost damage per second and chills movement.

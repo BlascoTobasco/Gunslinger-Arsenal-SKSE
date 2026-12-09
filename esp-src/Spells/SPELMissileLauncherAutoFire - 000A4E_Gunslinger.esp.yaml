@@ -1,0 +1,17 @@
+FormKey: 000A4E:Gunslinger.esp
+EditorID: SPELMissileLauncherAutoFire
+Name:
+  TargetLanguage: English
+  Value: Quadramill 4-round salvo
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Rapid four-round explosive salvo.
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+Effects:
+- BaseEffect: 000A4D:Gunslinger.esp
+  Data: {}

@@ -1,0 +1,21 @@
+FormKey: 000A2E:Gunslinger.esp
+EditorID: MGEFSunbirdRout
+Name:
+  TargetLanguage: English
+  Value: Sunbird Rout
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Demoralize
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

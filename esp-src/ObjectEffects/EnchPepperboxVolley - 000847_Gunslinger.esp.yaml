@@ -1,0 +1,26 @@
+FormKey: 000847:Gunslinger.esp
+EditorID: EnchPepperboxVolley
+Name:
+  TargetLanguage: English
+  Value: Pepperbox Volley
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000808:Gunslinger.esp
+  Data:
+    Magnitude: 28
+- BaseEffect: 000808:Gunslinger.esp
+  Data:
+    Magnitude: 28
+- BaseEffect: 000808:Gunslinger.esp
+  Data:
+    Magnitude: 28
+- BaseEffect: 000808:Gunslinger.esp
+  Data:
+    Magnitude: 28

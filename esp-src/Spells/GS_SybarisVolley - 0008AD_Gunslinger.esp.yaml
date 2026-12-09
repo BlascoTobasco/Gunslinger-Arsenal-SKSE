@@ -1,0 +1,17 @@
+FormKey: 0008AD:Gunslinger.esp
+EditorID: GS_SybarisVolley
+Name:
+  TargetLanguage: English
+  Value: Sybaris Volley
+Description:
+  TargetLanguage: English
+  Value: Extra barrels fired by script volley.
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Aimed
+Effects:
+- BaseEffect: 00083B:Gunslinger.esp
+  Data:
+    Magnitude: 22
+    Duration: 1

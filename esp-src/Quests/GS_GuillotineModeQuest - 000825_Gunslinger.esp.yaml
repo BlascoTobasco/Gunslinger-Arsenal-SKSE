@@ -1,0 +1,12 @@
+FormKey: 000825:Gunslinger.esp
+EditorID: GS_GuillotineModeQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_GuillotineBashFire
+  FileName: ''
+Name:
+  TargetLanguage: English
+  Value: Guillotine Bash Fire
+Flags:
+- StartGameEnabled
+QuestFormVersion: 32

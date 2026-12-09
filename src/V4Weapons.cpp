@@ -115,6 +115,12 @@ namespace Gunslinger
 		}
 	}
 
+	int V4Weapons::GetAlchemistMode()
+	{
+		std::scoped_lock lk(g_v4.mutex);
+		return g_v4.alchMode;
+	}
+
 	void V4Weapons::ResetState()
 	{
 		std::scoped_lock lk(g_v4.mutex);
@@ -307,7 +313,20 @@ namespace Gunslinger
 					auto* p = RE::PlayerCharacter::GetSingleton();
 					const auto& ff = Forms::Get();
 					if (p && !p->IsDead() && ff.spEmbermillVent) {
-						Perks::CastOn(ff.spEmbermillVent, p, p);
+						// Vent as a forward-offset explosion sphere (no direct Health effect on the player,
+						// who would otherwise take the spell magnitude as self-damage on top of the blast).
+						const float hdVent = p->GetAimHeading();
+						const float ptVent = p->GetAimAngle();
+						RE::NiPoint3 ventPos = p->GetPosition();
+						ventPos.z += 70.0f;
+						ventPos.x += std::sin(hdVent) * std::cos(ptVent) * 140.0f;
+						ventPos.y += std::cos(hdVent) * std::cos(ptVent) * 140.0f;
+						ventPos.z += -std::sin(ptVent) * 140.0f;
+						if (ff.exEmbermillVent) {
+							if (auto placed = p->PlaceObjectAtMe(ff.exEmbermillVent, false)) {
+								placed->SetPosition(ventPos);
+							}
+						}
 					}
 				});
 			}
@@ -342,7 +361,7 @@ namespace Gunslinger
 			int        tier = 1;
 			{
 				std::scoped_lock lk(g_v4.mutex);
-				if (ElapsedSec(g_v4.tonalLastRelease, now) <= 0.75f) {
+				if (ElapsedSec(g_v4.tonalLastRelease, now) <= 1.5f) {
 					tier = g_v4.tonalLastTier;
 				} else if (g_v4.tonalHolding) {
 					const float held = ElapsedSec(g_v4.tonalHoldStart, now);
@@ -353,6 +372,14 @@ namespace Gunslinger
 				a_data.projectileBase = f.projTonalOverload;
 			} else if (tier == 2 && f.projTonalLance) {
 				a_data.projectileBase = f.projTonalLance;
+			}
+			return 0;
+		}
+
+		// Alik'r Jezzail: dedicated high-velocity projectile
+		if (a_weap == f.weapJezzail) {
+			if (f.projJezzailFast) {
+				a_data.projectileBase = f.projJezzailFast;
 			}
 			return 0;
 		}
@@ -413,15 +440,19 @@ namespace Gunslinger
 			}
 			const bool lethalOnMarked = (isMarked || opening) && (a_damage >= curHP);
 			if (auto* tasks = SKSE::GetTaskInterface()) {
-				tasks->AddTask([vHandle, opening, lethalOnMarked]() {
+				tasks->AddTask([vHandle, opening, lethalOnMarked, isMarked]() {
 					auto* p = RE::PlayerCharacter::GetSingleton();
 					auto  tPtr = vHandle.get();
 					auto* tgt = tPtr.get();
 					const auto& ff = Forms::Get();
 					if (!p) return;
+					if ((opening || isMarked == false) && tgt && !tgt->IsDead()) {
+						// Mark re-applies whenever unmarked (opening window alone lets sustained fire outlast the 8s mark)
+						if (ff.spGildedMark) Perks::CastOnDeferred(ff.spGildedMark, tgt, p);
+					}
 					if (opening && tgt && !tgt->IsDead()) {
-						if (ff.spGildedMark) Perks::CastOn(ff.spGildedMark, tgt, p);
-						if (ff.spStaggerSingle) Perks::CastOn(ff.spStaggerSingle, tgt, p);
+						if (ff.spStaggerSingle) Perks::CastOnDeferred(ff.spStaggerSingle, tgt, p);
+						logger::info("[V4] Gilded opening salvo: mark+stagger cast on 0x{:08X}", tgt->GetFormID());
 					}
 					if (lethalOnMarked) {
 						if (auto* avo = p->AsActorValueOwner()) {
@@ -453,7 +484,7 @@ namespace Gunslinger
 					Perks::Knockdown(p, GunFamily::Heavy, tgt);
 					if (blocking) {
 						if (auto* avo = tgt->AsActorValueOwner()) {
-							avo->DamageActorValue(RE::ActorValue::kStamina, 120.0f);
+							avo->DamageActorValue(RE::ActorValue::kStamina, avo->GetActorValue(RE::ActorValue::kStamina));  // full drain: block drops at 0 stamina
 						}
 						if (ff.spStaggerSingle) Perks::CastOn(ff.spStaggerSingle, tgt, p);
 					}
@@ -467,7 +498,7 @@ namespace Gunslinger
 			int tier = 1;
 			{
 				std::scoped_lock lk(g_v4.mutex);
-				if (ElapsedSec(g_v4.tonalLastRelease, now) <= 2.0f) {
+				if (ElapsedSec(g_v4.tonalLastRelease, now) <= 6.0f) {
 					tier = g_v4.tonalLastTier;
 				}
 			}
@@ -547,7 +578,7 @@ namespace Gunslinger
 					isShackled = true;
 				}
 				auto& burst = g_v4.chainBursts[vid];
-				if (ElapsedSec(burst.firstHit, now) > 0.22f) {
+				if (ElapsedSec(burst.firstHit, now) > 0.35f) {
 					burst.firstHit = now;
 					burst.hits = 1;
 				} else {
@@ -571,8 +602,8 @@ namespace Gunslinger
 						auto* tgt = tPtr.get();
 						const auto& ff = Forms::Get();
 						if (!p || !tgt || tgt->IsDead()) return;
-						if (ff.spChainShackle) Perks::CastOn(ff.spChainShackle, tgt, p);
-						if (ff.spStaggerSingle) Perks::CastOn(ff.spStaggerSingle, tgt, p);
+						if (ff.spChainShackle) Perks::CastOnDeferred(ff.spChainShackle, tgt, p);
+						if (ff.spStaggerSingle) Perks::CastOnDeferred(ff.spStaggerSingle, tgt, p);
 					});
 				}
 			}
@@ -603,8 +634,8 @@ namespace Gunslinger
 						const auto& ff = Forms::Get();
 						if (!p) return;
 						if (tgt && !tgt->IsDead()) {
-							if (silverTarget && ff.spSilverBurn) Perks::CastOn(ff.spSilverBurn, tgt, p);
-							if (procDebt && ff.spSilverDebtBurst) Perks::CastOn(ff.spSilverDebtBurst, tgt, p);
+							if (silverTarget && ff.spSilverBurn) Perks::CastOnDeferred(ff.spSilverBurn, tgt, p);
+							if (procDebt && ff.spSilverDebtBurst) Perks::CastOnDeferred(ff.spSilverDebtBurst, tgt, p);
 						}
 						if (lethalDebt && ff.itemGold) {
 							p->AddObjectToContainer(ff.itemGold, nullptr, 30, nullptr);
@@ -641,7 +672,12 @@ namespace Gunslinger
 
 		// 8. Hushlock Pistol: +50% undetected stealth damage
 		if (a_weap == f.weapHushlockPistol) {
-			if (a_player->RequestDetectionLevel(a_victim) <= 0) {
+			const bool undetectedNow = Perks::PlayerUndetectedBy(a_victim);
+			static int s_stealthLog = 0;
+			if (s_stealthLog++ < 60) {
+				logger::info("[V4] stealth check weap={} victim=0x{:08X} direct={} undetected={}", a_weap->GetName(), a_victim->GetFormID(), a_victim->RequestDetectionLevel(a_player), undetectedNow);
+			}
+			if (undetectedNow) {
 				a_damage *= 1.50f;
 			}
 			return;
@@ -649,7 +685,12 @@ namespace Gunslinger
 
 		// 9. Shadowmark Carbine: +65% undetected stealth damage; unseen kill grants 4s Shadow Muffle
 		if (a_weap == f.weapShadowmarkCarbine) {
-			if (a_player->RequestDetectionLevel(a_victim) <= 0) {
+			const bool undetectedNow = Perks::PlayerUndetectedBy(a_victim);
+			static int s_stealthLog = 0;
+			if (s_stealthLog++ < 60) {
+				logger::info("[V4] stealth check weap={} victim=0x{:08X} direct={} undetected={}", a_weap->GetName(), a_victim->GetFormID(), a_victim->RequestDetectionLevel(a_player), undetectedNow);
+			}
+			if (undetectedNow) {
 				a_damage *= 1.65f;
 				if (a_damage >= curHP && f.spShadowMuffle) {
 					if (auto* tasks = SKSE::GetTaskInterface()) {
@@ -668,7 +709,12 @@ namespace Gunslinger
 
 		// 10. Sithis's Breath: 2x undetected damage + 120 Magicka drain; unseen kill grants 4s Invisibility (Shadow Veil)
 		if (a_weap == f.weapSithisBreath) {
-			if (a_player->RequestDetectionLevel(a_victim) <= 0) {
+			const bool undetectedNow = Perks::PlayerUndetectedBy(a_victim);
+			static int s_stealthLog = 0;
+			if (s_stealthLog++ < 60) {
+				logger::info("[V4] stealth check weap={} victim=0x{:08X} direct={} undetected={}", a_weap->GetName(), a_victim->GetFormID(), a_victim->RequestDetectionLevel(a_player), undetectedNow);
+			}
+			if (undetectedNow) {
 				a_damage *= 2.00f;
 				const bool unseenKill = (a_damage >= curHP);
 				if (auto* tasks = SKSE::GetTaskInterface()) {

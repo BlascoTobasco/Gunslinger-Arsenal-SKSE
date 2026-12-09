@@ -1,0 +1,23 @@
+FormKey: 00096B:Gunslinger.esp
+EditorID: MGEFGlintstoneHex
+Name:
+  TargetLanguage: English
+  Value: Arcane hex - Magicka regeneration halved
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- FXPersist
+- HideInUI
+- PowerAffectsDuration
+- NoDeathDispel
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: MagickaRate
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: "Arcane Bramble: the target's Magicka regeneration is halved for 5 seconds."

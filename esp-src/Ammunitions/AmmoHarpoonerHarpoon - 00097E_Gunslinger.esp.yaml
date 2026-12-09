@@ -1,0 +1,15 @@
+FormKey: 00097E:Gunslinger.esp
+EditorID: AmmoHarpoonerHarpoon
+ObjectBounds:
+  First: -35, -35, -35
+  Second: 35, 35, 35
+Name:
+  TargetLanguage: English
+  Value: Harpoon
+Model:
+  File: Weapons\Gunslinger\Projectiles\GS_Harpoon.nif
+Keywords:
+- 0917E7:Skyrim.esm
+- 000979:Gunslinger.esp
+Projectile: 00097C:Gunslinger.esp
+Damage: 42

@@ -64,6 +64,7 @@ namespace Gunslinger
 
 		// Globals
 		RE::TESGlobal* skillLevel{ nullptr };
+		RE::TESGlobal* globQuickShotSuppressed{ nullptr };
 		RE::TESGlobal* roundLeft{ nullptr };
 		RE::TESGlobal* roundRight{ nullptr };
 
@@ -76,6 +77,8 @@ namespace Gunslinger
 		RE::BGSPerk* pkDuelist2{ nullptr };
 		RE::BGSPerk* pkDuelist3{ nullptr };
 		RE::BGSPerk* pkKit1{ nullptr };
+		RE::BGSPerk* pkKit2{ nullptr };
+		RE::BGSPerk* pkKit3{ nullptr };
 		RE::BGSPerk* pkAkimbo1{ nullptr };
 		RE::BGSPerk* pkAkimbo2{ nullptr };
 		RE::BGSPerk* pkAkimbo3{ nullptr };
@@ -147,10 +150,12 @@ namespace Gunslinger
 		RE::SpellItem*     spRoundAP{ nullptr };
 		RE::SpellItem*     spRoundExplosive{ nullptr };
 		RE::SpellItem*     powerRoundSwap{ nullptr };
+		RE::SpellItem*     spDiagProbe{ nullptr };
 		RE::BGSExplosion*  exFire{ nullptr };
 		RE::BGSExplosion*  exFrost{ nullptr };
 		RE::BGSExplosion*  exShock{ nullptr };
 		RE::BGSExplosion*  exExplosive{ nullptr };
+		RE::BGSExplosion*  exEmbermillVent{ nullptr };
 
 		// Ammos
 		RE::TESAmmo* ammoBullets{ nullptr };
@@ -186,6 +191,7 @@ namespace Gunslinger
 		RE::TESObjectWEAP* weapHeadhunter{ nullptr };
 
 		// v4.0 world shotguns & 8 unique weapons
+		RE::TESObjectWEAP* weapJezzail{ nullptr };
 		RE::TESObjectWEAP* weapOrcishCoachGun{ nullptr };
 		RE::TESObjectWEAP* weapForswornBlunderbuss{ nullptr };
 		RE::TESObjectWEAP* weapDawnguardShotgun{ nullptr };
@@ -205,9 +211,13 @@ namespace Gunslinger
 		RE::BGSProjectile*          projAlchFlame{ nullptr };
 		RE::BGSProjectile*          projAlchFrost{ nullptr };
 		RE::BGSProjectile*          projAlchPoison{ nullptr };
+		RE::BGSProjectile*          projAlchFlameNoPool{ nullptr };
+		RE::BGSProjectile*          projAlchFrostNoPool{ nullptr };
+		RE::BGSProjectile*          projAlchPoisonNoPool{ nullptr };
 		RE::BGSProjectile*          projTonalLance{ nullptr };
 		RE::BGSProjectile*          projTonalOverload{ nullptr };
 		RE::BGSProjectile*          projSilentSubsonic{ nullptr };
+		RE::BGSProjectile*          projJezzailFast{ nullptr };
 		RE::SpellItem*              spGildedMark{ nullptr };
 		RE::EffectSetting*          efGildedMark{ nullptr };
 		RE::SpellItem*              spTonalChain{ nullptr };

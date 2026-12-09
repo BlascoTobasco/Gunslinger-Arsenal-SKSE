@@ -1,0 +1,29 @@
+FormKey: 000808:Gunslinger.esp
+EditorID: MGEFFlintlockPistolBulletLaunch
+Name:
+  TargetLanguage: English
+  Value: Flintlock Bullet
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 000B83:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 000803:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: Fires a bullet dealing <mag> damage.

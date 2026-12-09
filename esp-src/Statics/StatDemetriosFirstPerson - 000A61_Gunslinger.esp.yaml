@@ -1,0 +1,7 @@
+FormKey: 000A61:Gunslinger.esp
+EditorID: StatDemetriosFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\Demetrios\1stPerson\GS_Demetrios_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

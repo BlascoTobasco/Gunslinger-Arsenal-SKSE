@@ -1,0 +1,7 @@
+FormKey: 0008E2:Gunslinger.esp
+EditorID: StatDevilRangerFirstPerson
+Model:
+  File: Weapons\Gunslinger\Shotguns\DevilRanger\1stPerson\GS_DevilRanger_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

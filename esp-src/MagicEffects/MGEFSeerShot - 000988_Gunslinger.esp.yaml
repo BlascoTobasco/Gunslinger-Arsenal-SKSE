@@ -1,0 +1,30 @@
+FormKey: 000988:Gunslinger.esp
+EditorID: MGEFSeerShot
+Name:
+  TargetLanguage: English
+  Value: Seer Report
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 000B83:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 000978:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: ''

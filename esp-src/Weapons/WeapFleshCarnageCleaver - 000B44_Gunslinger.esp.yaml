@@ -1,0 +1,73 @@
+FormKey: 000B44:Gunslinger.esp
+EditorID: WeapFleshCarnageCleaver
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_FleshboundEquipPerk
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: EffectPerk
+      Object: 000B65:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: HarvestPerk
+      Object: 000B77:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: MarkerSpell
+      Object: 000B78:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: RendPower
+      Object: 000B36:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: UnlockGlobal
+      Object: 000B34:Gunslinger.esp
+ObjectBounds:
+  First: -24, -54, -9
+  Second: 13, 48, 9
+Name:
+  TargetLanguage: English
+  Value: Carnage Cleaver
+Model:
+  File: Weapons\Gunslinger\Flesh\GS_CarnageCleaver.nif
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C7:Skyrim.esm
+AlternateBlockMaterial: 0E64A9:Skyrim.esm
+Keywords:
+- 00081C:Gunslinger.esp
+- 06D932:Skyrim.esm
+- 01E719:Skyrim.esm
+- 08F958:Skyrim.esm
+- 000B2F:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: A two-handed flesh cleaver. Kills charge its bash.
+ImpactDataSet: 0193B8:Skyrim.esm
+FirstPersonModel: 000B49:Gunslinger.esp
+AttackSound: 000B4E:Gunslinger.esp
+AttackSound2D: 000B4E:Gunslinger.esp
+AttackFailSound: 0E4CAC:Skyrim.esm
+EquipSound: 06036A:Skyrim.esm
+UnequipSound: 0605D3:Skyrim.esm
+BasicStats:
+  Value: 400
+  Weight: 8
+  Damage: 42
+Data:
+  AnimationType: TwoHandAxe
+  Unused: 0x000000
+  Speed: 0.7
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1068708659
+  RumbleLeftMotorStrength: 0.5
+  RumbleRightMotorStrength: 1
+  RumbleDuration: 0.33
+  Unknown3: 0x000000000000000000000000
+  Skill: TwoHanded
+  Stagger: 1.15
+Critical:
+  Damage: 12
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+DetectionSoundLevel: Loud

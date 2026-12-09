@@ -1,0 +1,24 @@
+FormKey: 0008E5:Gunslinger.esp
+EditorID: MGEFDevilRangerFrost
+Name:
+  TargetLanguage: English
+  Value: Devil Ranger Frost
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

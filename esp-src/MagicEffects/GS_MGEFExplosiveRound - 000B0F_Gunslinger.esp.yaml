@@ -1,0 +1,21 @@
+FormKey: 000B0F:Gunslinger.esp
+EditorID: GS_MGEFExplosiveRound
+Name:
+  TargetLanguage: English
+  Value: Explosive Round
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+HitShader: 01B212:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

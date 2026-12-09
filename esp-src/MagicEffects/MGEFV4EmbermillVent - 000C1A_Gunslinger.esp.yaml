@@ -1,0 +1,23 @@
+FormKey: 000C1A:Gunslinger.esp
+EditorID: MGEFV4EmbermillVent
+Name:
+  TargetLanguage: English
+  Value: Furnace Overheat Vent
+Keywords:
+- 01CEAD:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- PowerAffectsMagnitude
+ResistValue: ResistFire
+HitShader: 01B212:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Explosion: 000C03:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Self
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Vents superheated furnace steam in a blast cone.

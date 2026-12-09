@@ -1,0 +1,22 @@
+FormKey: 000B0D:Gunslinger.esp
+EditorID: GS_MGEFShockRound
+Name:
+  TargetLanguage: English
+  Value: Arc Round
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+ResistValue: ResistShock
+HitShader: 057C67:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

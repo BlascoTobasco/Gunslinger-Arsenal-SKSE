@@ -1,0 +1,22 @@
+FormKey: 00094D:Gunslinger.esp
+EditorID: ExplQahnaarinPulse
+ObjectBounds:
+  First: -160, -160, -160
+  Second: 160, 160, 160
+Model:
+  File: Effects\FXEmptyObject.nif
+  Data: 0x020000000000000000000000
+ImageSpaceModifier: 0B7A06:Skyrim.esm
+Sound1: 0960EA:Skyrim.esm
+Force: 500
+Damage: 1
+Radius: 315
+ISRadius: 900
+VerticalOffsetMult: 0.5
+Flags:
+- 0x1
+- AlwaysUsesWorldOrientation
+- IgnoreLosCheck
+- IgnoreImageSpaceSwap
+- NoControllerVibration
+SoundLevel: Normal

@@ -1,0 +1,7 @@
+FormKey: 000BA0:Gunslinger.esp
+EditorID: StatV4ForswornBlunderbuss1st
+Model:
+  File: Weapons\Gunslinger\v4\forsworn-blunderbuss\1stPerson\GS_forsworn-blunderbuss_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

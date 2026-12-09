@@ -1,0 +1,18 @@
+FormKey: 0009BA:Gunslinger.esp
+EditorID: ProjFocusBolt
+Model:
+  File: Weapons\Gunslinger\Rifles\Focus\GS_FocusBoltSmall.nif
+Flags:
+- Explosion
+- Supersonic
+Type: Arrow
+Speed: 6500
+Range: 8000
+Light: 10FBF0:Skyrim.esm
+Sound: 058E2E:Skyrim.esm
+FadeDuration: 0.5
+ImpactForce: 4
+CollisionRadius: 1.5
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

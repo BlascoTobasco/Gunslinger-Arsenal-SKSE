@@ -1,0 +1,15 @@
+FormKey: 000811:Gunslinger.esp
+EditorID: ExplFlintlockPistolBulletImpact
+ObjectBounds:
+  First: -5, -5, -5
+  Second: 5, 5, 5
+Model:
+  File: Magic\FireBallExpSmall01.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Force: 15
+Radius: 10
+ISRadius: 10
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

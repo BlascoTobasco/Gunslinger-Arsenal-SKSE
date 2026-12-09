@@ -1,0 +1,16 @@
+FormKey: 000B64:Gunslinger.esp
+EditorID: GS_SpellCarnageMark
+Name:
+  TargetLanguage: English
+  Value: Carnage
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Touch
+Effects:
+- BaseEffect: 000B63:Gunslinger.esp
+  Data:
+    Duration: 20

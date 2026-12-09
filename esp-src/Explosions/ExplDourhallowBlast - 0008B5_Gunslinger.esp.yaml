@@ -1,0 +1,17 @@
+FormKey: 0008B5:Gunslinger.esp
+EditorID: ExplDourhallowBlast
+ObjectBounds:
+  First: -110, -110, -110
+  Second: 110, 110, 110
+Model:
+  File: Magic\FireBallExpSmall01.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 00088D:Gunslinger.esp
+Force: 5
+Damage: 22
+Radius: 107
+ISRadius: 107
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

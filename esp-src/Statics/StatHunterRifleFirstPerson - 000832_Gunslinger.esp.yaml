@@ -1,0 +1,7 @@
+FormKey: 000832:Gunslinger.esp
+EditorID: StatHunterRifleFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\1stPerson\GS_HunterRifle_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

@@ -46,10 +46,22 @@ namespace
 			Gunslinger::Trigger::ResetState();
 			Gunslinger::V4Weapons::ResetState();
 			Gunslinger::AutoLoader::RegisterPlayerSink();
-			if (const auto& f = Gunslinger::Forms::Get(); f.loaded && f.powerRoundSwap) {
-				if (auto* pl = RE::PlayerCharacter::GetSingleton(); pl && !pl->HasSpell(f.powerRoundSwap)) {
-					pl->AddSpell(f.powerRoundSwap);
-				}
+			if (const auto& f = Gunslinger::Forms::Get(); f.loaded) {
+				auto* pl = RE::PlayerCharacter::GetSingleton();
+				auto  grantSpell = [&](RE::SpellItem* a_spell, const char* a_label) {
+					if (!a_spell) {
+						logger::warn("[GS] {} spell form did not resolve on load", a_label);
+						return;
+					}
+					if (pl && !pl->HasSpell(a_spell)) {
+						pl->AddSpell(a_spell);
+						logger::info("[GS] granted {} on load", a_label);
+					} else {
+						logger::info("[GS] {} already known on load", a_label);
+					}
+				};
+				grantSpell(f.powerRoundSwap, "RoundSwap power");
+				grantSpell(f.spDiagProbe, "DiagProbe ability (temp)");
 			}
 			break;
 		default:

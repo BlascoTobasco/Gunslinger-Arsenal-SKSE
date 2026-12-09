@@ -1,0 +1,25 @@
+FormKey: 00090D:Gunslinger.esp
+EditorID: MGEFWintersWoeFrost
+Name:
+  TargetLanguage: English
+  Value: Cryo-Fracture
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Deals <mag> frost damage and deeply chills the target. After 0.5 seconds, a cryo-bloom detonates, leaving a freezing mist that slows all caught within.

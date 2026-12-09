@@ -1,0 +1,7 @@
+FormKey: 000B49:Gunslinger.esp
+EditorID: StatFleshCarnageCleaverFirstPerson
+Model:
+  File: Weapons\Gunslinger\Flesh\GS_CarnageCleaver.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

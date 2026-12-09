@@ -1,0 +1,25 @@
+FormKey: 000B88:Gunslinger.esp
+EditorID: MGEFDevilRangerSoulTrap
+Name:
+  TargetLanguage: English
+  Value: Soul Trap
+Flags:
+- Hostile
+- Detrimental
+- NoMagnitude
+- NoArea
+- FXPersist
+- PowerAffectsDuration
+BaseCost: 0.1
+MagicSkill: Conjuration
+HitShader: 0506D7:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: SoulTrap
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: If target dies within <dur> seconds, fills a soul gem.

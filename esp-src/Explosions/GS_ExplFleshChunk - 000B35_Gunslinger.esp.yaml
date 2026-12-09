@@ -1,0 +1,17 @@
+FormKey: 000B35:Gunslinger.esp
+EditorID: GS_ExplFleshChunk
+ObjectBounds:
+  First: -60, -60, -60
+  Second: 60, 60, 60
+Model:
+  File: Weapons\Gunslinger\Explosions\GS_BloodMistBlast.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 000B56:Gunslinger.esp
+Force: 18
+Damage: 35
+Radius: 90
+ISRadius: 90
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

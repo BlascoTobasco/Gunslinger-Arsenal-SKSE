@@ -1,0 +1,18 @@
+FormKey: 000AFF:Gunslinger.esp
+EditorID: GS_SpellFear400
+Name:
+  TargetLanguage: English
+  Value: No Witnesses
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000AF5:Gunslinger.esp
+  Data:
+    Magnitude: 50
+    Area: 19
+    Duration: 4

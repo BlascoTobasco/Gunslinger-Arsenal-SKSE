@@ -1,0 +1,40 @@
+FormKey: 0009C0:Gunslinger.esp
+EditorID: MGEFStakeDriverStake
+Name:
+  TargetLanguage: English
+  Value: Stendarr's Stake
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- HideInUI
+- PowerAffectsDuration
+- NoDeathDispel
+BaseCost: 1
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Paralysis
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: HasKeywordConditionData
+    Keyword: 013796:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: HasKeywordConditionData
+    Keyword: 0A82BB:Skyrim.esm
+  ComparisonValue: 1

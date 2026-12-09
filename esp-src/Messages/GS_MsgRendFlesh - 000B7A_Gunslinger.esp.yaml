@@ -1,0 +1,21 @@
+FormKey: 000B7A:Gunslinger.esp
+EditorID: GS_MsgRendFlesh
+Description:
+  TargetLanguage: English
+  Value: Which material should Rend convert?
+INAM: '[]'
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Meat and Flesh
+- Text:
+    TargetLanguage: English
+    Value: Hearts
+- Text:
+    TargetLanguage: English
+    Value: Bones
+- Text:
+    TargetLanguage: English
+    Value: None

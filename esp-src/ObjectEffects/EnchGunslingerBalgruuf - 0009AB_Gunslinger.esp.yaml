@@ -1,0 +1,21 @@
+FormKey: 0009AB:Gunslinger.esp
+EditorID: EnchGunslingerBalgruuf
+Name:
+  TargetLanguage: English
+  Value: Concussive Stopping Power
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 0009A7:Gunslinger.esp
+  Data:
+    Magnitude: 115
+- BaseEffect: 0009A8:Gunslinger.esp
+  Data:
+    Magnitude: 0.25
+    Duration: 1

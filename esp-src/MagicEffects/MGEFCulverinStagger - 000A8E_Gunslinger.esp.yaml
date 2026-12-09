@@ -1,0 +1,24 @@
+FormKey: 000A8E:Gunslinger.esp
+EditorID: MGEFCulverinStagger
+Name:
+  TargetLanguage: English
+  Value: Concussive Shockwave
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.5
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Stagger
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Concussive blast knocks targets off balance with heavy stagger.

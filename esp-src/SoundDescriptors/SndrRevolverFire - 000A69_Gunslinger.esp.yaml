@@ -1,0 +1,12 @@
+FormKey: 000A69:Gunslinger.esp
+EditorID: SndrRevolverFire
+Type: Standard
+Category: 01A0BD:Skyrim.esm
+SoundFiles:
+- data\sound\gunslinger\revolvers\revolver_fire.wav
+OutputModel: 0FD93D:Skyrim.esm
+LoopAndRumble: {}
+PercentFrequencyVariance: 8
+Priority: 128
+Variance: 2
+StaticAttenuation: 1.5

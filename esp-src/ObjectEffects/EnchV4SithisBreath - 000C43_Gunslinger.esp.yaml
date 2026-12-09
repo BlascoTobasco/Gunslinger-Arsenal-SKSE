@@ -1,0 +1,17 @@
+FormKey: 000C43:Gunslinger.esp
+EditorID: EnchV4SithisBreath
+Name:
+  TargetLanguage: English
+  Value: Sithis's Breath Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000C42:Gunslinger.esp
+  Data:
+    Magnitude: 116

@@ -36,6 +36,8 @@ namespace Gunslinger
 		};
 
 		RuntimeState g_state;
+		std::mutex g_detectMutex;
+		std::unordered_map<RE::FormID, std::chrono::steady_clock::time_point> g_lastUndetected;
 
 		struct ActiveImpact
 		{
@@ -106,11 +108,11 @@ namespace Gunslinger
 			return 0;
 		}
 
-		void UpdateTargetTrackingLocked(RE::PlayerCharacter* a_pl, GunFamily a_fam, RE::Actor* a_tgt, bool a_leftHand, std::chrono::steady_clock::time_point a_now)
+		bool UpdateTargetTrackingLocked(RE::PlayerCharacter* a_pl, GunFamily a_fam, RE::Actor* a_tgt, bool a_leftHand, std::chrono::steady_clock::time_point a_now)
 		{
 			const RE::FormID tgtId = a_tgt->GetFormID();
 			if (tgtId == g_state.lastTgt && ElapsedSec(g_state.lastShotTime, a_now) < 0.06f) {
-				return;
+				return false;
 			}
 			if (tgtId == g_state.lastTgt && ElapsedSec(g_state.lastShotTime, a_now) <= 1.0f) {
 				g_state.shotIndex += 1;
@@ -160,6 +162,7 @@ namespace Gunslinger
 				g_state.chamberStreak = 0;
 				g_state.chamberTarget = 0;
 			}
+			return true;
 		}
 
 		float ChooseBonusPctLocked(RE::PlayerCharacter* a_pl, GunFamily a_fam, RE::Actor* a_tgt, float a_dist, float a_hpPct,
@@ -180,7 +183,7 @@ namespace Gunslinger
 
 			// 150%
 			if (a_fam == GunFamily::Shotgun && f.pkBell1 && a_pl->HasPerk(f.pkBell1)) {
-				if ((a_prone && a_dist <= bellRange) || (f.pkBell3 && a_pl->HasPerk(f.pkBell3) && a_dist <= 200.0f && a_hpPct <= 0.50f)) {
+				if ((a_prone && a_dist <= bellRange) || (f.pkBell3 && a_pl->HasPerk(f.pkBell3) && a_dist <= bellRange && a_hpPct <= 0.50f)) {
 					return 1.50f;
 				}
 			}
@@ -196,6 +199,7 @@ namespace Gunslinger
 			// 100%
 			if (a_fam == GunFamily::Rifle && f.pkOverwatch && a_pl->HasPerk(f.pkOverwatch) && a_stationary) {
 				a_outKnockdown = true;
+				g_state.lastMoveTime = a_now;  // consume: fresh 3s stationary required before next proc
 				return 1.00f;
 			}
 			if (a_fam == GunFamily::Pistol && f.pkDeadMan && a_pl->HasPerk(f.pkDeadMan) && a_akimbo && deadPair) {
@@ -227,6 +231,7 @@ namespace Gunslinger
 				}
 			}
 			if (a_fam == GunFamily::Rifle && f.pkSteady3 && a_pl->HasPerk(f.pkSteady3) && a_stationary) {
+				g_state.lastMoveTime = a_now;  // consume (see Overwatch)
 				return 0.50f;
 			}
 			if (a_fam == GunFamily::Rifle && g_state.chamberReady) {
@@ -235,23 +240,13 @@ namespace Gunslinger
 
 			// 40% - Duelist's Opening (also applies slow/drain mark)
 			if (a_fam == GunFamily::Pistol) {
-				if (f.pkDuelist3 && a_pl->HasPerk(f.pkDuelist3)) {
-					a_outFollowupMark = f.spMark40Drain;
-					return 0.40f;
-				}
-				if (f.pkDuelist2 && a_pl->HasPerk(f.pkDuelist2)) {
-					a_outFollowupMark = f.spMark40Slow;
-					return 0.40f;
-				}
-				if (f.pkDuelist1 && a_pl->HasPerk(f.pkDuelist1)) {
-					a_outFollowupMark = f.spMark40;
-					return 0.40f;
+				if ((f.pkDuelist3 && a_pl->HasPerk(f.pkDuelist3)) || (f.pkDuelist2 && a_pl->HasPerk(f.pkDuelist2)) || (f.pkDuelist1 && a_pl->HasPerk(f.pkDuelist1))) {
+					return 0.40f;  // mark itself applied independently in ApplyControlAndRounds
 				}
 			}
 
 			// 25% - Akimbo 1
 			if (a_fam == GunFamily::Pistol && f.pkAkimbo1 && a_pl->HasPerk(f.pkAkimbo1) && a_akimbo) {
-				a_outFollowupMark = f.spMark25;
 				return 0.25f;
 			}
 
@@ -270,6 +265,19 @@ namespace Gunslinger
 				}
 				if (f.pkAkimbo3 && a_pl->HasPerk(f.pkAkimbo3)) {
 					Perks::CastOn(f.spMark40, a_tgt, a_pl);
+				}
+			}
+			// Duelist / Akimbo marks apply on every qualifying hit, independent of the single-winner bonus tier
+			if (a_fam == GunFamily::Pistol) {
+				if (f.pkDuelist3 && a_pl->HasPerk(f.pkDuelist3)) {
+					Perks::CastOn(f.spMark40Drain, a_tgt, a_pl);
+				} else if (f.pkDuelist2 && a_pl->HasPerk(f.pkDuelist2)) {
+					Perks::CastOn(f.spMark40Slow, a_tgt, a_pl);
+				} else if (f.pkDuelist1 && a_pl->HasPerk(f.pkDuelist1)) {
+					Perks::CastOn(f.spMark40, a_tgt, a_pl);
+				}
+				if (a_akimbo && f.pkAkimbo1 && a_pl->HasPerk(f.pkAkimbo1)) {
+					Perks::CastOn(f.spMark25, a_tgt, a_pl);
 				}
 			}
 			if (f.pkQuick2 && a_pl->HasPerk(f.pkQuick2) && a_fresh) {
@@ -298,7 +306,8 @@ namespace Gunslinger
 					}
 				}
 			}
-			if (a_fam == GunFamily::Shotgun && f.pkShock1 && a_pl->HasPerk(f.pkShock1) && a_dist <= 200.0f) {
+			const float shockRange = (f.pkShock2 && a_pl->HasPerk(f.pkShock2)) ? 300.0f : 200.0f;
+			if (a_fam == GunFamily::Shotgun && f.pkShock1 && a_pl->HasPerk(f.pkShock1) && a_dist <= shockRange) {
 				if (f.pkShock3 && a_pl->HasPerk(f.pkShock3) && a_dist <= 150.0f) {
 					Perks::CastOn(f.spStagger300, a_tgt, a_pl);
 					Perks::Knockdown(a_pl, a_fam, a_tgt);
@@ -356,6 +365,14 @@ namespace Gunslinger
 				case 6: rSpell = f.spRoundExplosive; rExp = f.exExplosive; break;
 				default: break;
 				}
+				// Round tiers are gated by Gunsmith Kit II/III perks (Papyrus menu also gates selection)
+				if ((r == 3 || r == 4) && !(f.pkKit2 && a_pl->HasPerk(f.pkKit2))) {
+					rSpell = nullptr;
+				}
+				if (r >= 5 && !(f.pkKit3 && a_pl->HasPerk(f.pkKit3))) {
+					rSpell = nullptr;
+					rExp = nullptr;
+				}
 				if (rSpell) Perks::CastOn(rSpell, a_tgt, a_pl);
 				if (rExp) a_tgt->PlaceObjectAtMe(rExp, false);
 			}
@@ -367,11 +384,17 @@ namespace Gunslinger
 		{
 			static bool Thunk(RE::MagicTarget* a_this, RE::MagicTarget::AddTargetData& a_data)
 			{
+				static std::atomic<int> s_mtFires{ 0 };
+				if (s_mtFires.fetch_add(1) == 0) {
+					logger::info("[Perks] MT hook fired (first), casterIsPlayer={}", a_data.caster == RE::PlayerCharacter::GetSingleton());
+				}
 				const auto& cfg = Settings::Get();
 				const auto& f = Forms::Get();
 				auto* pl = RE::PlayerCharacter::GetSingleton();
 
 				bool            postEffects = false;
+				bool            coupLethal = false;
+				RE::NiPoint3    coupVictimPos{};
 				RE::Actor*      victim = nullptr;
 				GunFamily       fam = GunFamily::None;
 				bool            leftHand = false;
@@ -406,6 +429,7 @@ namespace Gunslinger
 							}
 							fam = weap ? f.GetGunFamily(weap) : (isShotgunMGEF ? GunFamily::Shotgun : GunFamily::Pistol);
 
+							bool countedHit = false;
 							float totalMult = Perks::ComputeBaseFamilyMultiplier(pl, fam);
 							if (cfg.bEnablePelletSpread && weap && f.IsShotgunWeapon(weap)) {
 								const auto [pellets, _] = Ballistics::GetShotgunPelletParams(weap);
@@ -422,15 +446,12 @@ namespace Gunslinger
 
 							{
 								std::scoped_lock lk(g_state.mutex);
-								if (weap && weap != g_state.lastWeapon) {
-									g_state.freshShots = 0;
-									g_state.lastWeapon = weap;
-								}
+								g_state.lastWeapon = weap;
 								fresh = (g_state.freshShots <= 1) || (f.pkQuick3 && pl->HasPerk(f.pkQuick3) && g_state.freshShots <= 2);
 								const bool stationary = IsStationary(pl, now);
 								const bool prone = IsTargetProne(victim, now);
-								detected = pl->RequestDetectionLevel(victim) > 0;
-								UpdateTargetTrackingLocked(pl, fam, victim, leftHand, now);
+								detected = !Perks::PlayerUndetectedBy(victim);
+								countedHit = UpdateTargetTrackingLocked(pl, fam, victim, leftHand, now);
 								hStacks = g_state.heavyStacks;
 								sIdx = g_state.shotIndex;
 
@@ -438,26 +459,75 @@ namespace Gunslinger
 								totalMult *= (1.0f + bonusPct);
 							}
 
-							if (f.pkLucky && pl->HasPerk(f.pkLucky) && RandomChance(10)) {
+							if (countedHit && f.pkLucky && pl->HasPerk(f.pkLucky) && RandomChance(10)) {
 								totalMult *= 2.0f;
 							}
 
 							a_data.magnitude *= totalMult;
 							V4Weapons::OnWeaponHit(pl, weap, victim, a_data.magnitude, dist, true);
+							{
+								const float coupThresh = ((f.pkCoup2 && pl->HasPerk(f.pkCoup2)) || (f.pkCoup3 && pl->HasPerk(f.pkCoup3))) ? 0.50f : 0.30f;
+								coupLethal = (fam == GunFamily::Pistol && f.pkCoup3 && pl->HasPerk(f.pkCoup3) && hpPct < coupThresh && a_data.magnitude >= curHP);
+								coupVictimPos = victim->GetPosition();
+							}
 							postEffects = true;
 						}
 					}
 				}
 
+				// Family B instantaneous weapon-enchant effects (no AED/AEE keyword, duration 0) apply per
+				// pellet unless scaled here. Duration/PeakValue effects are NoRecast/peak-managed by the
+				// engine and must NOT be scaled. This branch only rescales magnitude; no perk/tracking.
+				if (!postEffects && cfg.bEnablePerkEngine && f.loaded && pl && a_data.caster == pl && a_data.effect && a_data.effect->baseEffect) {
+					auto* mgef2 = a_data.effect->baseEffect;
+					const bool isInstantHealthMag = mgef2->GetArchetype() == RE::EffectArchetypes::ArchetypeID::kValueModifier &&
+						(mgef2->data.primaryAV == RE::ActorValue::kHealth || mgef2->data.primaryAV == RE::ActorValue::kMagicka) &&
+						mgef2->IsHostile() && a_data.effect->effectItem.duration == 0;
+					if (isInstantHealthMag && cfg.bEnablePelletSpread) {
+						bool leftHand2 = (a_data.castingSource == RE::MagicSystem::CastingSource::kLeftHand);
+						auto* eq2 = pl->GetEquippedObject(leftHand2);
+						auto* weap2 = eq2 ? eq2->As<RE::TESObjectWEAP>() : nullptr;
+						if (!weap2) {
+							eq2 = pl->GetEquippedObject(!leftHand2);
+							weap2 = eq2 ? eq2->As<RE::TESObjectWEAP>() : nullptr;
+						}
+						if (weap2 && (f.IsShotgunWeapon(weap2) || weap2 == f.weapDevilRanger)) {
+							const auto [pellets2, unusedSpread] = Ballistics::GetShotgunPelletParams(weap2);
+							if (pellets2 > 1) {
+								a_data.magnitude *= (cfg.fPelletDamageTotalMult / static_cast<float>(pellets2));
+							}
+						}
+					}
+				}
 				const bool res = func(a_this, a_data);
 				if (postEffects && victim && !victim->IsDead()) {
 					const RE::ActorHandle victimHandle = victim->GetHandle();
 					if (auto* tasks = SKSE::GetTaskInterface()) {
-						tasks->AddTask([victimHandle, fam, dist, hpPct, akimbo, fresh, detected, leftHand, hStacks, sIdx, knockdown, followupMark, now]() {
+						tasks->AddTask([victimHandle, fam, dist, hpPct, akimbo, fresh, detected, leftHand, hStacks, sIdx, knockdown, followupMark, now, coupLethal, coupVictimPos]() {
 							auto* p = RE::PlayerCharacter::GetSingleton();
 							auto  tgtPtr = victimHandle.get();
 							auto* tgt = tgtPtr.get();
-							if (!p || !tgt || tgt->IsDead()) {
+							if (!p) {
+								return;
+							}
+							// Coup de Grace III: a Coup kill marks every hostile within 300u of the victim
+							if (coupLethal && tgt && tgt->IsDead()) {
+								const auto& ff2 = Forms::Get();
+								if (ff2.spMark40) {
+									if (auto* plists = RE::ProcessLists::GetSingleton()) {
+										for (auto& ah : plists->highActorHandles) {
+											auto optr = ah.get();
+											auto* other = optr.get();
+											if (!other || other == p || other->IsDead()) continue;
+											if (!other->IsHostileToActor(p)) continue;
+											if (other->GetPosition().GetDistance(coupVictimPos) <= 300.0f) {
+												Perks::CastOn(ff2.spMark40, other, p);
+											}
+										}
+									}
+								}
+							}
+							if (!tgt || tgt->IsDead()) {
 								return;
 							}
 							if (knockdown) {
@@ -480,6 +550,21 @@ namespace Gunslinger
 		{
 			static void Thunk(RE::Actor* a_this, RE::Actor* a_attacker, float a_damage)
 			{
+				static std::atomic<int> s_chEntries{ 0 };
+				if (s_chEntries.fetch_add(1) == 0) {
+					logger::info("[Perks] CH hook entered (first), attackerIsPlayer={} dmg={}", a_attacker == RE::PlayerCharacter::GetSingleton(), a_damage);
+				}
+				if (a_attacker == RE::PlayerCharacter::GetSingleton()) {
+					static std::atomic<int> s_chPlayer{ 0 };
+					if (s_chPlayer.fetch_add(1) < 25) {
+						const auto* plNow = RE::PlayerCharacter::GetSingleton();
+						const auto* eqNow = plNow ? plNow->GetEquippedObject(false) : nullptr;
+						const auto* weapNow = eqNow ? eqNow->As<RE::TESObjectWEAP>() : nullptr;
+						logger::info("[Perks] CH player-entry victim={} dmg={:.2f} weap={} isCrossbow={} isGS={} cfgPerks={} loaded={}",
+							a_this ? a_this->GetName() : "?", a_damage, weapNow ? weapNow->GetName() : "?",
+							weapNow && weapNow->IsCrossbow(), weapNow && Forms::Get().IsGunslingerGun(weapNow), Settings::Get().bEnablePerkEngine, Forms::Get().loaded);
+					}
+				}
 				const auto& cfg = Settings::Get();
 				const auto& f = Forms::Get();
 				auto*       pl = RE::PlayerCharacter::GetSingleton();
@@ -488,6 +573,10 @@ namespace Gunslinger
 					auto* eq = pl->GetEquippedObject(false);
 					auto* weap = eq ? eq->As<RE::TESObjectWEAP>() : nullptr;
 					if (weap && weap->IsCrossbow() && f.IsGunslingerGun(weap)) {
+						static std::atomic<int> s_chGate{ 0 };
+						if (s_chGate.fetch_add(1) == 0) {
+							logger::info("[Perks] CH gate passed (first), weap={}", weap->GetName());
+						}
 						const GunFamily fam = f.GetGunFamily(weap);
 						float           mult = Perks::ComputeBaseFamilyMultiplier(pl, fam);
 
@@ -497,6 +586,10 @@ namespace Gunslinger
 							if (pellets > 1) {
 								mult *= (cfg.fPelletDamageTotalMult / static_cast<float>(pellets));
 							}
+						}
+						// Alchemist's Maw fires 3 globs per launch; scale every glob hit by 1/3 so the burst totals one round
+						if (weap == f.weapAlchemistsMaw) {
+							mult *= (1.0f / 3.0f);
 						}
 						// Ammo mismatch penalty
 						if (cfg.bAmmoMismatchPenalty) {
@@ -517,17 +610,15 @@ namespace Gunslinger
 						std::int32_t   hStacks = 0;
 						std::int32_t   sIdx = 1;
 						RE::SpellItem* unusedMark = nullptr;
+						bool           countedHit = false;
 						{
 							std::scoped_lock lk(g_state.mutex);
-							if (weap != g_state.lastWeapon) {
-								g_state.freshShots = 0;
 								g_state.lastWeapon = weap;
-							}
 							fresh = (g_state.freshShots <= 1) || (f.pkQuick3 && pl->HasPerk(f.pkQuick3) && g_state.freshShots <= 2);
 							const bool stationary = IsStationary(pl, now);
 							const bool prone = IsTargetProne(a_this, now);
-							detected = pl->RequestDetectionLevel(a_this) > 0;
-							UpdateTargetTrackingLocked(pl, fam, a_this, false, now);
+							detected = !Perks::PlayerUndetectedBy(a_this);
+							countedHit = UpdateTargetTrackingLocked(pl, fam, a_this, false, now);
 							hStacks = g_state.heavyStacks;
 							sIdx = g_state.shotIndex;
 
@@ -546,7 +637,7 @@ namespace Gunslinger
 							mult *= (1.0f + bonusPct);
 						}
 
-						if (f.pkLucky && pl->HasPerk(f.pkLucky) && RandomChance(10)) {
+						if (countedHit && f.pkLucky && pl->HasPerk(f.pkLucky) && RandomChance(10)) {
 							mult *= 2.0f;
 						}
 
@@ -642,6 +733,17 @@ namespace Gunslinger
 		PlayerHandleHealthDamageHook::func = playerVT.write_vfunc(dmgSlot, PlayerHandleHealthDamageHook::Thunk);
 
 		logger::info("Installed Perks hooks (MagicTarget::AddTarget, HandleHealthDamage).");
+		{
+			auto readSlot = [](std::uintptr_t a_vtableAddr, std::size_t a_slot) -> std::uintptr_t {
+				return *reinterpret_cast<std::uintptr_t*>(a_vtableAddr + a_slot * sizeof(std::uintptr_t));
+			};
+			REL::Relocation<std::uintptr_t> mtCharVT{ RE::VTABLE_Character[4] };
+			REL::Relocation<std::uintptr_t> chCharVT{ RE::VTABLE_Character[0] };
+			const auto mtCharPost = readSlot(mtCharVT.address(), 0x01);
+			const auto chCharPost = readSlot(chCharVT.address(), dmgSlot);
+			logger::info("[Perks] slots after install: MT_char={:X} CH_char={:X} MT_thunk={:X} CH_thunk={:X}", mtCharPost, chCharPost,
+				reinterpret_cast<std::uintptr_t>(&MagicTargetAddTargetHook<0>::Thunk), reinterpret_cast<std::uintptr_t>(&CharacterHandleHealthDamageHook::Thunk));
+		}
 	}
 
 	void Perks::ResetState()
@@ -679,10 +781,7 @@ namespace Gunslinger
 	void Perks::OnShotFired(const RE::TESObjectWEAP* a_weap, bool)
 	{
 		std::scoped_lock lk(g_state.mutex);
-		if (a_weap != g_state.lastWeapon) {
-			g_state.freshShots = 0;
-			g_state.lastWeapon = a_weap;
-		}
+		g_state.lastWeapon = a_weap;
 		g_state.freshShots += 1;
 	}
 
@@ -736,6 +835,61 @@ namespace Gunslinger
 		return mult;
 	}
 
+	void Perks::UpdateDetectionCache()
+	{
+		static std::chrono::steady_clock::time_point s_lastPoll{};
+		const auto now = std::chrono::steady_clock::now();
+		if (ElapsedSec(s_lastPoll, now) < 0.25f) {
+			return;
+		}
+		s_lastPoll = now;
+		auto* pl = RE::PlayerCharacter::GetSingleton();
+		auto* plists = RE::ProcessLists::GetSingleton();
+		if (!pl || !plists) {
+			return;
+		}
+		std::scoped_lock lk(g_detectMutex);
+		if (g_lastUndetected.size() > 1024) {
+			g_lastUndetected.clear();
+		}
+		for (auto& ah : plists->highActorHandles) {
+			auto ptr = ah.get();
+			auto* act = ptr.get();
+			if (!act || act == pl || act->IsDead()) {
+				continue;
+			}
+			if (act->RequestDetectionLevel(pl) <= 0) {
+				g_lastUndetected[act->GetFormID()] = now;
+			} else {
+				g_lastUndetected.erase(act->GetFormID());
+			}
+		}
+	}
+
+	bool Perks::PlayerUndetectedBy(RE::Actor* a_victim)
+	{
+		if (!a_victim) {
+			return false;
+		}
+		auto* pl = RE::PlayerCharacter::GetSingleton();
+		if (!pl) {
+			return false;
+		}
+		const auto now = std::chrono::steady_clock::now();
+		bool cached = false;
+		{
+			std::scoped_lock lk(g_detectMutex);
+			const auto it = g_lastUndetected.find(a_victim->GetFormID());
+			if (it != g_lastUndetected.end() && ElapsedSec(it->second, now) < 0.6f) {
+				cached = true;
+			}
+		}
+		if (cached) {
+			return true;
+		}
+		return a_victim->RequestDetectionLevel(pl) <= 0;  // direction verified live: victim perceiving player reads >0 (119-254), unseen reads -3/-4
+	}
+
 	void Perks::CastOn(RE::SpellItem* a_spell, RE::Actor* a_target, RE::Actor* a_caster)
 	{
 		if (!a_spell || !a_target || !a_caster) {
@@ -743,6 +897,26 @@ namespace Gunslinger
 		}
 		if (auto* caster = a_caster->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant)) {
 			caster->CastSpellImmediate(a_spell, false, a_target, 1.0f, false, 0.0f, a_caster);
+		}
+	}
+
+	void Perks::CastOnDeferred(RE::SpellItem* a_spell, RE::Actor* a_target, RE::Actor* a_caster)
+	{
+		if (!a_spell || !a_target || !a_caster) {
+			return;
+		}
+		const auto tgtHandle = a_target->GetHandle();
+		const auto castHandle = a_caster->GetHandle();
+		if (auto* tasks = SKSE::GetTaskInterface()) {
+			tasks->AddTask([a_spell, tgtHandle, castHandle]() {
+				auto tgtPtr = tgtHandle.get();
+				auto castPtr = castHandle.get();
+				if (auto* tgt = tgtPtr.get(); tgt && !tgt->IsDead()) {
+					if (auto* cast = castPtr.get()) {
+						CastOn(a_spell, tgt, cast);
+					}
+				}
+			});
 		}
 	}
 

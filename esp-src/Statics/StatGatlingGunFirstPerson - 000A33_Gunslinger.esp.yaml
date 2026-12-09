@@ -1,0 +1,7 @@
+FormKey: 000A33:Gunslinger.esp
+EditorID: StatGatlingGunFirstPerson
+Model:
+  File: Weapons\Gunslinger\Heavy\Gatling_Gun\1stPerson\GS_GatlingGun_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

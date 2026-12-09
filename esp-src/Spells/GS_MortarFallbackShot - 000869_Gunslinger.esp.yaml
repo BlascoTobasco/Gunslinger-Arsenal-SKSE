@@ -1,0 +1,17 @@
+FormKey: 000869:Gunslinger.esp
+EditorID: GS_MortarFallbackShot
+Name:
+  TargetLanguage: English
+  Value: Fallback Shot
+Description:
+  TargetLanguage: English
+  Value: Desperate shot on rifle bullets.
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Aimed
+Effects:
+- BaseEffect: 000867:Gunslinger.esp
+  Data:
+    Magnitude: 1
+    Duration: 1

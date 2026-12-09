@@ -1,0 +1,15 @@
+FormKey: 000B67:Gunslinger.esp
+EditorID: GS_SpellCarnageCharge
+Name:
+  TargetLanguage: English
+  Value: Carnage Charge
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+Effects:
+- BaseEffect: 000B66:Gunslinger.esp
+  Data:
+    Duration: 20

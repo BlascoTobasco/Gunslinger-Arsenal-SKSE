@@ -1,0 +1,24 @@
+FormKey: 000A7B:Gunslinger.esp
+EditorID: MGEFShrikeImpaleSlow
+Name:
+  TargetLanguage: English
+  Value: Crippling Thorns
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: SpeedMult
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Target movement is slowed by <mag>% for <dur> seconds.

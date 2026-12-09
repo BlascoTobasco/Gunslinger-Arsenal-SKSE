@@ -1,0 +1,17 @@
+FormKey: 000C4C:Gunslinger.esp
+EditorID: EnchV4OrcishCoachStagger
+Name:
+  TargetLanguage: English
+  Value: Coach-Gun Concussion
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Touch
+EnchantType: Enchantment
+Effects:
+- BaseEffect: 00099F:Gunslinger.esp
+  Data:
+    Magnitude: 1
+    Duration: 1

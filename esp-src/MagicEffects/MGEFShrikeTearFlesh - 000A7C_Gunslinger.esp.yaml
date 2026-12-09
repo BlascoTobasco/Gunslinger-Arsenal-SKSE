@@ -1,0 +1,23 @@
+FormKey: 000A7C:Gunslinger.esp
+EditorID: MGEFShrikeTearFlesh
+Name:
+  TargetLanguage: English
+  Value: Tear Flesh
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 2
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Rips barbed quills from an impaled target, dealing <mag> burst damage and staggering them.

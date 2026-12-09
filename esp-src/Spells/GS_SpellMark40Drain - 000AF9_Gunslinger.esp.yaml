@@ -1,0 +1,29 @@
+FormKey: 000AF9:Gunslinger.esp
+EditorID: GS_SpellMark40Drain
+Name:
+  TargetLanguage: English
+  Value: Crippling Opening
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000AEF:Gunslinger.esp
+  Data:
+    Magnitude: 333
+    Duration: 5
+- BaseEffect: 000AF0:Gunslinger.esp
+  Data:
+    Magnitude: 40
+    Duration: 5
+- BaseEffect: 000AF1:Gunslinger.esp
+  Data:
+    Magnitude: 25
+    Duration: 5
+- BaseEffect: 000AF2:Gunslinger.esp
+  Data:
+    Magnitude: 10
+    Duration: 5

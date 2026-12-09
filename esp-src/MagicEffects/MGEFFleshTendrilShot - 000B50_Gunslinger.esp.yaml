@@ -1,0 +1,41 @@
+FormKey: 000B50:Gunslinger.esp
+EditorID: MGEFFleshTendrilShot
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_TendrilEffectScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BurstExplosion
+      Object: 000B51:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: BurstSound
+      Object: 000B86:Gunslinger.esp
+Name:
+  TargetLanguage: English
+  Value: Parasitic Tendril
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+  Type: Absorb
+Projectile: 000B83:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 000B4A:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: Drains <mag> health per second for <dur> seconds and heals the wielder.

@@ -1,0 +1,19 @@
+FormKey: 000BE3:Gunslinger.esp
+EditorID: ProjAlchemistPoison
+Model:
+  File: Magic\MagChaurusSpitProjectile.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+Type: Arrow
+Gravity: 0.45
+Speed: 1850
+Range: 12000
+Explosion: 000BE6:Gunslinger.esp
+Sound: 03C8FE:Skyrim.esm
+FadeDuration: 0.3
+ImpactForce: 1
+CollisionRadius: 4
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

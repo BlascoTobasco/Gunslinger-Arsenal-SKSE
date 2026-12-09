@@ -1,0 +1,32 @@
+FormKey: 0009A3:Gunslinger.esp
+EditorID: EnchGunslingerLawmansCane
+Name:
+  TargetLanguage: English
+  Value: Riot Control
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Touch
+EnchantType: Enchantment
+ChargeTime: 0.12
+Effects:
+- BaseEffect: 0009D0:Gunslinger.esp
+  Data:
+    Magnitude: 26
+- BaseEffect: 00099F:Gunslinger.esp
+  Data:
+    Magnitude: 1
+    Duration: 1
+- BaseEffect: 0009A0:Gunslinger.esp
+  Data:
+    Magnitude: 8
+    Duration: 5
+- BaseEffect: 0009A1:Gunslinger.esp
+  Data:
+    Magnitude: 100
+    Duration: 10
+- BaseEffect: 0009A2:Gunslinger.esp
+  Data:
+    Magnitude: 25

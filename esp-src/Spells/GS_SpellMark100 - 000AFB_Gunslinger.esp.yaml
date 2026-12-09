@@ -1,0 +1,21 @@
+FormKey: 000AFB:Gunslinger.esp
+EditorID: GS_SpellMark100
+Name:
+  TargetLanguage: English
+  Value: Executioner's Mark
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000AEF:Gunslinger.esp
+  Data:
+    Magnitude: 833
+    Duration: 2
+- BaseEffect: 000AF0:Gunslinger.esp
+  Data:
+    Magnitude: 100
+    Duration: 2

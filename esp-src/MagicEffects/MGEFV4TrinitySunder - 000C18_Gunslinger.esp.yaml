@@ -1,0 +1,20 @@
+FormKey: 000C18:Gunslinger.esp
+EditorID: MGEFV4TrinitySunder
+Name:
+  TargetLanguage: English
+  Value: Trinity Sunder
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: DamageResist
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Sundered armor by <mag> for <dur> seconds.

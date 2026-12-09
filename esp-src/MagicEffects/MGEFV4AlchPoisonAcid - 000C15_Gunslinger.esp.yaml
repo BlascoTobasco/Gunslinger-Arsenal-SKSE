@@ -1,0 +1,21 @@
+FormKey: 000C15:Gunslinger.esp
+EditorID: MGEFV4AlchPoisonAcid
+Name:
+  TargetLanguage: English
+  Value: Caustic Bile
+Flags:
+- Hostile
+- Detrimental
+- FXPersist
+- PowerAffectsMagnitude
+ResistValue: PoisonResist
+HitShader: 10CC64:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Corrosive alchemical bile deals <mag> poison damage per second and melts armor.

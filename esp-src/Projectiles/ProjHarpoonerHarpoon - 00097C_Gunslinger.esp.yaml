@@ -1,0 +1,19 @@
+FormKey: 00097C:Gunslinger.esp
+EditorID: ProjHarpoonerHarpoon
+Model:
+  File: Weapons\Gunslinger\Projectiles\GS_Harpoon.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+Type: Arrow
+Speed: 5400
+Range: 40000
+Light: 01CBB3:Skyrim.esm
+Explosion: 00097D:Gunslinger.esp
+Sound: 03C8FE:Skyrim.esm
+FadeDuration: 0.5
+ImpactForce: 3000
+CollisionRadius: 2
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

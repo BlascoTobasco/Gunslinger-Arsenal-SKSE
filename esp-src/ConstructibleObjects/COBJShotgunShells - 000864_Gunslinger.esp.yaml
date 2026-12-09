@@ -1,0 +1,12 @@
+FormKey: 000864:Gunslinger.esp
+EditorID: COBJShotgunShells
+Items:
+- Item:
+    Item: 05ACE5:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 06F993:Skyrim.esm
+    Count: 1
+CreatedObject: 00080E:Gunslinger.esp
+WorkbenchKeyword: 088105:Skyrim.esm
+CreatedObjectCount: 8

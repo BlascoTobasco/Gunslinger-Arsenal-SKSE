@@ -1,0 +1,32 @@
+FormKey: 00091E:Gunslinger.esp
+EditorID: MGEFGorgonStone
+Name:
+  TargetLanguage: English
+  Value: Gorgon Petrification
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsDuration
+- NoDeathDispel
+BaseCost: 1.5
+MagicSkill: Destruction
+HitShader: 06DE84:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Paralysis
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasMagicEffectConditionData
+    MagicEffect: 0008C9:Gunslinger.esp
+  ComparisonValue: 1

@@ -1,0 +1,18 @@
+FormKey: 000BE9:Gunslinger.esp
+EditorID: HazdAlchemistPoison
+ObjectBounds:
+  First: -64, -64, 0
+  Second: 64, 64, 64
+Name:
+  TargetLanguage: English
+  Value: Alchemical Acid Pool
+Model:
+  File: Effects\FXPoisonGaswithONOFF.nif
+  Data: 0x020000000000000000000000
+Limit: 4
+Radius: 120
+Lifetime: 4
+TargetInterval: 2
+Flags:
+- DropToGround
+Spell: 000C17:Gunslinger.esp

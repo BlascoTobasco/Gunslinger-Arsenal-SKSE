@@ -1,0 +1,22 @@
+FormKey: 000B0E:Gunslinger.esp
+EditorID: GS_MGEFPoisonRound
+Name:
+  TargetLanguage: English
+  Value: Venom Round
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+ResistValue: PoisonResist
+HitShader: 10CC64:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

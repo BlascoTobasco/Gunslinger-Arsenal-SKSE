@@ -1,0 +1,17 @@
+FormKey: 0008C6:Gunslinger.esp
+EditorID: GS_GorgonAutoFire
+Name:
+  TargetLanguage: English
+  Value: Gorgon Autoloader
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Clockwork gaze-feed fitted to Gorgon.
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+Effects:
+- BaseEffect: 0008C7:Gunslinger.esp
+  Data: {}

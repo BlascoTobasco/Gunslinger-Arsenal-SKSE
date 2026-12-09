@@ -1,0 +1,12 @@
+FormKey: 000A89:Gunslinger.esp
+EditorID: SndrBretonicHandCannonFire
+Type: Standard
+Category: 01A0BD:Skyrim.esm
+SoundFiles:
+- data\sound\gunslinger\revolvers\bretonic_fire.wav
+OutputModel: 0FD93D:Skyrim.esm
+LoopAndRumble: {}
+PercentFrequencyVariance: 8
+Priority: 128
+Variance: 2
+StaticAttenuation: 1.5

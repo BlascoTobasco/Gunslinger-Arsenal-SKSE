@@ -1,0 +1,24 @@
+FormKey: 000A96:Gunslinger.esp
+EditorID: MGEFDamascusShotgunStagger
+Name:
+  TargetLanguage: English
+  Value: Damascus Shotgun Impact
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Stagger
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Devastating point-blank impact knocks targets off balance.

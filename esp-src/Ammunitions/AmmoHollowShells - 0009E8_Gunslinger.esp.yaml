@@ -1,0 +1,15 @@
+FormKey: 0009E8:Gunslinger.esp
+EditorID: AmmoHollowShells
+ObjectBounds:
+  First: -10, -10, -7
+  Second: 10, 10, 7
+Name:
+  TargetLanguage: English
+  Value: Hollow-Point Shells
+Model:
+  File: Weapons\Gunslinger\Bullets\GS_ShellPouchHollow.nif
+Keywords:
+- 0917E7:Skyrim.esm
+- 000815:Gunslinger.esp
+Projectile: 0009EC:Gunslinger.esp
+Damage: 26

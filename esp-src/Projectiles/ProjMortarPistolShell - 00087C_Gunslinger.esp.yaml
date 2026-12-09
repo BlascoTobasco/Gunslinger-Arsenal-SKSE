@@ -1,0 +1,20 @@
+FormKey: 00087C:Gunslinger.esp
+EditorID: ProjMortarPistolShell
+Model:
+  File: Weapons\Gunslinger\Projectiles\GS_MortarPistolShell.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+Type: Missile
+Gravity: 1.5
+Speed: 3200
+Range: 60000
+Light: 01CBB3:Skyrim.esm
+Explosion: 00087B:Gunslinger.esp
+Sound: 03C8FE:Skyrim.esm
+FadeDuration: 0.5
+ImpactForce: 4
+CollisionRadius: 2
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

@@ -1,0 +1,17 @@
+FormKey: 000BA5:Gunslinger.esp
+EditorID: EnchV4ElvenPistol
+Name:
+  TargetLanguage: English
+  Value: Sun-Lock Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000BA4:Gunslinger.esp
+  Data:
+    Magnitude: 95

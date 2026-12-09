@@ -1,0 +1,30 @@
+FormKey: 000A2D:Gunslinger.esp
+EditorID: MGEFSunbirdShot
+Name:
+  TargetLanguage: English
+  Value: Sunbird Question
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 000B83:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 000A7E:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: ''

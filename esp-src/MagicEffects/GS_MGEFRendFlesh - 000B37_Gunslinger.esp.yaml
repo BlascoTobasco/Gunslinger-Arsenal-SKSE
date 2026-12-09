@@ -1,0 +1,23 @@
+FormKey: 000B37:Gunslinger.esp
+EditorID: GS_MGEFRendFlesh
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_RendFleshScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: RendMenu
+      Object: 000B7A:Gunslinger.esp
+Name:
+  TargetLanguage: English
+  Value: Rend Flesh
+Flags:
+- NoArea
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

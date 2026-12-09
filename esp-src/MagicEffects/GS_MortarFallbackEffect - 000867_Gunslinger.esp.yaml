@@ -1,0 +1,31 @@
+FormKey: 000867:Gunslinger.esp
+EditorID: GS_MortarFallbackEffect
+Name:
+  TargetLanguage: English
+  Value: Fallback Shot
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+BaseCost: 2.5
+MagicSkill: Destruction
+ResistValue: ResistFire
+TaperWeight: 0.3
+TaperCurve: 2
+TaperDuration: 0.1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 00086A:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Sound: 03C8F8:Skyrim.esm
+- Type: Release
+  Sound: 03F2EA:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''

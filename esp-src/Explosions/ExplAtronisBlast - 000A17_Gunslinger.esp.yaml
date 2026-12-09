@@ -1,0 +1,17 @@
+FormKey: 000A17:Gunslinger.esp
+EditorID: ExplAtronisBlast
+ObjectBounds:
+  First: -110, -110, -110
+  Second: 110, 110, 110
+Model:
+  File: Magic\ShoutAreaExplosion01.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 0960EA:Skyrim.esm
+Force: 120
+Damage: 55
+Radius: 600
+ISRadius: 600
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

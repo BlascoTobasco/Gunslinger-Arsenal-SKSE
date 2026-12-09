@@ -1,0 +1,34 @@
+FormKey: 0009C4:Gunslinger.esp
+EditorID: MGEFGoldfingerShot
+Name:
+  TargetLanguage: English
+  Value: Gilded Slug
+MenuDisplayObject: 09DB72:Skyrim.esm
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+HitShader: 0647B9:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 0009CB:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Charge
+  Sound: 0009D3:Gunslinger.esp
+- Type: Release
+  Sound: 0009C2:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: ''

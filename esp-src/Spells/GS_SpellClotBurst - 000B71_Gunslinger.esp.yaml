@@ -1,0 +1,17 @@
+FormKey: 000B71:Gunslinger.esp
+EditorID: GS_SpellClotBurst
+Name:
+  TargetLanguage: English
+  Value: Clot Burst
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000B70:Gunslinger.esp
+  Data:
+    Magnitude: 25
+    Area: 7

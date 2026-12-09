@@ -1,0 +1,22 @@
+FormKey: 000ABC:Gunslinger.esp
+EditorID: GS_Perk_BrassRat_T3
+Name:
+  TargetLanguage: English
+  Value: Chamber Check
+Description:
+  TargetLanguage: English
+  Value: Every fourth consecutive rifle hit on the same target is +50%.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 60
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ABB:Gunslinger.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

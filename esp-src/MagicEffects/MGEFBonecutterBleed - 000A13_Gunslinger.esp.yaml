@@ -1,0 +1,23 @@
+FormKey: 000A13:Gunslinger.esp
+EditorID: MGEFBonecutterBleed
+Name:
+  TargetLanguage: English
+  Value: Butcher's Bleed
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

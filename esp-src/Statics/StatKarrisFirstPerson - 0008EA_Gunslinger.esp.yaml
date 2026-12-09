@@ -1,0 +1,7 @@
+FormKey: 0008EA:Gunslinger.esp
+EditorID: StatKarrisFirstPerson
+Model:
+  File: Weapons\Gunslinger\Shotguns\Karris\1stPerson\GS_Karris_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

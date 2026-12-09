@@ -1,0 +1,16 @@
+FormKey: 000B55:Gunslinger.esp
+EditorID: GS_ExplClotBurst
+ObjectBounds:
+  First: -60, -60, -60
+  Second: 60, 60, 60
+Model:
+  File: Weapons\Gunslinger\Explosions\GS_BloodMistBlast.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Force: 25
+Damage: 25
+Radius: 150
+ISRadius: 150
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

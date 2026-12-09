@@ -1,0 +1,19 @@
+FormKey: 000B32:Gunslinger.esp
+EditorID: GS_ProjBoneShard
+Model:
+  File: Weapons\Gunslinger\Flesh\GS_ProjBoneShard.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+- Supersonic
+Type: Arrow
+Speed: 6500
+Range: 22000
+Light: 01CBB3:Skyrim.esm
+Explosion: 000811:Gunslinger.esp
+FadeDuration: 0.5
+ImpactForce: 2.5
+CollisionRadius: 1
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

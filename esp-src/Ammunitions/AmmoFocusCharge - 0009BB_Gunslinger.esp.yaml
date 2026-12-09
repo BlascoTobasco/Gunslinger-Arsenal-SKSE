@@ -1,0 +1,12 @@
+FormKey: 0009BB:Gunslinger.esp
+EditorID: AmmoFocusCharge
+ObjectBounds:
+  First: -10, -10, -7
+  Second: 10, 10, 7
+Name:
+  TargetLanguage: English
+  Value: Focus Charge
+Keywords:
+- 0917E7:Skyrim.esm
+- 00081A:Gunslinger.esp
+Projectile: 0009BA:Gunslinger.esp

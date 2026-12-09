@@ -1,0 +1,23 @@
+FormKey: 000948:Gunslinger.esp
+EditorID: EnchGunslingerEmperorsHand
+Name:
+  TargetLanguage: English
+  Value: Sovereign Execution
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000945:Gunslinger.esp
+  Data:
+    Magnitude: 76
+- BaseEffect: 000946:Gunslinger.esp
+  Data:
+    Magnitude: 76
+- BaseEffect: 000947:Gunslinger.esp
+  Data:
+    Magnitude: 240

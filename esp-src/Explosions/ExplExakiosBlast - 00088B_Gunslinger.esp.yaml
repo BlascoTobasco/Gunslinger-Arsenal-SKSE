@@ -1,0 +1,17 @@
+FormKey: 00088B:Gunslinger.esp
+EditorID: ExplExakiosBlast
+ObjectBounds:
+  First: -110, -110, -110
+  Second: 110, 110, 110
+Model:
+  File: Weapons\Gunslinger\Incarnon\GS_ExakiosBlastFire.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 00088D:Gunslinger.esp
+Force: 20
+Damage: 13
+Radius: 856
+ISRadius: 856
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

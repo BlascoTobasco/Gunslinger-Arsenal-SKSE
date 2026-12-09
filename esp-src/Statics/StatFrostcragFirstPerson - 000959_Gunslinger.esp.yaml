@@ -1,0 +1,7 @@
+FormKey: 000959:Gunslinger.esp
+EditorID: StatFrostcragFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\Frostcrag\1stPerson\GS_Frostcrag_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

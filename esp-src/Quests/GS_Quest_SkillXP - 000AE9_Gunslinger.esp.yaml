@@ -1,0 +1,12 @@
+FormKey: 000AE9:Gunslinger.esp
+EditorID: GS_Quest_SkillXP
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_SkillXPScript
+  FileName: ''
+Name:
+  TargetLanguage: English
+  Value: Gunslinging Skill XP
+Flags:
+- StartGameEnabled
+QuestFormVersion: 32

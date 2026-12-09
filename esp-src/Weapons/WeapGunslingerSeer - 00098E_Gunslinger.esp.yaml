@@ -1,0 +1,53 @@
+FormKey: 00098E:Gunslinger.esp
+EditorID: WeapGunslingerSeer
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_EquipPassiveScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PassiveSpell
+      Object: 00098C:Gunslinger.esp
+ObjectBounds:
+  First: -4, -10, -9
+  Second: 2, 29, 7
+Name:
+  TargetLanguage: English
+  Value: Seer
+Model:
+  File: Weapons\Gunslinger\Pistols\Seer\GS_Seer.nif
+ObjectEffect: 00098D:Gunslinger.esp
+EnchantmentAmount: 5000
+EquipmentType: 013F44:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000802:Gunslinger.esp
+- 01E716:Skyrim.esm
+- 0937A4:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Baroque emerald pistol of Jarl Idgrod. Spirit rounds burn the dead and reveal the living.
+FirstPersonModel: 000987:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 1300
+  Weight: 3
+Data:
+  AnimationType: Staff
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

@@ -1,0 +1,26 @@
+FormKey: 000AC4:Gunslinger.esp
+EditorID: GS_Perk_Kneecapper_T1
+Name:
+  TargetLanguage: English
+  Value: Kneecapper 1
+Description:
+  TargetLanguage: English
+  Value: A shotgun hit on a sprinting enemy, or at point-blank range, knocks it down.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 20
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ACA:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AC5:Gunslinger.esp
+NumRanks: 1
+Playable: True

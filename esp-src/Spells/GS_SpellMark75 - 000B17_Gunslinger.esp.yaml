@@ -1,0 +1,21 @@
+FormKey: 000B17:Gunslinger.esp
+EditorID: GS_SpellMark75
+Name:
+  TargetLanguage: English
+  Value: Cold Bore
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000AEF:Gunslinger.esp
+  Data:
+    Magnitude: 625
+    Duration: 2
+- BaseEffect: 000AF0:Gunslinger.esp
+  Data:
+    Magnitude: 75
+    Duration: 2

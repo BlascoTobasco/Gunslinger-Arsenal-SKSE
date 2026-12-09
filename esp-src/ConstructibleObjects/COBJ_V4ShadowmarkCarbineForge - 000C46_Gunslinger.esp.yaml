@@ -1,0 +1,21 @@
+FormKey: 000C46:Gunslinger.esp
+EditorID: COBJ_V4ShadowmarkCarbineForge
+Items:
+- Item:
+    Item: 05ADA0:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 05ACE5:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 0800E4:Skyrim.esm
+    Count: 3
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 0CB40D:Skyrim.esm
+  ComparisonValue: 1
+CreatedObject: 000C3B:Gunslinger.esp
+WorkbenchKeyword: 088105:Skyrim.esm
+CreatedObjectCount: 1

@@ -1,0 +1,18 @@
+FormKey: 000B8C:Gunslinger.esp
+EditorID: GS_MGEFMismatchPenalty
+Name:
+  TargetLanguage: English
+  Value: Wrong Ammo
+Flags:
+- Recover
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: MarksmanPowerModifier
+CastType: FireAndForget
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Mismatched ammunition deals <mag>% less damage.

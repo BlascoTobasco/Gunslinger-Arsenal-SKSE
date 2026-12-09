@@ -1,0 +1,17 @@
+FormKey: 0008A6:Gunslinger.esp
+EditorID: GS_WitchslayerVolley
+Name:
+  TargetLanguage: English
+  Value: Witchslayer Volley
+Description:
+  TargetLanguage: English
+  Value: Extra barrels fired by script volley.
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Aimed
+Effects:
+- BaseEffect: 00083B:Gunslinger.esp
+  Data:
+    Magnitude: 23
+    Duration: 1

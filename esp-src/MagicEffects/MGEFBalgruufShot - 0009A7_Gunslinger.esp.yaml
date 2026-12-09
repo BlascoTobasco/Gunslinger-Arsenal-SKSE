@@ -1,0 +1,30 @@
+FormKey: 0009A7:Gunslinger.esp
+EditorID: MGEFBalgruufShot
+Name:
+  TargetLanguage: English
+  Value: Concussive Round
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 000B83:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 000A6A:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: ''

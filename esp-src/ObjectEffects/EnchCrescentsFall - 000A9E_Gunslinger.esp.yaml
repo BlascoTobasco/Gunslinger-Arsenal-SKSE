@@ -1,0 +1,17 @@
+FormKey: 000A9E:Gunslinger.esp
+EditorID: EnchCrescentsFall
+Name:
+  TargetLanguage: English
+  Value: Crescent's Fall Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000808:Gunslinger.esp
+  Data:
+    Magnitude: 196

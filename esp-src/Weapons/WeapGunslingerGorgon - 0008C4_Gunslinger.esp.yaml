@@ -1,0 +1,74 @@
+FormKey: 0008C4:Gunslinger.esp
+EditorID: WeapGunslingerGorgon
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_DourhallowAutoScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AutoLoaderAbility
+      Object: 0008C6:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DrawSpeedPerk
+      Object: 105F19:Skyrim.esm
+  - Name: GS_GorgonChargeScript
+    Properties:
+    - MutagenObjectType: ScriptFloatProperty
+      Name: AmmoPerMagicka
+      Data: 2
+    - MutagenObjectType: ScriptObjectProperty
+      Name: GorgonCharge
+      Object: 0008CD:Gunslinger.esp
+    - MutagenObjectType: ScriptFloatProperty
+      Name: MagickaFraction
+      Data: 0.5
+    - MutagenObjectType: ScriptFloatProperty
+      Name: PollInterval
+      Data: 5
+ObjectBounds:
+  First: -5, -17, -15
+  Second: 7, 48, 22
+Name:
+  TargetLanguage: English
+  Value: Gorgon
+Model:
+  File: Weapons\Gunslinger\Rifles\Gorgon\GS_Gorgon.nif
+ObjectEffect: 0008C8:Gunslinger.esp
+EnchantmentAmount: 5000
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000805:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+- 0C27BD:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Petrifying rifle. Calcifies flesh, then shatters stone.
+FirstPersonModel: 0008CA:Gunslinger.esp
+AttackSound: 0008C5:Gunslinger.esp
+AttackSound2D: 0008C5:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 2000
+  Weight: 6
+  Damage: 30
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

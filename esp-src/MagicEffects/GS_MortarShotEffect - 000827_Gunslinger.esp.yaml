@@ -1,0 +1,31 @@
+FormKey: 000827:Gunslinger.esp
+EditorID: GS_MortarShotEffect
+Name:
+  TargetLanguage: English
+  Value: Mortar Shot
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+BaseCost: 2.5
+MagicSkill: Destruction
+ResistValue: ResistFire
+TaperWeight: 0.3
+TaperCurve: 2
+TaperDuration: 0.1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 00081E:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Sound: 03C8F8:Skyrim.esm
+- Type: Release
+  Sound: 00081F:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: ''

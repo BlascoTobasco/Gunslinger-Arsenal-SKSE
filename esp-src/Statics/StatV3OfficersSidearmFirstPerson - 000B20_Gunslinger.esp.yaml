@@ -1,0 +1,7 @@
+FormKey: 000B20:Gunslinger.esp
+EditorID: StatV3OfficersSidearmFirstPerson
+Model:
+  File: Weapons\Gunslinger\v3\GS_V3OfficersSidearm.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

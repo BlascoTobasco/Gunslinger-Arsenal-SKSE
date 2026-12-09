@@ -1,0 +1,7 @@
+FormKey: 00083A:Gunslinger.esp
+EditorID: StatFourBoreBlunderbussFirstPerson
+Model:
+  File: Weapons\Gunslinger\Shotguns\1stPerson\GS_FourBoreBlunderbuss_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,18 @@
+FormKey: 000B05:Gunslinger.esp
+EditorID: GS_MESS_RoundHand
+Description:
+  TargetLanguage: English
+  Value: Round Swap - which hand
+INAM: '[]'
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Left hand
+- Text:
+    TargetLanguage: English
+    Value: Right hand
+- Text:
+    TargetLanguage: English
+    Value: Both hands

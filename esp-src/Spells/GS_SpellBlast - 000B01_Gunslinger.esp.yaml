@@ -1,0 +1,18 @@
+FormKey: 000B01:Gunslinger.esp
+EditorID: GS_SpellBlast
+Name:
+  TargetLanguage: English
+  Value: Overpressure
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000AF4:Gunslinger.esp
+  Data:
+    Magnitude: 1
+    Area: 7
+    Duration: 1

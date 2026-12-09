@@ -1,0 +1,26 @@
+FormKey: 00092A:Gunslinger.esp
+EditorID: MGEFStarkwedderShred
+Name:
+  TargetLanguage: English
+  Value: Starkwedder Flechette Shred
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: DamageResist
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Fires high-velocity steel flechettes that shred armor by <150> points and inflict bleeding for <3> seconds. Relentless automatic buckshot batters and staggers targets.

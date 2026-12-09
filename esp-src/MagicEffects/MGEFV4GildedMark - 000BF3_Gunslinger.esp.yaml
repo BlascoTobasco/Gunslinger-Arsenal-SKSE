@@ -1,0 +1,20 @@
+FormKey: 000BF3:Gunslinger.esp
+EditorID: MGEFV4GildedMark
+Name:
+  TargetLanguage: English
+  Value: Gilded Mark
+Flags:
+- Hostile
+- NoMagnitude
+- NoArea
+- FXPersist
+HitShader: 092DE7:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Challenged by Gilded Sovereign; takes +35% damage from it and yields gold and stamina on death.

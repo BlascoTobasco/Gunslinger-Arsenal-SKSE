@@ -1,0 +1,7 @@
+FormKey: 0008A5:Gunslinger.esp
+EditorID: StatWitchslayerFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\Witchslayer\1stPerson\GS_Witchslayer_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

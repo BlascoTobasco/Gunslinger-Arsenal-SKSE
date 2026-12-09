@@ -1,0 +1,22 @@
+FormKey: 000AC9:Gunslinger.esp
+EditorID: GS_Perk_ExecutionersBell_T3
+Name:
+  TargetLanguage: English
+  Value: Executioner's Bell III
+Description:
+  TargetLanguage: English
+  Value: Also works on any enemy under 50% health at close range.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 60
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AC8:Gunslinger.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

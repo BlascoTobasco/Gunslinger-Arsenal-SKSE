@@ -1,0 +1,7 @@
+FormKey: 000A2B:Gunslinger.esp
+EditorID: StatSunbirdFirstPerson
+Model:
+  File: Weapons\Gunslinger\Pistols\Sunbird\1stPerson\GS_Sunbird_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

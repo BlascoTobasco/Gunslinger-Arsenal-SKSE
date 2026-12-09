@@ -1,0 +1,12 @@
+FormKey: 000B57:Gunslinger.esp
+EditorID: SndrFleshClotBurst
+Type: Standard
+Category: 01A0BD:Skyrim.esm
+SoundFiles:
+- data\sound\gunslinger\flesh\effect\clot_burst.wav
+OutputModel: 0FD93D:Skyrim.esm
+LoopAndRumble: {}
+PercentFrequencyVariance: 4
+Priority: 128
+Variance: 2
+StaticAttenuation: 1

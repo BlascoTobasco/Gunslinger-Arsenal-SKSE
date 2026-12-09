@@ -1,0 +1,23 @@
+FormKey: 000C11:Gunslinger.esp
+EditorID: MGEFV4AlchFlameBurn
+Name:
+  TargetLanguage: English
+  Value: Napalm Burn
+Keywords:
+- 01CEAD:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- FXPersist
+- PowerAffectsMagnitude
+ResistValue: ResistFire
+HitShader: 01B212:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Burning alchemical napalm deals <mag> fire damage per second.

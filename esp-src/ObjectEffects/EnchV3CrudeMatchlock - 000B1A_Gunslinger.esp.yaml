@@ -1,0 +1,17 @@
+FormKey: 000B1A:Gunslinger.esp
+EditorID: EnchV3CrudeMatchlock
+Name:
+  TargetLanguage: English
+  Value: Crude Matchlock Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000B1B:Gunslinger.esp
+  Data:
+    Magnitude: 45

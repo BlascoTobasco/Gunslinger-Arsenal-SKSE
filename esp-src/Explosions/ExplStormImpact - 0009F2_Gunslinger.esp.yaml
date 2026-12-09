@@ -1,0 +1,17 @@
+FormKey: 0009F2:Gunslinger.esp
+EditorID: ExplStormImpact
+ObjectBounds:
+  First: -110, -110, -110
+  Second: 110, 110, 110
+Model:
+  File: Magic\ExplosionShock01.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 03F206:Skyrim.esm
+Force: 10
+Damage: 7
+Radius: 45
+ISRadius: 45
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

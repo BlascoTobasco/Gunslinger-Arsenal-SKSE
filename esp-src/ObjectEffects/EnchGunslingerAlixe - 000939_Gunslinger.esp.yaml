@@ -1,0 +1,25 @@
+FormKey: 000939:Gunslinger.esp
+EditorID: EnchGunslingerAlixe
+Name:
+  TargetLanguage: English
+  Value: Dawn's Harvest
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000936:Gunslinger.esp
+  Data:
+    Magnitude: 112
+- BaseEffect: 000937:Gunslinger.esp
+  Data:
+    Magnitude: 90
+    Duration: 3
+- BaseEffect: 000938:Gunslinger.esp
+  Data:
+    Magnitude: 1.6
+    Duration: 1

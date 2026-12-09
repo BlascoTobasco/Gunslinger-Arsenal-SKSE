@@ -1,0 +1,7 @@
+FormKey: 000961:Gunslinger.esp
+EditorID: StatThumperFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\Thumper\1stPerson\GS_Thumper_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

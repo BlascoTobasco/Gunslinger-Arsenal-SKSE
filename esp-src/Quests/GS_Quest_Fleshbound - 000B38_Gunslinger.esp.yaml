@@ -1,0 +1,26 @@
+FormKey: 000B38:Gunslinger.esp
+EditorID: GS_Quest_Fleshbound
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_FleshboundQuestScript
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 000B38:Gunslinger.esp
+      Alias: 0
+    Scripts:
+    - Name: GS_HeartCoreAliasScript
+Name:
+  TargetLanguage: English
+  Value: Fleshbound
+Flags:
+- StartGameEnabled
+Priority: 50
+QuestFormVersion: 32
+NextAliasID: 1
+Aliases:
+- Name: HeartCoreTarget
+  Flags:
+  - Optional
+  VoiceTypes: Null

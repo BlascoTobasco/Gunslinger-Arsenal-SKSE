@@ -1,0 +1,12 @@
+FormKey: 00084B:Gunslinger.esp
+EditorID: COBJPepperboxFlintlockForge
+Items:
+- Item:
+    Item: 05AD9D:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 06F993:Skyrim.esm
+    Count: 2
+CreatedObject: 00082C:Gunslinger.esp
+WorkbenchKeyword: 088105:Skyrim.esm
+CreatedObjectCount: 1

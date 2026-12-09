@@ -1,0 +1,25 @@
+FormKey: 0008DD:Gunslinger.esp
+EditorID: MGEFAdjudicatorFire
+Name:
+  TargetLanguage: English
+  Value: Daedric Brand
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Inflicts a smoldering Daedric Brand for <dur> seconds, sundering armor by 150. Foes below 25% health suffer an execution blast of <mag> fire damage and are hurled back.

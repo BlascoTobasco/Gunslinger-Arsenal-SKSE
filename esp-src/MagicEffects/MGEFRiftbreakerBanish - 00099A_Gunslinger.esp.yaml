@@ -1,0 +1,26 @@
+FormKey: 00099A:Gunslinger.esp
+EditorID: MGEFRiftbreakerBanish
+Name:
+  TargetLanguage: English
+  Value: Rift Implosion
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Dispel
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasKeywordConditionData
+    Keyword: 013797:Skyrim.esm
+  ComparisonValue: 1

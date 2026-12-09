@@ -1,0 +1,30 @@
+FormKey: 000904:Gunslinger.esp
+EditorID: MGEFWintersWoeChill
+Name:
+  TargetLanguage: English
+  Value: Winter's Woe Chill
+MenuDisplayObject: 09DB72:Skyrim.esm
+Keywords:
+- 0B729E:Skyrim.esm
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- FXPersist
+- HideInUI
+- PowerAffectsDuration
+- NoDeathDispel
+MagicSkill: Destruction
+ResistValue: ResistFrost
+TaperWeight: 1
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: SpeedMult
+  Association: 0B729E:Skyrim.esm
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

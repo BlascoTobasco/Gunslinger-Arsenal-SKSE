@@ -1,0 +1,7 @@
+FormKey: 000A9F:Gunslinger.esp
+EditorID: StatCrescentsFallFirstPerson
+Model:
+  File: Weapons\Gunslinger\Pistols\CrescentsFall\1stPerson\GS_CrescentsFall_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,12 @@
+FormKey: 000A3A:Gunslinger.esp
+EditorID: MiscGatlingGunDamaged
+ObjectBounds:
+  First: -15, -25, -12
+  Second: 15, 44, 12
+Name:
+  TargetLanguage: English
+  Value: Gatling Gun (Damaged)
+Model:
+  File: Weapons\Gunslinger\Heavy\Gatling_Gun\GS_GatlingGun.nif
+Value: 1200
+Weight: 18

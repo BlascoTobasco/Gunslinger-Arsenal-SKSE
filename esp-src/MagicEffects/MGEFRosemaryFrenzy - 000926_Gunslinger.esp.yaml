@@ -1,0 +1,29 @@
+FormKey: 000926:Gunslinger.esp
+EditorID: MGEFRosemaryFrenzy
+Name:
+  TargetLanguage: English
+  Value: Rosemary Frenzy
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Frenzy
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsInCombatConditionData
+  ComparisonValue: 1

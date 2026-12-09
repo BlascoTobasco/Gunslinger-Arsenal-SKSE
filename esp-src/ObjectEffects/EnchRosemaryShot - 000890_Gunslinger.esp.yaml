@@ -1,0 +1,29 @@
+FormKey: 000890:Gunslinger.esp
+EditorID: EnchRosemaryShot
+Name:
+  TargetLanguage: English
+  Value: Rosemary Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000891:Gunslinger.esp
+  Data:
+    Magnitude: 86
+- BaseEffect: 000892:Gunslinger.esp
+  Data:
+    Magnitude: 14
+    Duration: 4
+- BaseEffect: 000925:Gunslinger.esp
+  Data:
+    Magnitude: 30
+    Duration: 6
+- BaseEffect: 000926:Gunslinger.esp
+  Data:
+    Magnitude: 25
+    Duration: 6

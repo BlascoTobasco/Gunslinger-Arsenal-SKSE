@@ -1,0 +1,22 @@
+FormKey: 00092E:Gunslinger.esp
+EditorID: MGEFEurusWindStagger
+Name:
+  TargetLanguage: English
+  Value: Cutting Wind
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- HideInUI
+- PowerAffectsMagnitude
+BaseCost: 1.2
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Stagger
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

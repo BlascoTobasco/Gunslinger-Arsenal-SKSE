@@ -1,0 +1,22 @@
+FormKey: 000C4A:Gunslinger.esp
+EditorID: GS_MGEFDiagProbe
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_DiagProbeEffect
+    Properties: []
+Name:
+  TargetLanguage: English
+  Value: GS Diag Probe (temp)
+Flags:
+- NoDuration
+- NoMagnitude
+- NoArea
+- FXPersist
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

@@ -1,0 +1,19 @@
+FormKey: 000A04:Gunslinger.esp
+EditorID: ProjMortarShell
+Model:
+  File: Weapons\Gunslinger\Projectiles\GS_MortarPistolShell.nif
+Flags:
+- Explosion
+Type: Arrow
+Gravity: 1.5
+Speed: 3200
+Range: 60000
+Light: 01CBB3:Skyrim.esm
+Explosion: 000822:Gunslinger.esp
+Sound: 03C8FE:Skyrim.esm
+FadeDuration: 0.5
+ImpactForce: 4
+CollisionRadius: 1
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

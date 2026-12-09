@@ -1,0 +1,24 @@
+FormKey: 000B89:Gunslinger.esp
+EditorID: MGEFShrikeTearStagger
+Name:
+  TargetLanguage: English
+  Value: Tear Flesh Stagger
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- HideInUI
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Stagger
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

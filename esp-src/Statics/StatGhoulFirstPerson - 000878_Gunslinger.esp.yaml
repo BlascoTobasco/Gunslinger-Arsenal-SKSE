@@ -1,0 +1,7 @@
+FormKey: 000878:Gunslinger.esp
+EditorID: StatGhoulFirstPerson
+Model:
+  File: Weapons\Gunslinger\Pistols\1stPerson\GS_Ghoul_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

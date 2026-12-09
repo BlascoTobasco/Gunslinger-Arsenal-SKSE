@@ -1,0 +1,33 @@
+FormKey: 000952:Gunslinger.esp
+EditorID: MGEFFrostcragFrost
+Name:
+  TargetLanguage: English
+  Value: Permafrost Cryo-Slug
+MenuDisplayObject: 09DB72:Skyrim.esm
+Keywords:
+- 0B729E:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 3.55
+MagicSkill: Destruction
+ResistValue: ResistFrost
+HitShader: 0647B9:Skyrim.esm
+SecondActorValueWeight: 1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+  Type: DualValueModifier
+CastType: FireAndForget
+TargetType: Touch
+SecondActorValue: Stamina
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Frost that burns life and stamina in equal measure. The cold bites deepest at range.

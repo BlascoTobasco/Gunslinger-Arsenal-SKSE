@@ -1,0 +1,60 @@
+FormKey: 000A1A:Gunslinger.esp
+EditorID: WeapGunslingerCykros
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_DourhallowAutoScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AutoLoaderAbility
+      Object: 000A1F:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DrawSpeedPerk
+      Object: 105F19:Skyrim.esm
+ObjectBounds:
+  First: -3, -34, -13
+  Second: 5, 29, 29
+Name:
+  TargetLanguage: English
+  Value: Cykros
+Model:
+  File: Weapons\Gunslinger\Incarnon\Cykros\GS_Cykros.nif
+ObjectEffect: 000A1C:Gunslinger.esp
+EnchantmentAmount: 5000
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000805:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+- 0C27BD:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Incarnon melter lance. Cykros burns through plate and flesh.
+FirstPersonModel: 000A1B:Gunslinger.esp
+AttackSound: 000A63:Gunslinger.esp
+AttackSound2D: 000817:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 2000
+  Weight: 6
+  Damage: 44
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

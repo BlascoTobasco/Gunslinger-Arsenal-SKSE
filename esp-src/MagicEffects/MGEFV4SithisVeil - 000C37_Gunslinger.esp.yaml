@@ -1,0 +1,20 @@
+FormKey: 000C37:Gunslinger.esp
+EditorID: MGEFV4SithisVeil
+Name:
+  TargetLanguage: English
+  Value: Shadow Veil
+Flags:
+- Recover
+- NoMagnitude
+- NoArea
+- FXPersist
+HitShader: 02DF91:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Invisibility
+CastType: FireAndForget
+TargetType: Self
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Shrouded in invisibility for <dur> seconds after an unseen kill.

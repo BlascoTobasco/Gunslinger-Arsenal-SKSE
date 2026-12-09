@@ -1,0 +1,12 @@
+FormKey: 000AEC:Gunslinger.esp
+EditorID: GS_Quest_PerkCore
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_PerkCoreScript
+  FileName: ''
+Name:
+  TargetLanguage: English
+  Value: Gunslinging Perk Hook
+Flags:
+- StartGameEnabled
+QuestFormVersion: 32

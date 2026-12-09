@@ -1,0 +1,25 @@
+FormKey: 000A2C:Gunslinger.esp
+EditorID: EnchGunslingerSunbird
+Name:
+  TargetLanguage: English
+  Value: Rulindil's Inquiry
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000A2D:Gunslinger.esp
+  Data:
+    Magnitude: 103
+- BaseEffect: 000A2E:Gunslinger.esp
+  Data:
+    Magnitude: 30
+    Duration: 6
+- BaseEffect: 000A2F:Gunslinger.esp
+  Data:
+    Magnitude: 18
+    Duration: 4

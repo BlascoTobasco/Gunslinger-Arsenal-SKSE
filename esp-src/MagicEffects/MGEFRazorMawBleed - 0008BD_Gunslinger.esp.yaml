@@ -1,0 +1,25 @@
+FormKey: 0008BD:Gunslinger.esp
+EditorID: MGEFRazorMawBleed
+Name:
+  TargetLanguage: English
+  Value: Arterial Hemorrhage
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Tears jagged wounds dealing <mag> bleed damage per second for <dur> seconds while siphoning Health and Stamina. Each strike rends the victim's armor by 80.

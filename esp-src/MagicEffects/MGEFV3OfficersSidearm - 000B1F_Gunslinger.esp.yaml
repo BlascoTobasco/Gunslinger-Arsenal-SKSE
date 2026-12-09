@@ -1,0 +1,30 @@
+FormKey: 000B1F:Gunslinger.esp
+EditorID: MGEFV3OfficersSidearm
+Name:
+  TargetLanguage: English
+  Value: Officer's Round
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 000A66:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 000A69:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: Fires a service revolver round dealing <mag> damage.

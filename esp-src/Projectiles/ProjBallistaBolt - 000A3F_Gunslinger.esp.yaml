@@ -1,0 +1,21 @@
+FormKey: 000A3F:Gunslinger.esp
+EditorID: ProjBallistaBolt
+Model:
+  File: Weapons\Gunslinger\Projectiles\GS_BallistaBolt.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+- Supersonic
+Type: Arrow
+Speed: 6500
+Range: 35000
+Light: 01CBB3:Skyrim.esm
+TracerChance: 1
+Explosion: 000811:Gunslinger.esp
+Sound: 03C8FE:Skyrim.esm
+FadeDuration: 0.5
+ImpactForce: 1500
+CollisionRadius: 1.5
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

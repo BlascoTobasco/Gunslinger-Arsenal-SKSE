@@ -1,0 +1,21 @@
+FormKey: 000C14:Gunslinger.esp
+EditorID: GS_SpellAlchFrostPool
+Name:
+  TargetLanguage: English
+  Value: Cryo-Sludge Pool
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Touch
+Effects:
+- BaseEffect: 000C13:Gunslinger.esp
+  Data:
+    Magnitude: 16
+    Duration: 4
+- BaseEffect: 000AF1:Gunslinger.esp
+  Data:
+    Magnitude: 45
+    Duration: 4

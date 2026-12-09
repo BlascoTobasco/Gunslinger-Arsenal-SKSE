@@ -1,0 +1,47 @@
+FormKey: 0008FB:Gunslinger.esp
+EditorID: WeapGunslingerDraan
+ObjectBounds:
+  First: -1, -29, -4
+  Second: 5, 47, 16
+Name:
+  TargetLanguage: English
+  Value: Dra'an Shotgun
+Model:
+  File: Weapons\Gunslinger\Shotguns\Draan\GS_Draan.nif
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 00080C:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Draan pattern gun. Clean lines, clean kill.
+FirstPersonModel: 0008FC:Gunslinger.esp
+AttackSound: 0008FD:Gunslinger.esp
+AttackSound2D: 0008FD:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 2000
+  Weight: 6
+  Damage: 60
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

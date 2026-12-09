@@ -1,0 +1,51 @@
+FormKey: 0008DB:Gunslinger.esp
+EditorID: WeapGunslingerAdjudicator
+ObjectBounds:
+  First: -4, -28, -5
+  Second: 5, 48, 17
+Name:
+  TargetLanguage: English
+  Value: Daedric Adjudicator
+Model:
+  File: Weapons\Gunslinger\Shotguns\Adjudicator\GS_Adjudicator.nif
+ObjectEffect: 0008DE:Gunslinger.esp
+EnchantmentAmount: 5000
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 00080C:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+- 10AA1A:Skyrim.esm
+- 0C27BD:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Daedric judge-gun. Brands, sunders and executes the kneeling.
+FirstPersonModel: 0008DC:Gunslinger.esp
+AttackSound: 0008F1:Gunslinger.esp
+AttackSound2D: 0008F1:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 1400
+  Weight: 6
+  Damage: 66
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

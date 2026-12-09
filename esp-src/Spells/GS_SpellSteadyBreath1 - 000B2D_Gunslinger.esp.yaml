@@ -1,0 +1,23 @@
+FormKey: 000B2D:Gunslinger.esp
+EditorID: GS_SpellSteadyBreath1
+Name:
+  TargetLanguage: English
+  Value: Steady Breath (1)
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Zooming in with a gun slows time by 25%.
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+Effects:
+- BaseEffect: 103AD7:Skyrim.esm
+  Data:
+    Magnitude: 0.5
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasPerkConditionData
+      Perk: 000AB8:Gunslinger.esp

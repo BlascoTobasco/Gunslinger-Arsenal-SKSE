@@ -1,0 +1,25 @@
+FormKey: 000A87:Gunslinger.esp
+EditorID: MGEFBretonicArmorShred
+Name:
+  TargetLanguage: English
+  Value: Armor Shatter
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.5
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: DamageResist
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Concussive blast shatters armor, reducing target armor rating by 25% (<mag> points) for <dur> seconds.

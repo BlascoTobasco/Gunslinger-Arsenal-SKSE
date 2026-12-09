@@ -1,0 +1,7 @@
+FormKey: 000813:Gunslinger.esp
+EditorID: StatIvoryFlintlockFirstPerson
+Model:
+  File: Weapons\Gunslinger\Pistols\1stPerson\GS_IvoryFlintlock_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

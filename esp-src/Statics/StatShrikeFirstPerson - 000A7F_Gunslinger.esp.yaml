@@ -1,0 +1,8 @@
+FormKey: 000A7F:Gunslinger.esp
+EditorID: StatShrikeFirstPerson
+ObjectBounds:
+  First: -2, -4, -8
+  Second: 2, 24, 6
+Model:
+  File: Weapons\Gunslinger\Revolvers\Shrike\1stPerson\GS_Shrike_1st.nif
+Unused: 0x000000

@@ -1,0 +1,22 @@
+FormKey: 000ABF:Gunslinger.esp
+EditorID: GS_Perk_Requisition_T3
+Name:
+  TargetLanguage: English
+  Value: Cold Bore III
+Description:
+  TargetLanguage: English
+  Value: +125% against a target that has not detected you, and the shot staggers.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 60
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ABE:Gunslinger.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

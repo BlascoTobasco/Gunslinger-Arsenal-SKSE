@@ -1,0 +1,16 @@
+FormKey: 000810:Gunslinger.esp
+EditorID: ExplShotgunShellImpact
+ObjectBounds:
+  First: -110, -110, -110
+  Second: 110, 110, 110
+Model:
+  File: Magic\FireBallExpSmall01.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 03C8FC:Skyrim.esm
+Force: 15
+Radius: 12
+ISRadius: 12
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

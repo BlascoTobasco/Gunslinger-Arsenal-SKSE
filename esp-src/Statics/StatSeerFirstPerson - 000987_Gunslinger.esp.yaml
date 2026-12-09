@@ -1,0 +1,7 @@
+FormKey: 000987:Gunslinger.esp
+EditorID: StatSeerFirstPerson
+Model:
+  File: Weapons\Gunslinger\Pistols\Seer\1stPerson\GS_Seer_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

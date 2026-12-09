@@ -1,0 +1,17 @@
+FormKey: 000BFE:Gunslinger.esp
+EditorID: EnchV4SilverBloodHeirloom
+Name:
+  TargetLanguage: English
+  Value: Cidhna Silver Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000BFF:Gunslinger.esp
+  Data:
+    Magnitude: 104

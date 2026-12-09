@@ -1,0 +1,22 @@
+FormKey: 00097F:Gunslinger.esp
+EditorID: MGEFHarpoonerBleed
+Name:
+  TargetLanguage: English
+  Value: Harpoon Wound
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+BaseCost: 1
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

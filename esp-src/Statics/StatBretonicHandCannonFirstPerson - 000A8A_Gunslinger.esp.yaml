@@ -1,0 +1,8 @@
+FormKey: 000A8A:Gunslinger.esp
+EditorID: StatBretonicHandCannonFirstPerson
+ObjectBounds:
+  First: -3, -4, -8
+  Second: 3, 28, 10
+Model:
+  File: Weapons\Gunslinger\Revolvers\Bretonic\1stPerson\GS_BretonicHandCannon_1st.nif
+Unused: 0x000000

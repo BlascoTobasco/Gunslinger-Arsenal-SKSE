@@ -1,0 +1,21 @@
+FormKey: 000995:Gunslinger.esp
+EditorID: MGEFRiftbreakerBurn
+Name:
+  TargetLanguage: English
+  Value: Volcanic Blast
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

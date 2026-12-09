@@ -1,0 +1,12 @@
+FormKey: 0008B9:Gunslinger.esp
+EditorID: COBJDourhallowBolts
+Items:
+- Item:
+    Item: 000809:Gunslinger.esp
+    Count: 20
+- Item:
+    Item: 03AD5E:Skyrim.esm
+    Count: 1
+CreatedObject: 0008B6:Gunslinger.esp
+WorkbenchKeyword: 088105:Skyrim.esm
+CreatedObjectCount: 20

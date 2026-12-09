@@ -1,0 +1,24 @@
+FormKey: 0009C8:Gunslinger.esp
+EditorID: MGEFGoldfingerShred
+Name:
+  TargetLanguage: English
+  Value: Breach of Plate
+MenuDisplayObject: 09DB72:Skyrim.esm
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- FXPersist
+- PowerAffectsDuration
+- NoDeathDispel
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: DamageResist
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

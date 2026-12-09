@@ -1,0 +1,19 @@
+FormKey: 000992:Gunslinger.esp
+EditorID: ProjRiftbreakerSlug
+Model:
+  File: Weapons\Gunslinger\Projectiles\GS_ShotgunShell.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+Type: Missile
+Speed: 6500
+Range: 22000
+Light: 01CBB3:Skyrim.esm
+Explosion: 000993:Gunslinger.esp
+Sound: 03C8FE:Skyrim.esm
+FadeDuration: 0.5
+ImpactForce: 1800
+CollisionRadius: 2
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

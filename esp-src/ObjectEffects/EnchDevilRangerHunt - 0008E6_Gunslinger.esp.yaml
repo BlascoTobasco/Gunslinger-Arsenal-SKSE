@@ -1,0 +1,27 @@
+FormKey: 0008E6:Gunslinger.esp
+EditorID: EnchDevilRangerHunt
+Name:
+  TargetLanguage: English
+  Value: Devil Ranger Hunt
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 0008F4:Gunslinger.esp
+  Data:
+    Magnitude: 58
+- BaseEffect: 000B88:Gunslinger.esp
+  Data:
+    Duration: 6
+- BaseEffect: 0008E5:Gunslinger.esp
+  Data:
+    Magnitude: 58
+- BaseEffect: 000922:Gunslinger.esp
+  Data:
+    Magnitude: 1
+    Duration: 6

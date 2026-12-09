@@ -1,0 +1,23 @@
+FormKey: 00096C:Gunslinger.esp
+EditorID: MGEFThumperSteam
+Name:
+  TargetLanguage: English
+  Value: Scalding steam - fire weakness
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- FXPersist
+- HideInUI
+- PowerAffectsDuration
+- NoDeathDispel
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: ResistFire
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: 'Scalding steam: the target burns 50% harder from fire for 8 seconds.'

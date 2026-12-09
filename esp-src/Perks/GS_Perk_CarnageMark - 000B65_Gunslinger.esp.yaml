@@ -1,0 +1,15 @@
+FormKey: 000B65:Gunslinger.esp
+EditorID: GS_Perk_CarnageMark
+Name:
+  TargetLanguage: English
+  Value: Carnage
+Description:
+  TargetLanguage: English
+  Value: ''
+NumRanks: 1
+Hidden: True
+Effects:
+- MutagenObjectType: PerkEntryPointSelectSpell
+  EntryPoint: ApplyCombatHitSpell
+  PerkConditionTabCount: 3
+  Spell: 000B64:Gunslinger.esp

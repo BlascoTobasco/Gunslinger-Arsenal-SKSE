@@ -1,0 +1,48 @@
+FormKey: 000BD0:Gunslinger.esp
+EditorID: WeapV4AlchemistsMaw
+ObjectBounds:
+  First: -5, -26, -12
+  Second: 8, 46, 14
+Name:
+  TargetLanguage: English
+  Value: Alchemist's Maw
+Model:
+  File: Weapons\Gunslinger\v4\alchemists-maw\GS_alchemists-maw.nif
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000A39:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+- 000C10:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: Pressurized alchemical sprayer lobbing gravity-arced Flame, Frost, or Poison liquid hazards. Bash to cycle tanks.
+FirstPersonModel: 000BD8:Gunslinger.esp
+AttackSound: 0009D6:Gunslinger.esp
+AttackSound2D: 0009D6:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 1850
+  Weight: 11
+  Damage: 18
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

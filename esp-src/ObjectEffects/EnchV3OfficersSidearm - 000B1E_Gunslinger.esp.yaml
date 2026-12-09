@@ -1,0 +1,17 @@
+FormKey: 000B1E:Gunslinger.esp
+EditorID: EnchV3OfficersSidearm
+Name:
+  TargetLanguage: English
+  Value: Officer's Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000B1F:Gunslinger.esp
+  Data:
+    Magnitude: 65

@@ -1,0 +1,17 @@
+FormKey: 000A51:Gunslinger.esp
+EditorID: SPELHeavyCannonAutoFire
+Name:
+  TargetLanguage: English
+  Value: Heavy Cannon Autoloader
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: High-rate autoloader mechanism fitted to the Heavy Cannon.
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+Effects:
+- BaseEffect: 000A50:Gunslinger.esp
+  Data: {}

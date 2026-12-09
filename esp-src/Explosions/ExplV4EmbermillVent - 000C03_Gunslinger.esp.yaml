@@ -1,0 +1,17 @@
+FormKey: 000C03:Gunslinger.esp
+EditorID: ExplV4EmbermillVent
+ObjectBounds:
+  First: -160, -160, -160
+  Second: 160, 160, 160
+Model:
+  File: Magic\FireBallExp01.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 02518E:Skyrim.esm
+Force: 45
+Damage: 75
+Radius: 240
+ISRadius: 180
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

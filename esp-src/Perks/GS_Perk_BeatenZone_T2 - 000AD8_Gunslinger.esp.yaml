@@ -1,0 +1,26 @@
+FormKey: 000AD8:Gunslinger.esp
+EditorID: GS_Perk_BeatenZone_T2
+Name:
+  TargetLanguage: English
+  Value: Beaten Zone II
+Description:
+  TargetLanguage: English
+  Value: 'At 10 stacks: +25% damage.'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 40
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AD7:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AD9:Gunslinger.esp
+NumRanks: 1
+Playable: True

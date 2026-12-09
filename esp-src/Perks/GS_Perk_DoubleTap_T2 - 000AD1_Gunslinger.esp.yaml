@@ -1,0 +1,26 @@
+FormKey: 000AD1:Gunslinger.esp
+EditorID: GS_Perk_DoubleTap_T2
+Name:
+  TargetLanguage: English
+  Value: Double Tap II
+Description:
+  TargetLanguage: English
+  Value: The third shot is +50% as well.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 40
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AD0:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AD2:Gunslinger.esp
+NumRanks: 1
+Playable: True

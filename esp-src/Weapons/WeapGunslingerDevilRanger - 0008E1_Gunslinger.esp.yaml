@@ -1,0 +1,47 @@
+FormKey: 0008E1:Gunslinger.esp
+EditorID: WeapGunslingerDevilRanger
+ObjectBounds:
+  First: -4, -12, -2
+  Second: 5, 42, 23
+Name:
+  TargetLanguage: English
+  Value: Devil Ranger
+Model:
+  File: Weapons\Gunslinger\Shotguns\DevilRanger\GS_DevilRanger.nif
+ObjectEffect: 0008E6:Gunslinger.esp
+EnchantmentAmount: 5000
+EquipmentType: 013F44:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 00080C:Gunslinger.esp
+- 01E716:Skyrim.esm
+- 0937A4:Skyrim.esm
+- 0008E3:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: Twin-bored ranger pistol. Hunts men and monsters alike.
+FirstPersonModel: 0008E2:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 1400
+  Weight: 4
+Data:
+  AnimationType: Staff
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 2
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

@@ -1,0 +1,23 @@
+FormKey: 0009E4:Gunslinger.esp
+EditorID: MGEFWitchslayerSunder
+Name:
+  TargetLanguage: English
+  Value: Wardbreaker
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+BaseCost: 1
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: ResistMagic
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

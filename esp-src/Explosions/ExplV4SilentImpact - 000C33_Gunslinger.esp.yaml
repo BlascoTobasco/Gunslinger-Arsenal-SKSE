@@ -1,0 +1,13 @@
+FormKey: 000C33:Gunslinger.esp
+EditorID: ExplV4SilentImpact
+ObjectBounds:
+  First: -16, -16, -16
+  Second: 16, 16, 16
+Model:
+  File: Magic\FireBallExpSmall01.nif
+Force: 4
+Radius: 6
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Silent

@@ -1,0 +1,16 @@
+FormKey: 000866:Gunslinger.esp
+EditorID: GS_MismatchPenalty
+Name:
+  TargetLanguage: English
+  Value: Wrong Ammo
+Description:
+  TargetLanguage: English
+  Value: Mismatched ammunition loses most of its punch.
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+Effects:
+- BaseEffect: 000B8C:Gunslinger.esp
+  Data:
+    Magnitude: 75
+    Duration: 3

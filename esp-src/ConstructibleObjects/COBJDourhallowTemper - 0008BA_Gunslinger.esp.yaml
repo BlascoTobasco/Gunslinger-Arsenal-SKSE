@@ -1,0 +1,26 @@
+FormKey: 0008BA:Gunslinger.esp
+EditorID: COBJDourhallowTemper
+Items:
+- Item:
+    Item: 05AD9D:Skyrim.esm
+    Count: 2
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: NotEqualTo
+  Flags:
+  - OR
+  Unknown2: 84
+  Data:
+    MutagenObjectType: EPTemperingItemIsEnchantedConditionData
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Unknown2: 84
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 05218E:Skyrim.esm
+  ComparisonValue: 1
+CreatedObject: 0008B0:Gunslinger.esp
+WorkbenchKeyword: 088108:Skyrim.esm
+CreatedObjectCount: 1

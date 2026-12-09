@@ -1,0 +1,22 @@
+FormKey: 000B0C:Gunslinger.esp
+EditorID: GS_MGEFFrostRound
+Name:
+  TargetLanguage: English
+  Value: Cryo Round
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+ResistValue: ResistFrost
+HitShader: 01F03A:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

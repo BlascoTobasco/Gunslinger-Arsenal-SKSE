@@ -1,0 +1,28 @@
+FormKey: 0008B7:Gunslinger.esp
+EditorID: BookDourhallowForgingManual
+Name:
+  TargetLanguage: English
+  Value: Dourhallow Forging Manual
+Model:
+  File: Clutter\Books\SpellTomeDestructionLowPoly.nif
+  Data: 0x020000000000000000000000
+BookText:
+  TargetLanguage: English
+  Value: >-
+    <font face'$HandwrittenFont'><font size='40'><p align='center'>
+
+    FORGING DOURHALLOW
+
+    The wheel must never stop. Pin the clockwork feed true, weight the shells heavy, and let the barrel drink deep of black powder. Keep this manual at your bench -- without it the metal will not remember.
+Keywords:
+- 0937A2:Skyrim.esm
+- 0937A5:Skyrim.esm
+Teaches:
+  MutagenObjectType: BookTeachesNothing
+  RawContent: 0
+Value: 250
+Weight: 0.5
+InventoryArt: 02FBB5:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Allows forging Dourhallow while carried.

@@ -1,0 +1,23 @@
+FormKey: 000967:Gunslinger.esp
+EditorID: MGEFStilettoWidow
+Name:
+  TargetLanguage: English
+  Value: Widow's Retribution - armour pierced
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- FXPersist
+- HideInUI
+- PowerAffectsDuration
+- NoDeathDispel
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: DamageResist
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: "Widow's Retribution: the target's resistance to weapon damage is halved for 6 seconds."

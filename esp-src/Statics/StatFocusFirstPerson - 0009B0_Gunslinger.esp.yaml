@@ -1,0 +1,7 @@
+FormKey: 0009B0:Gunslinger.esp
+EditorID: StatFocusFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\Focus\1stPerson\GS_Focus_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

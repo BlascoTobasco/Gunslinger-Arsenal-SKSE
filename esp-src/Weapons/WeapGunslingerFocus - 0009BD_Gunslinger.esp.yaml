@@ -1,0 +1,86 @@
+FormKey: 0009BD:Gunslinger.esp
+EditorID: WeapGunslingerFocus
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_DourhallowAutoScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AutoLoaderAbility
+      Object: 0009D2:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DrawSpeedPerk
+      Object: 105F19:Skyrim.esm
+  - Name: GS_FocusChargeScript
+    Properties:
+    - MutagenObjectType: ScriptFloatProperty
+      Name: AmmoPerMagicka
+      Data: 1
+    - MutagenObjectType: ScriptObjectProperty
+      Name: FocusCharge
+      Object: 0009BB:Gunslinger.esp
+    - MutagenObjectType: ScriptIntProperty
+      Name: IonizeAt
+      Data: 4
+    - MutagenObjectType: ScriptObjectProperty
+      Name: IonizeSpell
+      Object: 0009B7:Gunslinger.esp
+    - MutagenObjectType: ScriptFloatProperty
+      Name: MagickaFraction
+      Data: 1
+    - MutagenObjectType: ScriptIntProperty
+      Name: OverchargeAt
+      Data: 9
+    - MutagenObjectType: ScriptObjectProperty
+      Name: OverchargeSpell
+      Object: 0009B8:Gunslinger.esp
+    - MutagenObjectType: ScriptFloatProperty
+      Name: PollInterval
+      Data: 2
+ObjectBounds:
+  First: -1, -36, -10
+  Second: 9, 34, 22
+Name:
+  TargetLanguage: English
+  Value: Artificer's Focus
+Model:
+  File: Weapons\Gunslinger\Rifles\Focus\GS_Focus.nif
+ObjectEffect: 0009BC:Gunslinger.esp
+EnchantmentAmount: 5000
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000805:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+- 0C27BD:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Artificer's voltaic battery. Drains magicka into living lightning, ionizes with sustained fire.
+FirstPersonModel: 0009B0:Gunslinger.esp
+AttackSound: 0009C2:Gunslinger.esp
+AttackSound2D: 03F206:Skyrim.esm
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 1500
+  Weight: 8
+  Damage: 32
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.5
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

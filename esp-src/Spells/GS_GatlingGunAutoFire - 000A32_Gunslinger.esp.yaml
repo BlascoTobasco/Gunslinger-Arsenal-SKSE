@@ -1,0 +1,17 @@
+FormKey: 000A32:Gunslinger.esp
+EditorID: GS_GatlingGunAutoFire
+Name:
+  TargetLanguage: English
+  Value: Gatling Gun Autoloader
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Rapid-fire rotary feed fitted to the Gatling Gun.
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+Effects:
+- BaseEffect: 000A31:Gunslinger.esp
+  Data: {}

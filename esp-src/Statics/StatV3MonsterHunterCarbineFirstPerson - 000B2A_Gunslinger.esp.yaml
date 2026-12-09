@@ -1,0 +1,7 @@
+FormKey: 000B2A:Gunslinger.esp
+EditorID: StatV3MonsterHunterCarbineFirstPerson
+Model:
+  File: Weapons\Gunslinger\v3\GS_V3MonsterHunterCarbine.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

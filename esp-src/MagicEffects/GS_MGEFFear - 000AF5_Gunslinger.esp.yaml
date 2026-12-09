@@ -1,0 +1,23 @@
+FormKey: 000AF5:Gunslinger.esp
+EditorID: GS_MGEFFear
+Name:
+  TargetLanguage: English
+  Value: Rout
+Flags:
+- Hostile
+- HideInUI
+- PowerAffectsMagnitude
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Demoralize
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsReferenceConditionData
+    Target: 000014:Skyrim.esm

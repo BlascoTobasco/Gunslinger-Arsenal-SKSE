@@ -1,0 +1,7 @@
+FormKey: 000B45:Gunslinger.esp
+EditorID: StatFleshTendrilPistolFirstPerson
+Model:
+  File: Weapons\Gunslinger\Flesh\GS_ParasiticTendrilPistol.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

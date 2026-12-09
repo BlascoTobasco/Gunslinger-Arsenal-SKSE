@@ -1,0 +1,7 @@
+FormKey: 000899:Gunslinger.esp
+EditorID: StatHeadhunterFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\Headhunter\1stPerson\GS_Headhunter_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

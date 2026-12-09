@@ -1,0 +1,22 @@
+FormKey: 000ADF:Gunslinger.esp
+EditorID: GS_Perk_Overpressure
+Name:
+  TargetLanguage: English
+  Value: Overpressure
+Description:
+  TargetLanguage: English
+  Value: At maximum Sustained Fire every heavy shot also detonates, staggering everything within 150 units.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 90
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ADC:Gunslinger.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

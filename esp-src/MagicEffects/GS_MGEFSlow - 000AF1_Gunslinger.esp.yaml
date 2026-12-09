@@ -1,0 +1,23 @@
+FormKey: 000AF1:Gunslinger.esp
+EditorID: GS_MGEFSlow
+Name:
+  TargetLanguage: English
+  Value: Hobbled
+Keywords:
+- 0B729E:Skyrim.esm
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- NoArea
+- HideInUI
+- PowerAffectsMagnitude
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: SpeedMult
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

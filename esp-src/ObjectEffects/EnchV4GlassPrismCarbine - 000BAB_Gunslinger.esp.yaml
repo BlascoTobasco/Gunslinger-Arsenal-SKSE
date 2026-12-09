@@ -1,0 +1,16 @@
+FormKey: 000BAB:Gunslinger.esp
+EditorID: EnchV4GlassPrismCarbine
+Name:
+  TargetLanguage: English
+  Value: Malachite Prism
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 5000
+TargetType: Touch
+EnchantType: Enchantment
+Effects:
+- BaseEffect: 000BAA:Gunslinger.esp
+  Data:
+    Magnitude: 18

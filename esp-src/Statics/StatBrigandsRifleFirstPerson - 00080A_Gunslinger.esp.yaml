@@ -1,0 +1,7 @@
+FormKey: 00080A:Gunslinger.esp
+EditorID: StatBrigandsRifleFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\1stPerson\GS_BrigandsRifle_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

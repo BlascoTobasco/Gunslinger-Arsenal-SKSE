@@ -1,0 +1,7 @@
+FormKey: 0009C1:Gunslinger.esp
+EditorID: StatGoldfingerFirstPerson
+Model:
+  File: Weapons\Gunslinger\Pistols\Goldfinger\1stPerson\GS_Goldfinger_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,15 @@
+FormKey: 0009E9:Gunslinger.esp
+EditorID: AmmoIncendiaryShells
+ObjectBounds:
+  First: -10, -10, -7
+  Second: 10, 10, 7
+Name:
+  TargetLanguage: English
+  Value: Incendiary Shells
+Model:
+  File: Weapons\Gunslinger\Bullets\GS_ShellPouchFire.nif
+Keywords:
+- 0917E7:Skyrim.esm
+- 000815:Gunslinger.esp
+Projectile: 0009ED:Gunslinger.esp
+Damage: 16

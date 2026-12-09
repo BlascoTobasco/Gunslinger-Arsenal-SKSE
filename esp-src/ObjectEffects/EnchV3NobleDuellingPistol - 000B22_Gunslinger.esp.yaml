@@ -1,0 +1,17 @@
+FormKey: 000B22:Gunslinger.esp
+EditorID: EnchV3NobleDuellingPistol
+Name:
+  TargetLanguage: English
+  Value: Duelling Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000B23:Gunslinger.esp
+  Data:
+    Magnitude: 95

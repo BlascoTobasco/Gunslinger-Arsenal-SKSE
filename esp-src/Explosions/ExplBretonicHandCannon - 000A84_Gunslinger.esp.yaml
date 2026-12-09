@@ -1,0 +1,16 @@
+FormKey: 000A84:Gunslinger.esp
+EditorID: ExplBretonicHandCannon
+ObjectBounds:
+  First: -200, -200, -200
+  Second: 200, 200, 200
+Model:
+  File: Magic\FireBallExp01.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 02518E:Skyrim.esm
+Force: 400
+Damage: 45
+Radius: 280
+ISRadius: 280
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap

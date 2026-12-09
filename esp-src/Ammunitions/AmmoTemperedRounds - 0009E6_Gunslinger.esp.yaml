@@ -1,0 +1,15 @@
+FormKey: 0009E6:Gunslinger.esp
+EditorID: AmmoTemperedRounds
+ObjectBounds:
+  First: -10, -10, -7
+  Second: 10, 10, 7
+Name:
+  TargetLanguage: English
+  Value: Tempered Rifle Rounds
+Model:
+  File: Weapons\Gunslinger\Bullets\GS_BulletPouchTempered.nif
+Keywords:
+- 0917E7:Skyrim.esm
+- 00081A:Gunslinger.esp
+Projectile: 000807:Gunslinger.esp
+Damage: 22

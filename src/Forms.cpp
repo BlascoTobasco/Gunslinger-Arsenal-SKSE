@@ -55,6 +55,7 @@ namespace Gunslinger
 		kwActorAnimal = Lookup<RE::BGSKeyword>(dh, 0x013798, "Skyrim.esm");
 
 		skillLevel = Lookup<RE::TESGlobal>(dh, 0x0AE0);
+		globQuickShotSuppressed = Lookup<RE::TESGlobal>(dh, 0x0C49);
 		roundLeft = Lookup<RE::TESGlobal>(dh, 0x0B09);
 		roundRight = Lookup<RE::TESGlobal>(dh, 0x0B0A);
 
@@ -66,6 +67,8 @@ namespace Gunslinger
 		pkDuelist2 = Lookup<RE::BGSPerk>(dh, 0x0AA5);
 		pkDuelist3 = Lookup<RE::BGSPerk>(dh, 0x0AA6);
 		pkKit1 = Lookup<RE::BGSPerk>(dh, 0x0AA7);
+		pkKit2 = Lookup<RE::BGSPerk>(dh, 0x0AA8);
+		pkKit3 = Lookup<RE::BGSPerk>(dh, 0x0AA9);
 		pkAkimbo1 = Lookup<RE::BGSPerk>(dh, 0x0AAA);
 		pkAkimbo2 = Lookup<RE::BGSPerk>(dh, 0x0AAB);
 		pkAkimbo3 = Lookup<RE::BGSPerk>(dh, 0x0AAC);
@@ -136,10 +139,12 @@ namespace Gunslinger
 		spRoundAP = Lookup<RE::SpellItem>(dh, 0x0B14);
 		spRoundExplosive = Lookup<RE::SpellItem>(dh, 0x0B15);
 		powerRoundSwap = Lookup<RE::SpellItem>(dh, 0x0B03);
+		spDiagProbe = Lookup<RE::SpellItem>(dh, 0x0C4B);
 		exFire = Lookup<RE::BGSExplosion>(dh, 0x09F0);
 		exFrost = Lookup<RE::BGSExplosion>(dh, 0x09F1);
 		exShock = Lookup<RE::BGSExplosion>(dh, 0x09F2);
 		exExplosive = Lookup<RE::BGSExplosion>(dh, 0x0B16);
+		exEmbermillVent = Lookup<RE::BGSExplosion>(dh, 0x0C03);
 
 		ammoBullets = Lookup<RE::TESAmmo>(dh, 0x0809);
 		ammoShells = Lookup<RE::TESAmmo>(dh, 0x080E);
@@ -172,6 +177,7 @@ namespace Gunslinger
 		weapGoldfinger = Lookup<RE::TESObjectWEAP>(dh, 0x09CD);
 		weapHeadhunter = Lookup<RE::TESObjectWEAP>(dh, 0x0898);
 
+		weapJezzail = Lookup<RE::TESObjectWEAP>(dh, 0x0B98);
 		weapOrcishCoachGun = Lookup<RE::TESObjectWEAP>(dh, 0x0B90);
 		weapForswornBlunderbuss = Lookup<RE::TESObjectWEAP>(dh, 0x0B96);
 		weapDawnguardShotgun = Lookup<RE::TESObjectWEAP>(dh, 0x0B97);
@@ -190,9 +196,13 @@ namespace Gunslinger
 		projAlchFlame = Lookup<RE::BGSProjectile>(dh, 0x0BE1);
 		projAlchFrost = Lookup<RE::BGSProjectile>(dh, 0x0BE2);
 		projAlchPoison = Lookup<RE::BGSProjectile>(dh, 0x0BE3);
+		projAlchFlameNoPool = Lookup<RE::BGSProjectile>(dh, 0x0C51);
+		projAlchFrostNoPool = Lookup<RE::BGSProjectile>(dh, 0x0C52);
+		projAlchPoisonNoPool = Lookup<RE::BGSProjectile>(dh, 0x0C53);
 		projTonalLance = Lookup<RE::BGSProjectile>(dh, 0x0BF8);
 		projTonalOverload = Lookup<RE::BGSProjectile>(dh, 0x0BF9);
 		projSilentSubsonic = Lookup<RE::BGSProjectile>(dh, 0x0C39);
+		projJezzailFast = Lookup<RE::BGSProjectile>(dh, 0x0C4D);
 		spGildedMark = Lookup<RE::SpellItem>(dh, 0x0BF2);
 		efGildedMark = Lookup<RE::EffectSetting>(dh, 0x0BF3);
 		spTonalChain = Lookup<RE::SpellItem>(dh, 0x0BFA);

@@ -1,0 +1,31 @@
+FormKey: 000ABB:Gunslinger.esp
+EditorID: GS_Perk_BrassRat_T2
+Name:
+  TargetLanguage: English
+  Value: Brass Rat II
+Description:
+  TargetLanguage: English
+  Value: Recover every fired round.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 40
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ABA:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ABC:Gunslinger.esp
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  EntryPoint: ModRecoverArrowChance
+  PerkConditionTabCount: 1
+  Value: 100

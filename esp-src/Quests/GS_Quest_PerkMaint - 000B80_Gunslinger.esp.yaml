@@ -1,0 +1,26 @@
+FormKey: 000B80:Gunslinger.esp
+EditorID: GS_Quest_PerkMaint
+VirtualMachineAdapter:
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 000B80:Gunslinger.esp
+      Alias: 0
+    Scripts:
+    - Name: GS_PerkMaintAliasScript
+Name:
+  TargetLanguage: English
+  Value: Gunslinging Perk Maintenance
+Flags:
+- StartGameEnabled
+QuestFormVersion: 32
+NextAliasID: 1
+Aliases:
+- Name: Player
+  Flags:
+  - AllowDead
+  - AllowDisabled
+  - AllowReserved
+  ForcedReference: 000014:Skyrim.esm
+  VoiceTypes: Null

@@ -1,0 +1,22 @@
+FormKey: 000B76:Gunslinger.esp
+EditorID: GS_MGEFHarvested
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_MarkerEffectScript
+Name:
+  TargetLanguage: English
+  Value: Harvested
+Flags:
+- NoMagnitude
+- NoArea
+- HideInUI
+- NoDeathDispel
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

@@ -1,0 +1,19 @@
+FormKey: 000C35:Gunslinger.esp
+EditorID: MGEFV4ShadowMuffle
+Name:
+  TargetLanguage: English
+  Value: Shadow Muffle
+Flags:
+- Recover
+- NoHitEvent
+- NoArea
+- FXPersist
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: MovementNoiseMult
+CastType: FireAndForget
+TargetType: Self
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Move silently for <dur> seconds after a stealth kill.

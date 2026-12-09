@@ -1,0 +1,30 @@
+FormKey: 0008BE:Gunslinger.esp
+EditorID: EnchRazorMawBleed
+Name:
+  TargetLanguage: English
+  Value: Arterial Hemorrhage
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Touch
+EnchantType: Enchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 0008BD:Gunslinger.esp
+  Data:
+    Magnitude: 8
+    Duration: 4
+- BaseEffect: 0008C3:Gunslinger.esp
+  Data:
+    Magnitude: 8
+    Duration: 4
+- BaseEffect: 000920:Gunslinger.esp
+  Data:
+    Magnitude: 8
+    Duration: 4
+- BaseEffect: 000921:Gunslinger.esp
+  Data:
+    Magnitude: 80
+    Duration: 4

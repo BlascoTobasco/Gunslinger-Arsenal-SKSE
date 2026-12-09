@@ -1,0 +1,7 @@
+FormKey: 000A98:Gunslinger.esp
+EditorID: StatDamascusShotgunFirstPerson
+Model:
+  File: Weapons\Gunslinger\Shotguns\Damascus\1stPerson\GS_DamascusShotgun_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,26 @@
+FormKey: 000AAE:Gunslinger.esp
+EditorID: GS_Perk_CoupDeGrace_T2
+Name:
+  TargetLanguage: English
+  Value: Coup de Grace II
+Description:
+  TargetLanguage: English
+  Value: +100% against a target under 50% health.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 40
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AAD:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AAF:Gunslinger.esp
+NumRanks: 1
+Playable: True

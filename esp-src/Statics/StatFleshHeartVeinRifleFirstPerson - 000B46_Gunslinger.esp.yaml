@@ -1,0 +1,7 @@
+FormKey: 000B46:Gunslinger.esp
+EditorID: StatFleshHeartVeinRifleFirstPerson
+Model:
+  File: Weapons\Gunslinger\Flesh\GS_HeartVeinRifle.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

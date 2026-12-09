@@ -7,6 +7,7 @@ namespace Gunslinger
 	public:
 		static void ResetState();
 		static void Update(RE::PlayerCharacter* a_player, float a_delta);
+		static int  GetAlchemistMode();
 
 		// Called from Trigger AttackBlockProcessButtonHook (main thread)
 		// Returns true if input was consumed (e.g. Alchemist's Maw bash-to-cycle-mode)

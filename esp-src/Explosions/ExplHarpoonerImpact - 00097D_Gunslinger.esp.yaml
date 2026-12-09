@@ -1,0 +1,13 @@
+FormKey: 00097D:Gunslinger.esp
+EditorID: ExplHarpoonerImpact
+ObjectBounds:
+  First: -110, -110, -110
+  Second: 110, 110, 110
+Model:
+  File: Effects\FXEmptyObject.nif
+Force: 200
+Radius: 90
+ISRadius: 90
+Flags:
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

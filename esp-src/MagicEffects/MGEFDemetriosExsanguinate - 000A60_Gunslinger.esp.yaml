@@ -1,0 +1,36 @@
+FormKey: 000A60:Gunslinger.esp
+EditorID: MGEFDemetriosExsanguinate
+Name:
+  TargetLanguage: English
+  Value: Exsanguinate
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.5
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+  Type: Absorb
+Projectile: 000B83:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 0008A0:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: If the target is bleeding from Arterial Rupture, detonates to absorb <mag> points of Health.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasMagicEffectConditionData
+    MagicEffect: 000A5E:Gunslinger.esp
+  ComparisonValue: 1

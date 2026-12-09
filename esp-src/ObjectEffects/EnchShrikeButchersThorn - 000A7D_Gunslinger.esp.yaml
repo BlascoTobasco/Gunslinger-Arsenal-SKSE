@@ -1,0 +1,44 @@
+FormKey: 000A7D:Gunslinger.esp
+EditorID: EnchShrikeButchersThorn
+Name:
+  TargetLanguage: English
+  Value: The Butcher's Thorn
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000A79:Gunslinger.esp
+  Data:
+    Magnitude: 86
+- BaseEffect: 000A7A:Gunslinger.esp
+  Data:
+    Magnitude: 18
+    Duration: 4
+- BaseEffect: 000A7B:Gunslinger.esp
+  Data:
+    Magnitude: 30
+    Duration: 4
+- BaseEffect: 000A7C:Gunslinger.esp
+  Data:
+    Magnitude: 90
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasMagicEffectConditionData
+      MagicEffect: 000A7A:Gunslinger.esp
+    ComparisonValue: 1
+- BaseEffect: 000B89:Gunslinger.esp
+  Data:
+    Magnitude: 1
+    Duration: 1
+  Conditions:
+  - MutagenObjectType: ConditionFloat
+    Data:
+      MutagenObjectType: HasMagicEffectConditionData
+      MagicEffect: 000A7A:Gunslinger.esp
+    ComparisonValue: 1

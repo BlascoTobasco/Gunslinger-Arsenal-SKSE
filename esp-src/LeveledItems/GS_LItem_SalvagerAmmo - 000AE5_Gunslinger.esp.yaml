@@ -1,0 +1,9 @@
+FormKey: 000AE5:Gunslinger.esp
+EditorID: GS_LItem_SalvagerAmmo
+Flags:
+- UseAll
+Entries:
+- Data:
+    Level: 1
+    Reference: 000809:Gunslinger.esp
+    Count: 3

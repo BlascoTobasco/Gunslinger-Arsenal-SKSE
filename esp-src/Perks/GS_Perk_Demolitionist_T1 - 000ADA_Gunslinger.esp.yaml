@@ -1,0 +1,26 @@
+FormKey: 000ADA:Gunslinger.esp
+EditorID: GS_Perk_Demolitionist_T1
+Name:
+  TargetLanguage: English
+  Value: Crater I
+Description:
+  TargetLanguage: English
+  Value: At 10+ Sustained Fire stacks, heavy hits stagger everything within 200 units.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 20
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AA0:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ADB:Gunslinger.esp
+NumRanks: 1
+Playable: True

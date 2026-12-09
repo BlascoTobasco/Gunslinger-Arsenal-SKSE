@@ -1,0 +1,15 @@
+FormKey: 000C20:Gunslinger.esp
+EditorID: COBJ_V4AlchemicalFuelCraft
+Items:
+- Item:
+    Item: 05ACE4:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 03AD5E:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 03AD5F:Skyrim.esm
+    Count: 1
+CreatedObject: 000BE0:Gunslinger.esp
+WorkbenchKeyword: 088105:Skyrim.esm
+CreatedObjectCount: 24

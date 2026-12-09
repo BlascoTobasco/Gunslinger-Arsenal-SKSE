@@ -1,0 +1,20 @@
+FormKey: 000B58:Gunslinger.esp
+EditorID: GS_MGEFHeartVeinMark
+Name:
+  TargetLanguage: English
+  Value: Embedded Shard
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- NoArea
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: DamageResist
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

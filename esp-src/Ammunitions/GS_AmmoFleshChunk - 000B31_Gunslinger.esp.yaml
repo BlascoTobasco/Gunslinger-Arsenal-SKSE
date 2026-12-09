@@ -1,0 +1,15 @@
+FormKey: 000B31:Gunslinger.esp
+EditorID: GS_AmmoFleshChunk
+ObjectBounds:
+  First: -4, -4, -4
+  Second: 4, 4, 4
+Name:
+  TargetLanguage: English
+  Value: Flesh Chunk
+Model:
+  File: Weapons\Gunslinger\Flesh\GS_AmmoFleshChunk.nif
+Keywords:
+- 0917E7:Skyrim.esm
+- 000B2F:Gunslinger.esp
+Projectile: 000B33:Gunslinger.esp
+Damage: 30

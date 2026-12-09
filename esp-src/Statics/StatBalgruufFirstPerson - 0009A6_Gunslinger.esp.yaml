@@ -1,0 +1,7 @@
+FormKey: 0009A6:Gunslinger.esp
+EditorID: StatBalgruufFirstPerson
+Model:
+  File: Weapons\Gunslinger\Pistols\Balgruuf\1stPerson\GS_Balgruuf_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

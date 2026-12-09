@@ -1,0 +1,7 @@
+FormKey: 000C3E:Gunslinger.esp
+EditorID: StatV4ShadowmarkCarbine1st
+Model:
+  File: Weapons\Gunslinger\v4\shadowmark-carbine\1stPerson\GS_shadowmark-carbine_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

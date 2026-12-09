@@ -1,0 +1,17 @@
+FormKey: 000BF4:Gunslinger.esp
+EditorID: EnchV4Borebreaker
+Name:
+  TargetLanguage: English
+  Value: Siege-Bore Slug
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000BF5:Gunslinger.esp
+  Data:
+    Magnitude: 148

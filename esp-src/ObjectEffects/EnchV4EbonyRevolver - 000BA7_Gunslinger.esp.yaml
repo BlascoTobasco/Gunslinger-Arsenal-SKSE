@@ -1,0 +1,17 @@
+FormKey: 000BA7:Gunslinger.esp
+EditorID: EnchV4EbonyRevolver
+Name:
+  TargetLanguage: English
+  Value: Dragoon Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000BA6:Gunslinger.esp
+  Data:
+    Magnitude: 138

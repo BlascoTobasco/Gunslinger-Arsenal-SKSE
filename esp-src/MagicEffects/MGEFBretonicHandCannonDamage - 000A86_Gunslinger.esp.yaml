@@ -1,0 +1,30 @@
+FormKey: 000A86:Gunslinger.esp
+EditorID: MGEFBretonicHandCannonDamage
+Name:
+  TargetLanguage: English
+  Value: Hand Cannon Slug
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.5
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 000A85:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 000A89:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: Fires a heavy explosive slug dealing <mag> direct impact damage.

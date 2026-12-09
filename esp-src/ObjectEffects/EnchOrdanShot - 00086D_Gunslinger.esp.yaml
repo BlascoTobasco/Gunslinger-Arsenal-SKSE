@@ -1,0 +1,17 @@
+FormKey: 00086D:Gunslinger.esp
+EditorID: EnchOrdanShot
+Name:
+  TargetLanguage: English
+  Value: Ordan Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 00086C:Gunslinger.esp
+  Data:
+    Magnitude: 80

@@ -1,0 +1,26 @@
+FormKey: 000AA5:Gunslinger.esp
+EditorID: GS_Perk_DuelistsOpening_T2
+Name:
+  TargetLanguage: English
+  Value: Duelist's Opening II
+Description:
+  TargetLanguage: English
+  Value: The mark lasts 5s and slows the target by 25%.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 40
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AA4:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AA6:Gunslinger.esp
+NumRanks: 1
+Playable: True

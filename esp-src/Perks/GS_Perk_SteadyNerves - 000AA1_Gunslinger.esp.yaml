@@ -1,0 +1,44 @@
+FormKey: 000AA1:Gunslinger.esp
+EditorID: GS_Perk_SteadyNerves
+Name:
+  TargetLanguage: English
+  Value: Steady Nerves
+Description:
+  TargetLanguage: English
+  Value: Incoming stagger is 75% weaker while a gun is drawn.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 20
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AA0:Gunslinger.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: IsWeaponOutConditionData
+      ComparisonValue: 1
+    - MutagenObjectType: ConditionFloat
+      Flags:
+      - OR
+      Data:
+        MutagenObjectType: GetWeaponAnimTypeConditionData
+      ComparisonValue: 8
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: GetWeaponAnimTypeConditionData
+      ComparisonValue: 9
+  EntryPoint: ModIncomingStagger
+  PerkConditionTabCount: 2
+  Modification: Multiply
+  Value: 0.25

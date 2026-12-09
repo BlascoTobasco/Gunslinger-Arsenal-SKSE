@@ -1,0 +1,26 @@
+FormKey: 000929:Gunslinger.esp
+EditorID: EnchStarkwedderShred
+Name:
+  TargetLanguage: English
+  Value: Starkwedder Leadstorm
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Touch
+EnchantType: Enchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 00092A:Gunslinger.esp
+  Data:
+    Magnitude: 150
+    Duration: 4
+- BaseEffect: 00092B:Gunslinger.esp
+  Data:
+    Magnitude: 6
+    Duration: 3
+- BaseEffect: 00090B:Gunslinger.esp
+  Data:
+    Magnitude: 0.25
+    Duration: 1

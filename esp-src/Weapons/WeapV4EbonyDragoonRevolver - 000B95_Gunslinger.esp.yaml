@@ -1,0 +1,47 @@
+FormKey: 000B95:Gunslinger.esp
+EditorID: WeapV4EbonyDragoonRevolver
+ObjectBounds:
+  First: -4, -6, -8
+  Second: 4, 36, 10
+Name:
+  TargetLanguage: English
+  Value: Ebony Dragoon Revolver
+Model:
+  File: Weapons\Gunslinger\v4\ebony-dragoon-revolver\GS_ebony-dragoon-revolver.nif
+ObjectEffect: 000BA7:Gunslinger.esp
+EnchantmentAmount: 5000
+EquipmentType: 013F44:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000802:Gunslinger.esp
+- 01E716:Skyrim.esm
+- 0937A4:Skyrim.esm
+- 01E71E:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Masterwork obsidian-ebony six-shot dragoon revolver inlaid with silver. Pinnacle non-unique sidearm.
+FirstPersonModel: 000B9F:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 1350
+  Weight: 5
+Data:
+  AnimationType: Staff
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

@@ -1,0 +1,22 @@
+FormKey: 000BF8:Gunslinger.esp
+EditorID: ProjV4TonalLance
+Model:
+  File: Weapons\Gunslinger\Projectiles\GS_BulletTracer.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+- Supersonic
+- PassThroughSmallTransparent
+Type: Arrow
+Speed: 6500
+Range: 25000
+Light: 057C65:Skyrim.esm
+TracerChance: 1
+Explosion: 0009F2:Gunslinger.esp
+Sound: 03C8FE:Skyrim.esm
+FadeDuration: 0.5
+ImpactForce: 6
+CollisionRadius: 1
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

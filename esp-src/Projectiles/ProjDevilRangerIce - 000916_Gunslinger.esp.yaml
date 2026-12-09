@@ -1,0 +1,19 @@
+FormKey: 000916:Gunslinger.esp
+EditorID: ProjDevilRangerIce
+Model:
+  File: Weapons\Gunslinger\Projectiles\GS_ShotgunShell.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+- Supersonic
+Type: Missile
+Speed: 5400
+Range: 60000
+Light: 01CBB3:Skyrim.esm
+Explosion: 000917:Gunslinger.esp
+FadeDuration: 0.5
+ImpactForce: 4
+CollisionRadius: 2
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

@@ -1,0 +1,23 @@
+FormKey: 0009B6:Gunslinger.esp
+EditorID: MGEFFocusStagger
+Name:
+  TargetLanguage: English
+  Value: Locking Current
+MenuDisplayObject: 09DB72:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+BaseCost: 1
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Stagger
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

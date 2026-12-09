@@ -1,0 +1,26 @@
+FormKey: 000AC0:Gunslinger.esp
+EditorID: GS_Perk_PronePosition_T1
+Name:
+  TargetLanguage: English
+  Value: Prone Position 1
+Description:
+  TargetLanguage: English
+  Value: +20% damage while crouched.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 20
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ABA:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AC1:Gunslinger.esp
+NumRanks: 1
+Playable: True

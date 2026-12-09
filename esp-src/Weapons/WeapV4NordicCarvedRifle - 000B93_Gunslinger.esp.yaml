@@ -1,0 +1,48 @@
+FormKey: 000B93:Gunslinger.esp
+EditorID: WeapV4NordicCarvedRifle
+ObjectBounds:
+  First: -5, -26, -12
+  Second: 8, 46, 14
+Name:
+  TargetLanguage: English
+  Value: Nordic Carved Rifle
+Model:
+  File: Weapons\Gunslinger\v4\nordic-carved-rifle\GS_nordic-carved-rifle.nif
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000805:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+- 01E719:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Knotwork-engraved steel hunting rifle bound in dark pelt. Built for Skyrim winters.
+FirstPersonModel: 000B9D:Gunslinger.esp
+AttackSound: 00089D:Gunslinger.esp
+AttackSound2D: 00089D:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 720
+  Weight: 7
+  Damage: 78
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

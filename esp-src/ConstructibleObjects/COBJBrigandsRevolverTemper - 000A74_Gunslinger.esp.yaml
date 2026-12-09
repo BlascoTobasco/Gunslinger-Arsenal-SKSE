@@ -1,0 +1,9 @@
+FormKey: 000A74:Gunslinger.esp
+EditorID: COBJBrigandsRevolverTemper
+Items:
+- Item:
+    Item: 05ACE4:Skyrim.esm
+    Count: 1
+CreatedObject: 000A71:Gunslinger.esp
+WorkbenchKeyword: 088108:Skyrim.esm
+CreatedObjectCount: 1

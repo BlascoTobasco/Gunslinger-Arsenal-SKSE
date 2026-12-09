@@ -1,0 +1,8 @@
+FormKey: 000A91:Gunslinger.esp
+EditorID: StatCulverinFirstPerson
+ObjectBounds:
+  First: -7, -16, -3
+  Second: 7, 48, 17
+Model:
+  File: Weapons\Gunslinger\Rifles\Strikethrough\1stPerson\GS_StrikethroughRifle_1st.nif
+Unused: 0x000000

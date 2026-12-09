@@ -1,0 +1,7 @@
+FormKey: 000A1B:Gunslinger.esp
+EditorID: StatCykrosFirstPerson
+Model:
+  File: Weapons\Gunslinger\Incarnon\Cykros\1stPerson\GS_Cykros_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

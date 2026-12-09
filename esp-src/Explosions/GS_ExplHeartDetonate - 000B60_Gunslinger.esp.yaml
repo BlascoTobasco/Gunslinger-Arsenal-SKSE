@@ -1,0 +1,17 @@
+FormKey: 000B60:Gunslinger.esp
+EditorID: GS_ExplHeartDetonate
+ObjectBounds:
+  First: -60, -60, -60
+  Second: 60, 60, 60
+Model:
+  File: Weapons\Gunslinger\Explosions\GS_BloodMistBlast.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 000B57:Gunslinger.esp
+Force: 40
+Damage: 60
+Radius: 300
+ISRadius: 300
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

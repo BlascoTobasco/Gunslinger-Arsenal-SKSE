@@ -1,0 +1,39 @@
+FormKey: 0009E5:Gunslinger.esp
+EditorID: MGEFWitchslayerDrain
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_SiphonScript
+    Properties:
+    - MutagenObjectType: ScriptFloatProperty
+      Name: GiveMagicka
+      Data: 15
+    - MutagenObjectType: ScriptFloatProperty
+      Name: GiveStamina
+    - MutagenObjectType: ScriptFloatProperty
+      Name: MagickaDrain
+      Data: 30
+    - MutagenObjectType: ScriptFloatProperty
+      Name: StaminaDrain
+Name:
+  TargetLanguage: English
+  Value: Witch's Tithe
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- FXPersist
+- HideInUI
+- PowerAffectsDuration
+- NoDeathDispel
+BaseCost: 1
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

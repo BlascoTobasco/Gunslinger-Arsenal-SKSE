@@ -1,0 +1,17 @@
+FormKey: 000BFD:Gunslinger.esp
+EditorID: GS_SpellChainShackle
+Name:
+  TargetLanguage: English
+  Value: Shackled
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000AF1:Gunslinger.esp
+  Data:
+    Magnitude: 50
+    Duration: 4

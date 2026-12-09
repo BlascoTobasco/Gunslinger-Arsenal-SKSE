@@ -1,0 +1,21 @@
+FormKey: 000AF7:Gunslinger.esp
+EditorID: GS_SpellMark25
+Name:
+  TargetLanguage: English
+  Value: Slight Opening
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000AEF:Gunslinger.esp
+  Data:
+    Magnitude: 208
+    Duration: 3
+- BaseEffect: 000AF0:Gunslinger.esp
+  Data:
+    Magnitude: 25
+    Duration: 3

@@ -1,0 +1,12 @@
+FormKey: 000852:Gunslinger.esp
+EditorID: COBJFourBoreBlunderbussForge
+Items:
+- Item:
+    Item: 05AD9D:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 06F993:Skyrim.esm
+    Count: 2
+CreatedObject: 000839:Gunslinger.esp
+WorkbenchKeyword: 088105:Skyrim.esm
+CreatedObjectCount: 1

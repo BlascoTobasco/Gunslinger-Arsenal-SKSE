@@ -1,0 +1,25 @@
+FormKey: 000915:Gunslinger.esp
+EditorID: MGEFGorgonStagger
+Name:
+  TargetLanguage: English
+  Value: Gorgon Stagger
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Stagger
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Petrifying impact staggers the target.

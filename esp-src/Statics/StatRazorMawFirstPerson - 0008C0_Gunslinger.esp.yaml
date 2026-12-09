@@ -1,0 +1,7 @@
+FormKey: 0008C0:Gunslinger.esp
+EditorID: StatRazorMawFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\RazorMaw\1stPerson\GS_RazorMaw_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

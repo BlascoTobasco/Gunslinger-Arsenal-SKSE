@@ -1,0 +1,22 @@
+FormKey: 000ADE:Gunslinger.esp
+EditorID: GS_Perk_WalkingArsenal_T2
+Name:
+  TargetLanguage: English
+  Value: Walking Arsenal II
+Description:
+  TargetLanguage: English
+  Value: +15% damage with every gun family.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 40
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ADD:Gunslinger.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

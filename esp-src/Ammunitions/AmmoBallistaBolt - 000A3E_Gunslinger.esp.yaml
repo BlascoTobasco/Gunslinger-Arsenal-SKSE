@@ -1,0 +1,15 @@
+FormKey: 000A3E:Gunslinger.esp
+EditorID: AmmoBallistaBolt
+ObjectBounds:
+  First: -35, -35, -35
+  Second: 35, 35, 35
+Name:
+  TargetLanguage: English
+  Value: Ballista Bolt
+Model:
+  File: Weapons\Gunslinger\Projectiles\GS_BallistaBolt.nif
+Keywords:
+- 0917E7:Skyrim.esm
+- 000A3B:Gunslinger.esp
+Projectile: 000A3F:Gunslinger.esp
+Damage: 45

@@ -1,0 +1,16 @@
+FormKey: 000C4B:Gunslinger.esp
+EditorID: GS_SpellDiagProbe
+Name:
+  TargetLanguage: English
+  Value: GS Diag Probe (temp)
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+Effects:
+- BaseEffect: 000C4A:Gunslinger.esp
+  Data: {}

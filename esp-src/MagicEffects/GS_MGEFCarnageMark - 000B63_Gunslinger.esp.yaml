@@ -1,0 +1,19 @@
+FormKey: 000B63:Gunslinger.esp
+EditorID: GS_MGEFCarnageMark
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_CarnageMarkScript
+Name:
+  TargetLanguage: English
+  Value: Carnage Mark
+Flags:
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

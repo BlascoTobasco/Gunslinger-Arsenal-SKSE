@@ -1,0 +1,41 @@
+FormKey: 000980:Gunslinger.esp
+EditorID: MGEFHarpoonerSiphon
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_SiphonScript
+    Properties:
+    - MutagenObjectType: ScriptFloatProperty
+      Name: GiveMagicka
+      Data: 20
+    - MutagenObjectType: ScriptFloatProperty
+      Name: GiveStamina
+      Data: 20
+    - MutagenObjectType: ScriptFloatProperty
+      Name: MagickaDrain
+      Data: 40
+    - MutagenObjectType: ScriptFloatProperty
+      Name: StaminaDrain
+      Data: 40
+Name:
+  TargetLanguage: English
+  Value: Memory Siphon
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- FXPersist
+- HideInUI
+- PowerAffectsDuration
+- NoDeathDispel
+BaseCost: 1
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

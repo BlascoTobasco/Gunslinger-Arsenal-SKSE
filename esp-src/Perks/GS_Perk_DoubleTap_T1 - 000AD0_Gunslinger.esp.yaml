@@ -1,0 +1,26 @@
+FormKey: 000AD0:Gunslinger.esp
+EditorID: GS_Perk_DoubleTap_T1
+Name:
+  TargetLanguage: English
+  Value: Double Tap 1
+Description:
+  TargetLanguage: English
+  Value: The second shot on the same target within 1s is +50%.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 20
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ACA:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AD1:Gunslinger.esp
+NumRanks: 1
+Playable: True

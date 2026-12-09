@@ -1,0 +1,7 @@
+FormKey: 000A53:Gunslinger.esp
+EditorID: StatHeavyCannonFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\Heavy_Cannon\1stPerson\GS_HeavyCannon_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

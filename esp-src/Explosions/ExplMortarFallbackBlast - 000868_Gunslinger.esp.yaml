@@ -1,0 +1,17 @@
+FormKey: 000868:Gunslinger.esp
+EditorID: ExplMortarFallbackBlast
+ObjectBounds:
+  First: -110, -110, -110
+  Second: 110, 110, 110
+Model:
+  File: Magic\FireBallExp01.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 03C8FC:Skyrim.esm
+Force: 20
+Damage: 2
+Radius: 321
+ISRadius: 321
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

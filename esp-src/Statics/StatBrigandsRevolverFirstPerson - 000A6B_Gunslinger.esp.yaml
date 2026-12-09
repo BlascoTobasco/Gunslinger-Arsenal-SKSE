@@ -1,0 +1,7 @@
+FormKey: 000A6B:Gunslinger.esp
+EditorID: StatBrigandsRevolverFirstPerson
+Model:
+  File: Weapons\Gunslinger\Revolvers\Brigand\1stPerson\GS_BrigandsRevolver_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

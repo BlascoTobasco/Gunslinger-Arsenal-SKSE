@@ -1,0 +1,20 @@
+FormKey: 000A46:Gunslinger.esp
+EditorID: ProjExplosiveCanister
+Model:
+  File: Weapons\Gunslinger\Projectiles\GS_ExplosiveCanister.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+Type: Arrow
+Gravity: 0.15
+Speed: 4200
+Range: 18000
+Light: 01CBB3:Skyrim.esm
+Explosion: 000A47:Gunslinger.esp
+Sound: 03C8FE:Skyrim.esm
+FadeDuration: 0.5
+ImpactForce: 6000
+CollisionRadius: 1
+RelaunchInterval: 0.22
+MuzzleFlashModel: ''
+SoundLevel: 1

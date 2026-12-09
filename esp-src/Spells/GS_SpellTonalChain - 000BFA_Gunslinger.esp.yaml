@@ -1,0 +1,17 @@
+FormKey: 000BFA:Gunslinger.esp
+EditorID: GS_SpellTonalChain
+Name:
+  TargetLanguage: English
+  Value: Tonal Arc Jump
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000B0D:Gunslinger.esp
+  Data:
+    Magnitude: 32
+    Duration: 1

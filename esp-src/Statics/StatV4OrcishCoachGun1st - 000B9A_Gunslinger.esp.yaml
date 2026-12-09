@@ -1,0 +1,7 @@
+FormKey: 000B9A:Gunslinger.esp
+EditorID: StatV4OrcishCoachGun1st
+Model:
+  File: Weapons\Gunslinger\v4\orcish-coach-gun\1stPerson\GS_orcish-coach-gun_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,15 @@
+FormKey: 000809:Gunslinger.esp
+EditorID: AmmoRifleBullet
+ObjectBounds:
+  First: -10, -10, -7
+  Second: 10, 10, 7
+Name:
+  TargetLanguage: English
+  Value: Rifle Bullet
+Model:
+  File: Weapons\Gunslinger\Bullets\GS_BulletPouch.nif
+Keywords:
+- 0917E7:Skyrim.esm
+- 00081A:Gunslinger.esp
+Projectile: 000807:Gunslinger.esp
+Damage: 16

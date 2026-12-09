@@ -1,0 +1,25 @@
+FormKey: 000903:Gunslinger.esp
+EditorID: EnchWintersWoeChill
+Name:
+  TargetLanguage: English
+  Value: Cryo-Fracture
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Touch
+EnchantType: Enchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 00090D:Gunslinger.esp
+  Data:
+    Magnitude: 18
+- BaseEffect: 000904:Gunslinger.esp
+  Data:
+    Magnitude: 50
+    Duration: 3
+- BaseEffect: 000912:Gunslinger.esp
+  Data:
+    Magnitude: 1
+    Duration: 1

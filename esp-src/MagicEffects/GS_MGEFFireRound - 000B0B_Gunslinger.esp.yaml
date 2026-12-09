@@ -1,0 +1,22 @@
+FormKey: 000B0B:Gunslinger.esp
+EditorID: GS_MGEFFireRound
+Name:
+  TargetLanguage: English
+  Value: Incendiary Round
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+ResistValue: ResistFire
+HitShader: 01B212:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

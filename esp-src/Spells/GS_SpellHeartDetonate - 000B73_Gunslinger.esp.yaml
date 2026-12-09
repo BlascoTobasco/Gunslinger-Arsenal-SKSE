@@ -1,0 +1,17 @@
+FormKey: 000B73:Gunslinger.esp
+EditorID: GS_SpellHeartDetonate
+Name:
+  TargetLanguage: English
+  Value: Heart Detonation
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000B70:Gunslinger.esp
+  Data:
+    Magnitude: 60
+    Area: 14

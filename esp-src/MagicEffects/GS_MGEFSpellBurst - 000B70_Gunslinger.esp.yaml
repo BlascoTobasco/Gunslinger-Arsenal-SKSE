@@ -1,0 +1,18 @@
+FormKey: 000B70:Gunslinger.esp
+EditorID: GS_MGEFSpellBurst
+Name:
+  TargetLanguage: English
+  Value: Flesh Burst
+Flags:
+- Hostile
+- Detrimental
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

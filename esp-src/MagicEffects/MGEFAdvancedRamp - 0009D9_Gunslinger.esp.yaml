@@ -1,0 +1,33 @@
+FormKey: 0009D9:Gunslinger.esp
+EditorID: MGEFAdvancedRamp
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_AdvancedRampScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AdvLastTime
+      Object: 0009D7:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AdvStacks
+      Object: 0009D8:Gunslinger.esp
+Name:
+  TargetLanguage: English
+  Value: Stacked Report
+Flags:
+- Hostile
+- Detrimental
+- FXPersist
+- HideInUI
+- PowerAffectsDuration
+- NoDeathDispel
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

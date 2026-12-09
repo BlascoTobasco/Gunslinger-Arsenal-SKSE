@@ -1,0 +1,17 @@
+FormKey: 000A1F:Gunslinger.esp
+EditorID: GS_CykrosAutoFire
+Name:
+  TargetLanguage: English
+  Value: Cykros Autoloader
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Clockwork feed fitted to Cykros.
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+Effects:
+- BaseEffect: 000A20:Gunslinger.esp
+  Data: {}

@@ -1,0 +1,7 @@
+FormKey: 00086F:Gunslinger.esp
+EditorID: StatOrdanFirstPerson
+Model:
+  File: Weapons\Gunslinger\Pistols\1stPerson\GS_Ordan_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

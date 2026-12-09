@@ -1,0 +1,30 @@
+FormKey: 0008C9:Gunslinger.esp
+EditorID: MGEFGorgonSlow
+Name:
+  TargetLanguage: English
+  Value: Gorgon Calcification
+MenuDisplayObject: 09DB72:Skyrim.esm
+Keywords:
+- 0B729E:Skyrim.esm
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- FXPersist
+- PowerAffectsDuration
+- NoDeathDispel
+MagicSkill: Destruction
+ResistValue: ResistMagic
+TaperWeight: 1
+HitShader: 01F03A:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: SpeedMult
+  Association: 0B729E:Skyrim.esm
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Bolts calcify the target, reducing movement speed by <mag>% for <dur> seconds. Striking an already calcified foe encases them in solid stone for 2 seconds, making them brittle to physical damage.

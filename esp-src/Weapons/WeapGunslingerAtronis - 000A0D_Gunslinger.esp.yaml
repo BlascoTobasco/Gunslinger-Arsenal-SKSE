@@ -1,0 +1,66 @@
+FormKey: 000A0D:Gunslinger.esp
+EditorID: WeapGunslingerAtronis
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_AtronisChargeScript
+    Properties:
+    - MutagenObjectType: ScriptFloatProperty
+      Name: AmmoPerMagicka
+      Data: 1
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AtronisCharge
+      Object: 000A15:Gunslinger.esp
+    - MutagenObjectType: ScriptFloatProperty
+      Name: MagickaFraction
+      Data: 0.5
+    - MutagenObjectType: ScriptFloatProperty
+      Name: PollInterval
+      Data: 3
+ObjectBounds:
+  First: -13, -36, -10
+  Second: 15, 35, 28
+Name:
+  TargetLanguage: English
+  Value: Atronis
+Model:
+  File: Weapons\Gunslinger\Incarnon\Atronis\GS_Atronis.nif
+ObjectEffect: 000A0F:Gunslinger.esp
+EnchantmentAmount: 5000
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000805:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+- 0C27BD:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Incarnon sound-cannon. Atronis speaks, and foes leave their footing.
+FirstPersonModel: 000A0E:Gunslinger.esp
+AttackSound: 0008C5:Gunslinger.esp
+AttackSound2D: 000817:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 2000
+  Weight: 6
+  Damage: 36
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

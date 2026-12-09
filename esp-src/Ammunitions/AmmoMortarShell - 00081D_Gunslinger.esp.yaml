@@ -1,0 +1,15 @@
+FormKey: 00081D:Gunslinger.esp
+EditorID: AmmoMortarShell
+ObjectBounds:
+  First: -12, -12, -10
+  Second: 12, 12, 10
+Name:
+  TargetLanguage: English
+  Value: Mortar Shell
+Model:
+  File: Weapons\Gunslinger\Bullets\GS_GuillotineShellPouch.nif
+Keywords:
+- 0917E7:Skyrim.esm
+- 000821:Gunslinger.esp
+Projectile: 000A04:Gunslinger.esp
+Damage: 25

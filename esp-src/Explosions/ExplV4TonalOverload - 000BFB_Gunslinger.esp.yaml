@@ -1,0 +1,17 @@
+FormKey: 000BFB:Gunslinger.esp
+EditorID: ExplV4TonalOverload
+ObjectBounds:
+  First: -140, -140, -140
+  Second: 140, 140, 140
+Model:
+  File: Magic\ExplosionShock01.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 03EDD8:Skyrim.esm
+Force: 40
+Damage: 65
+Radius: 210
+ISRadius: 150
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

@@ -1,0 +1,21 @@
+FormKey: 000B14:Gunslinger.esp
+EditorID: GS_SpellRoundAP
+Name:
+  TargetLanguage: English
+  Value: Piercing Round
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000AEF:Gunslinger.esp
+  Data:
+    Magnitude: 417
+    Duration: 6
+- BaseEffect: 000AF0:Gunslinger.esp
+  Data:
+    Magnitude: 50
+    Duration: 6

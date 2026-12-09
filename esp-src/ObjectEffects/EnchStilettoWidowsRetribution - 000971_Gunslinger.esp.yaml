@@ -1,0 +1,24 @@
+FormKey: 000971:Gunslinger.esp
+EditorID: EnchStilettoWidowsRetribution
+Name:
+  TargetLanguage: English
+  Value: Widow's Retribution
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000966:Gunslinger.esp
+  Data:
+    Magnitude: 121
+- BaseEffect: 000967:Gunslinger.esp
+  Data:
+    Magnitude: 50
+    Duration: 6
+- BaseEffect: 000968:Gunslinger.esp
+  Data:
+    Magnitude: 88

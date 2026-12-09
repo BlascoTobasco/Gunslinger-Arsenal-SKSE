@@ -1,0 +1,37 @@
+FormKey: 000ABA:Gunslinger.esp
+EditorID: GS_Perk_BrassRat_T1
+Name:
+  TargetLanguage: English
+  Value: Brass Rat 1
+Description:
+  TargetLanguage: English
+  Value: Recover 66% of fired rounds from the target.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 20
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AA0:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ABB:Gunslinger.esp
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: HasPerkConditionData
+        Perk: 000ABB:Gunslinger.esp
+  EntryPoint: ModRecoverArrowChance
+  PerkConditionTabCount: 1
+  Value: 66

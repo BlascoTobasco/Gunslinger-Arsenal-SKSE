@@ -1,0 +1,21 @@
+FormKey: 000AEF:Gunslinger.esp
+EditorID: GS_MGEFMarkDR
+Name:
+  TargetLanguage: English
+  Value: Opening (Armour)
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- NoArea
+- HideInUI
+- PowerAffectsMagnitude
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: DamageResist
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

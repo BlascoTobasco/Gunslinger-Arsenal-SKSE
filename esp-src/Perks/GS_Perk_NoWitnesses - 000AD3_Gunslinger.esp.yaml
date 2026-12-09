@@ -1,0 +1,22 @@
+FormKey: 000AD3:Gunslinger.esp
+EditorID: GS_Perk_NoWitnesses
+Name:
+  TargetLanguage: English
+  Value: No Witnesses
+Description:
+  TargetLanguage: English
+  Value: A shotgun hit on an enemy under 20% health makes every enemy within 400 units flee.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 90
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ACC:Gunslinger.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

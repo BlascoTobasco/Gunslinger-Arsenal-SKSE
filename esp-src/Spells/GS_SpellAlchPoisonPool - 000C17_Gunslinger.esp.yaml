@@ -1,0 +1,17 @@
+FormKey: 000C17:Gunslinger.esp
+EditorID: GS_SpellAlchPoisonPool
+Name:
+  TargetLanguage: English
+  Value: Caustic Bile Pool
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Touch
+Effects:
+- BaseEffect: 000C15:Gunslinger.esp
+  Data:
+    Magnitude: 20
+    Duration: 5

@@ -1,0 +1,17 @@
+FormKey: 000B10:Gunslinger.esp
+EditorID: GS_SpellRoundFire
+Name:
+  TargetLanguage: English
+  Value: Incendiary Round
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000B0B:Gunslinger.esp
+  Data:
+    Magnitude: 6
+    Duration: 2

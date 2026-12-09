@@ -1,0 +1,7 @@
+FormKey: 000B48:Gunslinger.esp
+EditorID: StatFleshMortarHeartArtilleryFirstPerson
+Model:
+  File: Weapons\Gunslinger\Flesh\GS_MortarHeartArtillery.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

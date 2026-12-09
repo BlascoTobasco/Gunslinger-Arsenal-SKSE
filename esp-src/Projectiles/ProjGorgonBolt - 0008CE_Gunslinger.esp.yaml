@@ -1,0 +1,15 @@
+FormKey: 0008CE:Gunslinger.esp
+EditorID: ProjGorgonBolt
+Model:
+  File: Weapons\Gunslinger\Projectiles\GS_GorgonIceSpike.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Supersonic
+Type: Arrow
+Speed: 6500
+Range: 20000
+FadeDuration: 0.5
+CollisionRadius: 1
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

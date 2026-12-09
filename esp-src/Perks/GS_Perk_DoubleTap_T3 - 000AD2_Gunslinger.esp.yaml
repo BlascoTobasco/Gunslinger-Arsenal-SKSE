@@ -1,0 +1,22 @@
+FormKey: 000AD2:Gunslinger.esp
+EditorID: GS_Perk_DoubleTap_T3
+Name:
+  TargetLanguage: English
+  Value: Double Tap III
+Description:
+  TargetLanguage: English
+  Value: The third shot also knocks the target down.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 60
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AD1:Gunslinger.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

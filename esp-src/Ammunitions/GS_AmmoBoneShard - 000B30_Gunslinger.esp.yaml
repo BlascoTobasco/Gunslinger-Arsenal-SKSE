@@ -1,0 +1,15 @@
+FormKey: 000B30:Gunslinger.esp
+EditorID: GS_AmmoBoneShard
+ObjectBounds:
+  First: -3, -3, -3
+  Second: 3, 3, 3
+Name:
+  TargetLanguage: English
+  Value: Bone Shard
+Model:
+  File: Weapons\Gunslinger\Flesh\GS_AmmoBoneShard.nif
+Keywords:
+- 0917E7:Skyrim.esm
+- 000B2F:Gunslinger.esp
+Projectile: 000B32:Gunslinger.esp
+Damage: 38

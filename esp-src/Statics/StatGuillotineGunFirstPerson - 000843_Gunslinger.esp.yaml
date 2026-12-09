@@ -1,0 +1,7 @@
+FormKey: 000843:Gunslinger.esp
+EditorID: StatGuillotineGunFirstPerson
+Model:
+  File: Weapons\Gunslinger\Guillotines\GS_GuillotineGun.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,55 @@
+FormKey: 0008AB:Gunslinger.esp
+EditorID: WeapGunslingerSybaris
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_EquipPassiveScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PassiveSpell
+      Object: 0009E2:Gunslinger.esp
+ObjectBounds:
+  First: 0, -21, -1
+  Second: 6, 48, 16
+Name:
+  TargetLanguage: English
+  Value: Sybaris
+Model:
+  File: Weapons\Gunslinger\Rifles\Sybaris\GS_Sybaris.nif
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000805:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+- 0008AA:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: Sybaris long gun. Twin-barrel sporting rifle; vigor passive while drawn.
+FirstPersonModel: 0008AC:Gunslinger.esp
+AttackSound: 0008A9:Gunslinger.esp
+AttackSound2D: 0008A9:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 900
+  Weight: 6
+  Damage: 54
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

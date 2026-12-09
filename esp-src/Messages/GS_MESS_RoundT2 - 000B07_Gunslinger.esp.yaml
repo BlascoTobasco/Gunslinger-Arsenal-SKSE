@@ -1,0 +1,24 @@
+FormKey: 000B07:Gunslinger.esp
+EditorID: GS_MESS_RoundT2
+Description:
+  TargetLanguage: English
+  Value: Round - Gunsmith's Kit II
+INAM: '[]'
+Flags:
+- MessageBox
+MenuButtons:
+- Text:
+    TargetLanguage: English
+    Value: Standard
+- Text:
+    TargetLanguage: English
+    Value: Incendiary
+- Text:
+    TargetLanguage: English
+    Value: Cryo
+- Text:
+    TargetLanguage: English
+    Value: Arc
+- Text:
+    TargetLanguage: English
+    Value: Venom

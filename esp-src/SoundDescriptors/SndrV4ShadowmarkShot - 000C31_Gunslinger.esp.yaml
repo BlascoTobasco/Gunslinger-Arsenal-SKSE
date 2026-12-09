@@ -1,0 +1,12 @@
+FormKey: 000C31:Gunslinger.esp
+EditorID: SndrV4ShadowmarkShot
+Type: Standard
+Category: 01A0BD:Skyrim.esm
+SoundFiles:
+- data\sound\gunslinger\v4\suppressed\shadowmark.wav
+OutputModel: 0E322C:Skyrim.esm
+LoopAndRumble: {}
+PercentFrequencyVariance: 10
+Priority: 128
+Variance: 2
+StaticAttenuation: 5.5

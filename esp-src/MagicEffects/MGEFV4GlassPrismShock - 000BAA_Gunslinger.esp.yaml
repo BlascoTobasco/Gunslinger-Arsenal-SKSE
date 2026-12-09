@@ -1,0 +1,23 @@
+FormKey: 000BAA:Gunslinger.esp
+EditorID: MGEFV4GlassPrismShock
+Name:
+  TargetLanguage: English
+  Value: Malachite Prism Arc
+Keywords:
+- 01CEAF:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+ResistValue: ResistShock
+HitShader: 057C67:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Malachite prism chambers add <mag> shock damage on hit.

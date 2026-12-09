@@ -1,0 +1,38 @@
+FormKey: 00099B:Gunslinger.esp
+EditorID: EnchGunslingerRiftbreaker
+Name:
+  TargetLanguage: English
+  Value: Gatebreaker
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 0009D5:Gunslinger.esp
+  Data:
+    Magnitude: 135
+- BaseEffect: 000995:Gunslinger.esp
+  Data:
+    Magnitude: 45
+    Duration: 4
+- BaseEffect: 000996:Gunslinger.esp
+  Data:
+    Magnitude: 45
+    Duration: 4
+- BaseEffect: 000997:Gunslinger.esp
+  Data:
+    Magnitude: 30
+    Duration: 4
+- BaseEffect: 000998:Gunslinger.esp
+  Data:
+    Magnitude: 30
+    Duration: 4
+- BaseEffect: 000999:Gunslinger.esp
+  Data:
+    Magnitude: 90
+- BaseEffect: 00099A:Gunslinger.esp
+  Data: {}

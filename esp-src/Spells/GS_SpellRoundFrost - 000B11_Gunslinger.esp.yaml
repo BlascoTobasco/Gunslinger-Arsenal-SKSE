@@ -1,0 +1,21 @@
+FormKey: 000B11:Gunslinger.esp
+EditorID: GS_SpellRoundFrost
+Name:
+  TargetLanguage: English
+  Value: Cryo Round
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000B0C:Gunslinger.esp
+  Data:
+    Magnitude: 5
+    Duration: 2
+- BaseEffect: 000AF1:Gunslinger.esp
+  Data:
+    Magnitude: 30
+    Duration: 4

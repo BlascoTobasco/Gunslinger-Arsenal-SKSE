@@ -1,0 +1,7 @@
+FormKey: 000B1C:Gunslinger.esp
+EditorID: StatV3CrudeMatchlockFirstPerson
+Model:
+  File: Weapons\Gunslinger\v3\GS_V3CrudeMatchlock.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

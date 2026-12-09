@@ -1,0 +1,21 @@
+FormKey: 000A97:Gunslinger.esp
+EditorID: EnchDamascusShotgun
+Name:
+  TargetLanguage: English
+  Value: Damascus Twin Blast
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000A95:Gunslinger.esp
+  Data:
+    Magnitude: 125
+- BaseEffect: 000A96:Gunslinger.esp
+  Data:
+    Magnitude: 0.25
+    Duration: 1

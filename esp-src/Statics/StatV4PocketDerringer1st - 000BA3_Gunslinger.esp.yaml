@@ -1,0 +1,7 @@
+FormKey: 000BA3:Gunslinger.esp
+EditorID: StatV4PocketDerringer1st
+Model:
+  File: Weapons\Gunslinger\v4\pocket-derringer\1stPerson\GS_pocket-derringer_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

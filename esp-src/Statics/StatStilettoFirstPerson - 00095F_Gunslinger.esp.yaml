@@ -1,0 +1,7 @@
+FormKey: 00095F:Gunslinger.esp
+EditorID: StatStilettoFirstPerson
+Model:
+  File: Weapons\Gunslinger\Pistols\Stiletto\1stPerson\GS_Stiletto_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,21 @@
+FormKey: 000A88:Gunslinger.esp
+EditorID: EnchBretonicHandCannon
+Name:
+  TargetLanguage: English
+  Value: Bretonic Hand Cannon
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000A86:Gunslinger.esp
+  Data:
+    Magnitude: 115
+- BaseEffect: 000A87:Gunslinger.esp
+  Data:
+    Magnitude: 150
+    Duration: 6

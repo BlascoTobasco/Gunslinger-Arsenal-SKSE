@@ -1,0 +1,21 @@
+FormKey: 000BF6:Gunslinger.esp
+EditorID: ProjV4BorebreakerSlug
+Model:
+  File: Weapons\Gunslinger\Projectiles\GS_BulletTracer.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+Type: Missile
+Gravity: 0.45
+Speed: 5500
+Range: 18000
+Light: 01CBB3:Skyrim.esm
+TracerChance: 1
+Explosion: 000BF7:Gunslinger.esp
+Sound: 03C8FE:Skyrim.esm
+FadeDuration: 0.5
+ImpactForce: 8
+CollisionRadius: 2
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

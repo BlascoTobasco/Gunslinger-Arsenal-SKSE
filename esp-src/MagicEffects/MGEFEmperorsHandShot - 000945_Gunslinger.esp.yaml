@@ -1,0 +1,30 @@
+FormKey: 000945:Gunslinger.esp
+EditorID: MGEFEmperorsHandShot
+Name:
+  TargetLanguage: English
+  Value: Sovereign Execution
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 000944:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 000A89:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: Fires one of a twin pair of heavy rounds dealing <mag> damage. A strike delivered on a target not yet engaged in combat is an execution.

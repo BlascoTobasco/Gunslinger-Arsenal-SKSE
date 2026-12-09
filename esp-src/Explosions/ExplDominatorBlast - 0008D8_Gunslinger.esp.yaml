@@ -1,0 +1,17 @@
+FormKey: 0008D8:Gunslinger.esp
+EditorID: ExplDominatorBlast
+ObjectBounds:
+  First: -110, -110, -110
+  Second: 110, 110, 110
+Model:
+  File: Weapons\Gunslinger\Shotguns\GS_DominatorBlast.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 00088D:Gunslinger.esp
+Force: 20
+Damage: 10
+Radius: 107
+ISRadius: 107
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

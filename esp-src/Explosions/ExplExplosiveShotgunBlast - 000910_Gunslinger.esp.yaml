@@ -1,0 +1,18 @@
+FormKey: 000910:Gunslinger.esp
+EditorID: ExplExplosiveShotgunBlast
+ObjectBounds:
+  First: -110, -110, -110
+  Second: 110, 110, 110
+Model:
+  File: Magic\FireBallExp01.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 02518E:Skyrim.esm
+Sound2: 02518F:Skyrim.esm
+Force: 10
+Damage: 18
+Radius: 180
+ISRadius: 120
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

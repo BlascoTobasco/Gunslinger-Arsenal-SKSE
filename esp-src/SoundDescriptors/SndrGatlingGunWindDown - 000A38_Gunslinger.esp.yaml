@@ -1,0 +1,12 @@
+FormKey: 000A38:Gunslinger.esp
+EditorID: SndrGatlingGunWindDown
+Type: Standard
+Category: 01A0BD:Skyrim.esm
+SoundFiles:
+- data\sound\gunslinger\heavy\gatling\gatling_winddown.wav
+OutputModel: 0FD93D:Skyrim.esm
+LoopAndRumble: {}
+PercentFrequencyVariance: 5
+Priority: 120
+Variance: 1
+StaticAttenuation: 2

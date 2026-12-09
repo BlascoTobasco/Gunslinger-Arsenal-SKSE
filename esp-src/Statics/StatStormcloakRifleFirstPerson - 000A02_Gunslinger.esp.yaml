@@ -1,0 +1,7 @@
+FormKey: 000A02:Gunslinger.esp
+EditorID: StatStormcloakRifleFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\Stormcloak\1stPerson\GS_Stormcloak_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

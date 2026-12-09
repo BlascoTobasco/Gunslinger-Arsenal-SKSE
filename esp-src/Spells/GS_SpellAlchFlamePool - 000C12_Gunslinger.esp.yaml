@@ -1,0 +1,17 @@
+FormKey: 000C12:Gunslinger.esp
+EditorID: GS_SpellAlchFlamePool
+Name:
+  TargetLanguage: English
+  Value: Alchemical Napalm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Touch
+Effects:
+- BaseEffect: 000C11:Gunslinger.esp
+  Data:
+    Magnitude: 22
+    Duration: 4

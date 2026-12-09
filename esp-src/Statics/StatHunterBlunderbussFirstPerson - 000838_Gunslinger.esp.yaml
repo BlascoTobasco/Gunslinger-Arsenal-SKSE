@@ -1,0 +1,7 @@
+FormKey: 000838:Gunslinger.esp
+EditorID: StatHunterBlunderbussFirstPerson
+Model:
+  File: Weapons\Gunslinger\Shotguns\1stPerson\GS_HunterBlunderbuss_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

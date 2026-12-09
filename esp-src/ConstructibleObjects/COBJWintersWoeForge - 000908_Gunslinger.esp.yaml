@@ -1,0 +1,15 @@
+FormKey: 000908:Gunslinger.esp
+EditorID: COBJWintersWoeForge
+Items:
+- Item:
+    Item: 0008E9:Gunslinger.esp
+    Count: 1
+- Item:
+    Item: 03AD5F:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 03AD6A:Skyrim.esm
+    Count: 2
+CreatedObject: 000901:Gunslinger.esp
+WorkbenchKeyword: 088105:Skyrim.esm
+CreatedObjectCount: 1

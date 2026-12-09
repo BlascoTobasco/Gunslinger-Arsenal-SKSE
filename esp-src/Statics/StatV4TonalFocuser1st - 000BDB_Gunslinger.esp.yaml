@@ -1,0 +1,7 @@
+FormKey: 000BDB:Gunslinger.esp
+EditorID: StatV4TonalFocuser1st
+Model:
+  File: Weapons\Gunslinger\v4\tonal-focuser\1stPerson\GS_tonal-focuser_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,7 @@
+FormKey: 0008FC:Gunslinger.esp
+EditorID: StatDraanFirstPerson
+Model:
+  File: Weapons\Gunslinger\Shotguns\Draan\1stPerson\GS_Draan_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

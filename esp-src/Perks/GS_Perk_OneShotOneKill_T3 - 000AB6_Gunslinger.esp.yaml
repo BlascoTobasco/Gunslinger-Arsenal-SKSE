@@ -1,0 +1,22 @@
+FormKey: 000AB6:Gunslinger.esp
+EditorID: GS_Perk_OneShotOneKill_T3
+Name:
+  TargetLanguage: English
+  Value: One Shot, One Kill III
+Description:
+  TargetLanguage: English
+  Value: +150% against a target above 90% health.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 60
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AB5:Gunslinger.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

@@ -1,0 +1,30 @@
+FormKey: 0009D5:Gunslinger.esp
+EditorID: MGEFRiftbreakerShot
+Name:
+  TargetLanguage: English
+  Value: Rift Slug
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 000992:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 000818:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: Fires volcanic slag dealing <mag> damage.

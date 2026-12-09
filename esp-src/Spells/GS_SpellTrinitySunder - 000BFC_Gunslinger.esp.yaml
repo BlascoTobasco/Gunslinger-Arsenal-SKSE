@@ -1,0 +1,17 @@
+FormKey: 000BFC:Gunslinger.esp
+EditorID: GS_SpellTrinitySunder
+Name:
+  TargetLanguage: English
+  Value: Trinity Sunder
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000C18:Gunslinger.esp
+  Data:
+    Magnitude: 150
+    Duration: 8

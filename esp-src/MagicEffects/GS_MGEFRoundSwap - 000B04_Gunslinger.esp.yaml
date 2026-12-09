@@ -1,0 +1,19 @@
+FormKey: 000B04:Gunslinger.esp
+EditorID: GS_MGEFRoundSwap
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_RoundSwapScript
+Name:
+  TargetLanguage: English
+  Value: Round Swap
+Flags:
+- NoArea
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

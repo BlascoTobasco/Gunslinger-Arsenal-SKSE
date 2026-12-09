@@ -1,0 +1,29 @@
+FormKey: 000873:Gunslinger.esp
+EditorID: MGEFGhoulBlast
+Name:
+  TargetLanguage: English
+  Value: Ghoul Blast
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 000875:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 000872:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: Blasts the target for <13> damage and infects them with Carrion Rot, dealing <10> poison damage per second for <4> seconds. If the victim dies while infected, their corpse violently detonates, blasting nearby foes.

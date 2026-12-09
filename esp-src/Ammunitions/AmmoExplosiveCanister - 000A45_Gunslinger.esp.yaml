@@ -1,0 +1,15 @@
+FormKey: 000A45:Gunslinger.esp
+EditorID: AmmoExplosiveCanister
+ObjectBounds:
+  First: -20, -20, -20
+  Second: 20, 20, 20
+Name:
+  TargetLanguage: English
+  Value: Explosive Canister
+Model:
+  File: Weapons\Gunslinger\Projectiles\GS_ExplosiveCanister.nif
+Keywords:
+- 0917E7:Skyrim.esm
+- 000A44:Gunslinger.esp
+Projectile: 000A46:Gunslinger.esp
+Damage: 40

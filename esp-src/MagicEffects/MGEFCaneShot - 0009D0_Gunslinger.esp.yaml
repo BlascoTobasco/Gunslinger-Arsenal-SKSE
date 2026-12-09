@@ -1,0 +1,25 @@
+FormKey: 0009D0:Gunslinger.esp
+EditorID: MGEFCaneShot
+Name:
+  TargetLanguage: English
+  Value: Cane Shot
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Fires a riot pellet dealing <mag> damage.

@@ -1,0 +1,17 @@
+FormKey: 000B16:Gunslinger.esp
+EditorID: ExplPistolRound
+ObjectBounds:
+  First: -160, -160, -160
+  Second: 160, 160, 160
+Model:
+  File: Magic\FireBallExp01.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 03C8FC:Skyrim.esm
+Force: 60
+Damage: 20
+Radius: 150
+ISRadius: 150
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

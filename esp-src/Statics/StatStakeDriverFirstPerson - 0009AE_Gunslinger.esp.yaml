@@ -1,0 +1,7 @@
+FormKey: 0009AE:Gunslinger.esp
+EditorID: StatStakeDriverFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\StakeDriver\1stPerson\GS_StakeDriver_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

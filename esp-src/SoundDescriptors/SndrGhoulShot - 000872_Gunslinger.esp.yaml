@@ -1,0 +1,12 @@
+FormKey: 000872:Gunslinger.esp
+EditorID: SndrGhoulShot
+Type: Standard
+Category: 01A0BD:Skyrim.esm
+SoundFiles:
+- data\sound\gunslinger\pistols\ghoul\elevenlabs-launchershot.wav
+OutputModel: 0FD93D:Skyrim.esm
+LoopAndRumble: {}
+PercentFrequencyVariance: 12
+Priority: 128
+Variance: 2
+StaticAttenuation: 6.5

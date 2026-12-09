@@ -1,0 +1,17 @@
+FormKey: 0008F6:Gunslinger.esp
+EditorID: GS_StarkwedderAutoFire
+Name:
+  TargetLanguage: English
+  Value: Starkwedder Autoloader
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Rapid clockwork feed fitted to Starkwedder.
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+Effects:
+- BaseEffect: 0008F7:Gunslinger.esp
+  Data: {}

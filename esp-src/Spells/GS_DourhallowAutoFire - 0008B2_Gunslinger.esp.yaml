@@ -1,0 +1,17 @@
+FormKey: 0008B2:Gunslinger.esp
+EditorID: GS_DourhallowAutoFire
+Name:
+  TargetLanguage: English
+  Value: Dourhallow Autoloader
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Clockwork autoloader fitted to Dourhallow.
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+Effects:
+- BaseEffect: 0008B3:Gunslinger.esp
+  Data: {}

@@ -1,0 +1,18 @@
+FormKey: 000B62:Gunslinger.esp
+EditorID: GS_SpellHeartSlow
+Name:
+  TargetLanguage: English
+  Value: Heart Slow
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000B61:Gunslinger.esp
+  Data:
+    Magnitude: 50
+    Area: 9
+    Duration: 1

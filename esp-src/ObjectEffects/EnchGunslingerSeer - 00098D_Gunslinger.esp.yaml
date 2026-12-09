@@ -1,0 +1,22 @@
+FormKey: 00098D:Gunslinger.esp
+EditorID: EnchGunslingerSeer
+Name:
+  TargetLanguage: English
+  Value: Sight Beyond Sight
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000988:Gunslinger.esp
+  Data:
+    Magnitude: 112
+- BaseEffect: 000989:Gunslinger.esp
+  Data:
+    Magnitude: 68
+- BaseEffect: 00098A:Gunslinger.esp
+  Data: {}

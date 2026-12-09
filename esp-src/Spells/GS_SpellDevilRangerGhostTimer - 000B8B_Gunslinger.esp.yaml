@@ -1,0 +1,17 @@
+FormKey: 000B8B:Gunslinger.esp
+EditorID: GS_SpellDevilRangerGhostTimer
+Name:
+  TargetLanguage: English
+  Value: Spectral Tether
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+- IgnoreResistance
+- NoAbsorbOrReflect
+CastType: FireAndForget
+Effects:
+- BaseEffect: 000B8A:Gunslinger.esp
+  Data:
+    Duration: 15

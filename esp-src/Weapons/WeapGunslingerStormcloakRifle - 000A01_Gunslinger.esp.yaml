@@ -1,0 +1,48 @@
+FormKey: 000A01:Gunslinger.esp
+EditorID: WeapGunslingerStormcloakRifle
+VirtualMachineAdapter: {}
+ObjectBounds:
+  First: -1, -27, -3
+  Second: 6, 43, 13
+Name:
+  TargetLanguage: English
+  Value: Stormcloak Rifle
+Model:
+  File: Weapons\Gunslinger\Rifles\Stormcloak\GS_Stormcloak.nif
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000805:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Standard-issue Stormcloak rifle. Plain, reliable, Nord-made.
+FirstPersonModel: 000A02:Gunslinger.esp
+AttackSound: 000817:Gunslinger.esp
+AttackSound2D: 000817:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 300
+  Weight: 4
+  Damage: 48
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

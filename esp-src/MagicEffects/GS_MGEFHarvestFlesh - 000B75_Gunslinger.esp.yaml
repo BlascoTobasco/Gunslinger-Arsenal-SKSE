@@ -1,0 +1,23 @@
+FormKey: 000B75:Gunslinger.esp
+EditorID: GS_MGEFHarvestFlesh
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_HarvestFleshScript
+Name:
+  TargetLanguage: English
+  Value: Harvest Flesh
+Flags:
+- NoDuration
+- NoMagnitude
+- NoArea
+- HideInUI
+- NoDeathDispel
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

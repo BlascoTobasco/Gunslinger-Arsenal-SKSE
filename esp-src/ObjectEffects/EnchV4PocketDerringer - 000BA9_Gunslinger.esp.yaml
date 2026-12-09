@@ -1,0 +1,17 @@
+FormKey: 000BA9:Gunslinger.esp
+EditorID: EnchV4PocketDerringer
+Name:
+  TargetLanguage: English
+  Value: Derringer Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000BA8:Gunslinger.esp
+  Data:
+    Magnitude: 58

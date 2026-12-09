@@ -1,0 +1,7 @@
+FormKey: 000A49:Gunslinger.esp
+EditorID: StatMissileLauncherFirstPerson
+Model:
+  File: Weapons\Gunslinger\Heavy\Missile_Launcher\1stPerson\GS_MissileLauncher_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

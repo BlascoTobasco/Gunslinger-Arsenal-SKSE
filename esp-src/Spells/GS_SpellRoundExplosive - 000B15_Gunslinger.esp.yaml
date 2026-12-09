@@ -1,0 +1,17 @@
+FormKey: 000B15:Gunslinger.esp
+EditorID: GS_SpellRoundExplosive
+Name:
+  TargetLanguage: English
+  Value: Explosive Round
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000B0F:Gunslinger.esp
+  Data:
+    Magnitude: 5
+    Duration: 1

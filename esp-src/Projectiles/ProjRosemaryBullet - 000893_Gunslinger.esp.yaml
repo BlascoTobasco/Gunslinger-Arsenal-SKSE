@@ -1,0 +1,21 @@
+FormKey: 000893:Gunslinger.esp
+EditorID: ProjRosemaryBullet
+Model:
+  File: Weapons\Gunslinger\Projectiles\GS_BulletTracer.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+- Supersonic
+Type: Missile
+Speed: 5400
+Range: 20000
+Light: 01CBB3:Skyrim.esm
+TracerChance: 1
+Explosion: 000894:Gunslinger.esp
+Sound: 03C8FE:Skyrim.esm
+FadeDuration: 0.5
+ImpactForce: 2
+CollisionRadius: 2
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

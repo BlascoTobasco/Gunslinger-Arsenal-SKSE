@@ -1,0 +1,12 @@
+FormKey: 000AE8:Gunslinger.esp
+EditorID: GS_Quest_SkillMirror
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_SkillMirrorQuestScript
+  FileName: ''
+Name:
+  TargetLanguage: English
+  Value: Gunslinging Skill Mirror
+Flags:
+- StartGameEnabled
+QuestFormVersion: 32

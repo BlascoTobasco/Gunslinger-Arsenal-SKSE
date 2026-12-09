@@ -1,0 +1,7 @@
+FormKey: 0008CA:Gunslinger.esp
+EditorID: StatGorgonFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\Gorgon\1stPerson\GS_Gorgon_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

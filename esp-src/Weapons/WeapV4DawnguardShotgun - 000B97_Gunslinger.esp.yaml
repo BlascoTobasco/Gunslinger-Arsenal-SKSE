@@ -1,0 +1,51 @@
+FormKey: 000B97:Gunslinger.esp
+EditorID: WeapV4DawnguardShotgun
+ObjectBounds:
+  First: -5, -26, -12
+  Second: 8, 46, 14
+Name:
+  TargetLanguage: English
+  Value: Dawnguard Silver-Bore Shotgun
+Model:
+  File: Weapons\Gunslinger\v4\dawnguard-coach-shotgun\GS_dawnguard-coach-shotgun.nif
+ObjectEffect: 000BAD:Gunslinger.esp
+EnchantmentAmount: 5000
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 00080C:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+- 10AA1A:Skyrim.esm
+- 0C27BD:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Silver-plated double-barrel vampire hunter coach gun. Deals heavy bonus damage to Undead and Vampires.
+FirstPersonModel: 000BA1:Gunslinger.esp
+AttackSound: 0008FD:Gunslinger.esp
+AttackSound2D: 0008FD:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 620
+  Weight: 6.5
+  Damage: 64
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

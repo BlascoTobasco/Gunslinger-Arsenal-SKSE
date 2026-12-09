@@ -1,0 +1,19 @@
+FormKey: 000B59:Gunslinger.esp
+EditorID: GS_MGEFHeartVeinHit
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_HeartVeinHitScript
+Name:
+  TargetLanguage: English
+  Value: Veinlink
+Flags:
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

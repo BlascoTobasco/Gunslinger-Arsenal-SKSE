@@ -1,0 +1,15 @@
+FormKey: 000970:Gunslinger.esp
+EditorID: AmmoThumperCanister
+ObjectBounds:
+  First: -10, -10, -7
+  Second: 10, 10, 7
+Name:
+  TargetLanguage: English
+  Value: Dwarven Canister
+Model:
+  File: Weapons\Gunslinger\Bullets\GS_GuillotineShellPouch.nif
+Keywords:
+- 0917E7:Skyrim.esm
+- 00095E:Gunslinger.esp
+Projectile: 000964:Gunslinger.esp
+Damage: 15

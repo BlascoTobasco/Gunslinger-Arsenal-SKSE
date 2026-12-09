@@ -1,0 +1,7 @@
+FormKey: 000A6C:Gunslinger.esp
+EditorID: StatInfantryRevolverFirstPerson
+Model:
+  File: Weapons\Gunslinger\Revolvers\Infantry\1stPerson\GS_InfantryRevolver_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

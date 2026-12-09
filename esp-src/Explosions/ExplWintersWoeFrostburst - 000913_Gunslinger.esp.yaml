@@ -1,0 +1,18 @@
+FormKey: 000913:Gunslinger.esp
+EditorID: ExplWintersWoeFrostburst
+ObjectBounds:
+  First: -110, -110, -110
+  Second: 110, 110, 110
+Model:
+  File: Weapons\Gunslinger\Shotguns\GS_DominatorBlast.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 03EDD8:Skyrim.esm
+Sound2: 03C8FC:Skyrim.esm
+Force: 8
+Damage: 10
+Radius: 150
+ISRadius: 150
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

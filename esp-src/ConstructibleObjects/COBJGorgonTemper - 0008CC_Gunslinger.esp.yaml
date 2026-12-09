@@ -1,0 +1,26 @@
+FormKey: 0008CC:Gunslinger.esp
+EditorID: COBJGorgonTemper
+Items:
+- Item:
+    Item: 05AD9F:Skyrim.esm
+    Count: 2
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: NotEqualTo
+  Flags:
+  - OR
+  Unknown2: 84
+  Data:
+    MutagenObjectType: EPTemperingItemIsEnchantedConditionData
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Unknown2: 84
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 05218E:Skyrim.esm
+  ComparisonValue: 1
+CreatedObject: 0008C4:Gunslinger.esp
+WorkbenchKeyword: 088108:Skyrim.esm
+CreatedObjectCount: 1

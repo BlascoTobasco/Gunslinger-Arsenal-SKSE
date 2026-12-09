@@ -1,0 +1,49 @@
+FormKey: 000A73:Gunslinger.esp
+EditorID: WeapGunslingerDamascusRevolver
+ObjectBounds:
+  First: -3, -4, -8
+  Second: 3, 28, 10
+Name:
+  TargetLanguage: English
+  Value: Damascus Revolver
+Model:
+  File: Weapons\Gunslinger\Revolvers\Damascus\GS_DamascusRevolver.nif
+ObjectEffect: 000A70:Gunslinger.esp
+EnchantmentAmount: 5000
+EquipmentType: 013F42:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000802:Gunslinger.esp
+- 000A65:Gunslinger.esp
+- 01E716:Skyrim.esm
+- 0937A4:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Formidable hand cannon forged from patterned Damascus steel. Delivers devastating concussive blasts with 5% armor penetration and 2.0x critical damage.
+FirstPersonModel: 000A6D:Gunslinger.esp
+AttackSound: 000A6A:Gunslinger.esp
+AttackSound2D: 000A6A:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 1800
+  Weight: 7
+Data:
+  AnimationType: Staff
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 2
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

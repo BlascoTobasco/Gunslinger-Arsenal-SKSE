@@ -1,0 +1,26 @@
+FormKey: 000AAA:Gunslinger.esp
+EditorID: GS_Perk_Akimbo_T1
+Name:
+  TargetLanguage: English
+  Value: Akimbo 1
+Description:
+  TargetLanguage: English
+  Value: +25% damage while a pistol is in each hand.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 20
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AA0:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AAB:Gunslinger.esp
+NumRanks: 1
+Playable: True

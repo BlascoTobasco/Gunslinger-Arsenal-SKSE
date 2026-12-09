@@ -1,0 +1,40 @@
+FormKey: 000B77:Gunslinger.esp
+EditorID: GS_Perk_HarvestFlesh
+Name:
+  TargetLanguage: English
+  Value: Harvest Flesh
+Description:
+  TargetLanguage: English
+  Value: ''
+NumRanks: 1
+Hidden: True
+Effects:
+- MutagenObjectType: PerkEntryPointAddActivateChoice
+  Conditions:
+  - Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: HasMagicEffectConditionData
+        MagicEffect: 000B79:Gunslinger.esp
+      ComparisonValue: 1
+  - RunOnTabIndex: 1
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: GetDeadConditionData
+      ComparisonValue: 1
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: HasKeywordConditionData
+        Keyword: 013794:Skyrim.esm
+      ComparisonValue: 1
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: HasMagicEffectConditionData
+        MagicEffect: 000B76:Gunslinger.esp
+  ButtonLabel:
+    TargetLanguage: English
+    Value: Harvest Flesh
+  EntryPoint: Activate
+  PerkConditionTabCount: 2
+  Spell: 000B74:Gunslinger.esp

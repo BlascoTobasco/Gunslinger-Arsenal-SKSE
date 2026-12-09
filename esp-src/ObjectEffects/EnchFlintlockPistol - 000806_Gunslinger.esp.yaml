@@ -1,0 +1,17 @@
+FormKey: 000806:Gunslinger.esp
+EditorID: EnchFlintlockPistol
+Name:
+  TargetLanguage: English
+  Value: Flintlock Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000808:Gunslinger.esp
+  Data:
+    Magnitude: 65

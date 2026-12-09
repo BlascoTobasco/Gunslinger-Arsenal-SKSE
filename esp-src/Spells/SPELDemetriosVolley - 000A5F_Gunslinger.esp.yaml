@@ -1,0 +1,16 @@
+FormKey: 000A5F:Gunslinger.esp
+EditorID: SPELDemetriosVolley
+Name:
+  TargetLanguage: English
+  Value: Demetrios Volley
+Description:
+  TargetLanguage: English
+  Value: Second sniper round fired by Demetrios.
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Aimed
+Effects:
+- BaseEffect: 000A60:Gunslinger.esp
+  Data:
+    Magnitude: 35

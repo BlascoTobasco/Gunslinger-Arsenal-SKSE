@@ -28,6 +28,7 @@ namespace Gunslinger
 			bool                                  suppressedQuickShot{ false };
 			const RE::TESObjectWEAP*              lastEquippedAuto{ nullptr };
 			std::uint32_t                         logCount{ 0 };
+			std::int32_t                          grantRetries{ 0 };
 		};
 
 		AutoFeedState g_feed;
@@ -160,13 +161,18 @@ namespace Gunslinger
 			RE::NiPoint3 origin = a_pl->GetPosition();
 			origin.z += a_pl->IsSneaking() ? 75.0f : 115.0f;
 			RE::NiAVObject* fireNode = nullptr;
-			if (auto* proc = a_pl->GetActorRuntimeData().currentProcess) {
-				const auto& biped = a_pl->GetBiped2();
-				fireNode = a_weap->IsCrossbow() ? proc->GetMagicNode(biped) : proc->GetWeaponNode(biped);
+			// Vanilla crossbow parity: origin/convergence from the weapon fire node, not the magic node.
+			// (Ballistics::ResolveMuzzleOrigin already resolves arrows this way.)
+			if (auto* root3d = a_pl->GetCurrent3D()) {
+				fireNode = a_weap->GetFireNode(root3d);
 			}
 			if (!fireNode) {
-				if (auto* root3d = a_pl->GetCurrent3D()) {
-					fireNode = a_weap->GetFireNode(root3d);
+				if (auto* proc = a_pl->GetActorRuntimeData().currentProcess) {
+					const auto& biped = a_pl->GetBiped2();
+					fireNode = proc->GetWeaponNode(biped);
+					if (!fireNode) {
+						fireNode = proc->GetMagicNode(biped);
+					}
 				}
 			}
 
@@ -279,7 +285,21 @@ namespace Gunslinger
 					return;
 				}
 				Trigger::Update(pl);
+				Perks::UpdateDetectionCache();
 				V4Weapons::Update(pl, a_delta);
+				// Grant retry: PostLoadGame AddSpell can silently miss timing on some loads;
+				// retry a few player updates and log the outcome exactly once per success.
+				if (g_feed.grantRetries < 5) {
+					++g_feed.grantRetries;
+					if (f.powerRoundSwap && !pl->HasSpell(f.powerRoundSwap)) {
+						pl->AddSpell(f.powerRoundSwap);
+						logger::info("[GS] granted RoundSwap power (deferred retry)");
+					}
+					if (f.spDiagProbe && !pl->HasSpell(f.spDiagProbe)) {
+						pl->AddSpell(f.spDiagProbe);
+						logger::info("[GS] granted DiagProbe ability (deferred retry, temp)");
+					}
+				}
 				if (cfg.bCrosshairAimCorrection) {
 					Ballistics::UpdateCrosshairScreenPos(pl);
 				}
@@ -293,17 +313,31 @@ namespace Gunslinger
 				auto*       weap = eq ? eq->As<RE::TESObjectWEAP>() : nullptr;
 				const auto* autoCfg = f.FindAutoLoader(weap);
 
+				const bool globSuppressed = f.globQuickShotSuppressed && f.globQuickShotSuppressed->value >= 1.0f;
 				if (autoCfg && !g_feed.suppressedQuickShot && f.pkVanillaQuickShot && pl->HasPerk(f.pkVanillaQuickShot)) {
 					g_feed.suppressedQuickShot = true;
 					g_feed.lastEquippedAuto = weap;
 					pl->RemovePerk(f.pkVanillaQuickShot);
 					pl->SetGraphVariableBool("bperkquickdraw", false);
+					if (f.globQuickShotSuppressed) {
+						f.globQuickShotSuppressed->value = 1.0f;  // persistent marker: survives save/load while holding an auto-loader
+					}
 				} else if (!autoCfg && g_feed.suppressedQuickShot) {
 					g_feed.suppressedQuickShot = false;
 					g_feed.lastEquippedAuto = nullptr;
 					if (f.pkVanillaQuickShot) {
 						pl->AddPerk(f.pkVanillaQuickShot);
 						pl->SetGraphVariableBool("bperkquickdraw", true);
+					}
+					if (f.globQuickShotSuppressed) {
+						f.globQuickShotSuppressed->value = 0.0f;
+					}
+				} else if (!autoCfg && globSuppressed && f.pkVanillaQuickShot && !pl->HasPerk(f.pkVanillaQuickShot)) {
+					// Recovered after save/load: perk was suppressed and saved away while an auto-loader was held
+					pl->AddPerk(f.pkVanillaQuickShot);
+					pl->SetGraphVariableBool("bperkquickdraw", true);
+					if (f.globQuickShotSuppressed) {
+						f.globQuickShotSuppressed->value = 0.0f;
 					}
 				}
 
@@ -424,6 +458,7 @@ namespace Gunslinger
 		g_feed.suppressedQuickShot = false;
 		g_feed.lastEquippedAuto = nullptr;
 		g_feed.logCount = 0;
+		g_feed.grantRetries = 0;
 	}
 
 	bool AutoLoader::OnRightAttackButton(RE::AttackBlockHandler* a_handler, RE::PlayerCharacter* a_player, bool a_isDown)

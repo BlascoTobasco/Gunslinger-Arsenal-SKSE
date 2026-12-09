@@ -1,0 +1,35 @@
+FormKey: 000958:Gunslinger.esp
+EditorID: EnchGunslingerFrostcrag
+Name:
+  TargetLanguage: English
+  Value: The Unblinking Winter
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Touch
+EnchantType: Enchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000952:Gunslinger.esp
+  Data:
+    Magnitude: 30
+    Duration: 1
+- BaseEffect: 000953:Gunslinger.esp
+  Data:
+    Magnitude: 40
+    Duration: 4
+- BaseEffect: 000954:Gunslinger.esp
+  Data:
+    Magnitude: 40
+    Duration: 6
+- BaseEffect: 000955:Gunslinger.esp
+  Data:
+    Duration: 2
+- BaseEffect: 000956:Gunslinger.esp
+  Data:
+    Duration: 3
+- BaseEffect: 000957:Gunslinger.esp
+  Data:
+    Duration: 4

@@ -1,0 +1,18 @@
+FormKey: 000A16:Gunslinger.esp
+EditorID: ProjAtronisBlast
+Model:
+  File: Weapons\Gunslinger\Incarnon\GS_ExakiosPod.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+- Supersonic
+Type: Arrow
+Speed: 6000
+Range: 20000
+Explosion: 000A17:Gunslinger.esp
+FadeDuration: 0.5
+ImpactForce: 8
+CollisionRadius: 2
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

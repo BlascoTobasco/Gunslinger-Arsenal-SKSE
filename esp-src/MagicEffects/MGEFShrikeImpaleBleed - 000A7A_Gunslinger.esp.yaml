@@ -1,0 +1,23 @@
+FormKey: 000A7A:Gunslinger.esp
+EditorID: MGEFShrikeImpaleBleed
+Name:
+  TargetLanguage: English
+  Value: Impaled
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Target is impaled by barbed quills, taking <mag> bleed damage per second for <dur> seconds.

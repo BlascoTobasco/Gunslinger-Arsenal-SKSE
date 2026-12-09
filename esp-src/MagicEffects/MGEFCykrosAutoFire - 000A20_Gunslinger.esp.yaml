@@ -1,0 +1,28 @@
+FormKey: 000A20:Gunslinger.esp
+EditorID: MGEFCykrosAutoFire
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_DourhallowAutoEffectScript
+    Properties:
+    - MutagenObjectType: ScriptFloatProperty
+      Name: fInterval
+      Data: 0.25
+    - MutagenObjectType: ScriptIntProperty
+      Name: RoundsPerFeed
+      Data: 2147483647
+Name:
+  TargetLanguage: English
+  Value: Cykros Autoloader
+Flags:
+- NoDuration
+- NoMagnitude
+- NoArea
+- FXPersist
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+DualCastScale: 1
+Sounds: []
+Description:
+  TargetLanguage: English
+  Value: ''

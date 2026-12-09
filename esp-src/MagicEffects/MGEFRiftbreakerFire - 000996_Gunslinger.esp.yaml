@@ -1,0 +1,22 @@
+FormKey: 000996:Gunslinger.esp
+EditorID: MGEFRiftbreakerFire
+Name:
+  TargetLanguage: English
+  Value: Mehrunes Brand
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+BaseCost: 1
+HitShader: 0E7557:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

@@ -1,0 +1,29 @@
+FormKey: 000C42:Gunslinger.esp
+EditorID: MGEFV4SithisBreath
+Name:
+  TargetLanguage: English
+  Value: Sithis's Breath Shot
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.0
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 000C34:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 000C32:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: Fires a suppressed subsonic round dealing <mag> damage silently.

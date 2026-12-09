@@ -1,0 +1,18 @@
+FormKey: 000B4F:Gunslinger.esp
+EditorID: EnchFleshTendrilShot
+Name:
+  TargetLanguage: English
+  Value: Parasitic Tendril Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000B50:Gunslinger.esp
+  Data:
+    Magnitude: 22
+    Duration: 6

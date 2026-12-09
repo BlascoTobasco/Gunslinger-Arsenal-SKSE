@@ -1,0 +1,17 @@
+FormKey: 000B72:Gunslinger.esp
+EditorID: GS_SpellHeartPulse
+Name:
+  TargetLanguage: English
+  Value: Heart Pulse
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000B70:Gunslinger.esp
+  Data:
+    Magnitude: 15
+    Area: 9

@@ -1,0 +1,15 @@
+FormKey: 000C4F:Gunslinger.esp
+EditorID: ExplAlchemistFrostNoPool
+ObjectBounds:
+  First: -110, -110, -110
+  Second: 110, 110, 110
+Model:
+  File: Effects\ImpactEffects\ImpactFrostSmall01.nif
+Sound1: 03EDD8:Skyrim.esm
+Force: 3
+Damage: 12
+Radius: 95
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

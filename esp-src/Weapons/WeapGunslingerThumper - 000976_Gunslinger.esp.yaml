@@ -1,0 +1,61 @@
+FormKey: 000976:Gunslinger.esp
+EditorID: WeapGunslingerThumper
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_DourhallowAutoScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AutoLoaderAbility
+      Object: 00096F:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DrawSpeedPerk
+      Object: 105F19:Skyrim.esm
+ObjectBounds:
+  First: -11, -24, -18
+  Second: 2, 44, 11
+Name:
+  TargetLanguage: English
+  Value: Dwarven Thumper
+Model:
+  File: Weapons\Gunslinger\Rifles\Thumper\GS_Thumper.nif
+ObjectEffect: 000973:Gunslinger.esp
+EnchantmentAmount: 5000
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000A39:Gunslinger.esp
+- 00095D:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+- 0C27BD:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Dwarven rotary mortar. Seismic steam thump.
+FirstPersonModel: 000961:Gunslinger.esp
+AttackSound: 0009D6:Gunslinger.esp
+AttackSound2D: 0009D6:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 2400
+  Weight: 16
+  Damage: 78
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

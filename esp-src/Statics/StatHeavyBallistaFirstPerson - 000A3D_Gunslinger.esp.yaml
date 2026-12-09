@@ -1,0 +1,7 @@
+FormKey: 000A3D:Gunslinger.esp
+EditorID: StatHeavyBallistaFirstPerson
+Model:
+  File: Weapons\Gunslinger\Heavy\Heavy_Ballista\1stPerson\GS_HeavyBallista_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

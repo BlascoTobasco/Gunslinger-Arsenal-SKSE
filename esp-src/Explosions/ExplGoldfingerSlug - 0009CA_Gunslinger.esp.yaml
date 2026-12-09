@@ -1,0 +1,15 @@
+FormKey: 0009CA:Gunslinger.esp
+EditorID: ExplGoldfingerSlug
+ObjectBounds:
+  First: -110, -110, -110
+  Second: 110, 110, 110
+Model:
+  File: Magic\shoutareaexplosionsmall01.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 0009C3:Gunslinger.esp
+Force: 2400
+Radius: 180
+ISRadius: 180
+Flags:
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

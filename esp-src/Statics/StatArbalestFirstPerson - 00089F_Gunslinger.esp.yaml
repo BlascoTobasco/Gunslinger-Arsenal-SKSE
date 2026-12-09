@@ -1,0 +1,7 @@
+FormKey: 00089F:Gunslinger.esp
+EditorID: StatArbalestFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\Arbalest\1stPerson\GS_Arbalest_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,44 @@
+FormKey: 000ACE:Gunslinger.esp
+EditorID: GS_Perk_Breach_T2
+Name:
+  TargetLanguage: English
+  Value: Breach II
+Description:
+  TargetLanguage: English
+  Value: The broken block staggers for 2s.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 40
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ACD:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ACF:Gunslinger.esp
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: HasPerkConditionData
+        Perk: 000ACF:Gunslinger.esp
+  - RunOnTabIndex: 1
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: IsBlockingConditionData
+      ComparisonValue: 1
+  EntryPoint: ModTargetStagger
+  PerkConditionTabCount: 2
+  Modification: Multiply
+  Value: 3

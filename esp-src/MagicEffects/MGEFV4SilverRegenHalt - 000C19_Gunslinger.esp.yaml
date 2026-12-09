@@ -1,0 +1,21 @@
+FormKey: 000C19:Gunslinger.esp
+EditorID: MGEFV4SilverRegenHalt
+Name:
+  TargetLanguage: English
+  Value: Silver-Vein Burn
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+HitShader: 092DE7:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: HealRateMult
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Cidhna silver halts health regeneration for <dur> seconds.

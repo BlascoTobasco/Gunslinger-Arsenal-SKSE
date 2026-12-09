@@ -1,0 +1,32 @@
+FormKey: 00094C:Gunslinger.esp
+EditorID: MGEFQahnaarinSoulShatter
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_QahnaarinSoulScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PulseBlast
+      Object: 00094D:Gunslinger.esp
+Name:
+  TargetLanguage: English
+  Value: Soul Shatter
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

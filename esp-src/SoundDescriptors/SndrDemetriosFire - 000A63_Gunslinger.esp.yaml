@@ -1,0 +1,12 @@
+FormKey: 000A63:Gunslinger.esp
+EditorID: SndrDemetriosFire
+Type: Standard
+Category: 01A0BD:Skyrim.esm
+SoundFiles:
+- data\sound\gunslinger\rifles\demetrios\demetrios_fire.wav
+OutputModel: 0FD93D:Skyrim.esm
+LoopAndRumble: {}
+PercentFrequencyVariance: 6
+Priority: 128
+Variance: 2
+StaticAttenuation: 2.5

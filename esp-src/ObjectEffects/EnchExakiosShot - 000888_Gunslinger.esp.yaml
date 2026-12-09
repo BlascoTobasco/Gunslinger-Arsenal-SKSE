@@ -1,0 +1,17 @@
+FormKey: 000888:Gunslinger.esp
+EditorID: EnchExakiosShot
+Name:
+  TargetLanguage: English
+  Value: Exakios Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 300
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000886:Gunslinger.esp
+  Data:
+    Magnitude: 161

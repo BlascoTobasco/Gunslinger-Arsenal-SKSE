@@ -1,0 +1,12 @@
+FormKey: 000A03:Gunslinger.esp
+EditorID: GS_RewardQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_RewardScript
+  FileName: ''
+Name:
+  TargetLanguage: English
+  Value: Gunslinger Quest Rewards
+Flags:
+- StartGameEnabled
+QuestFormVersion: 32

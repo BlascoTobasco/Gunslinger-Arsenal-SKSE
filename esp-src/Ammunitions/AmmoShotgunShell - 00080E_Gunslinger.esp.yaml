@@ -1,0 +1,15 @@
+FormKey: 00080E:Gunslinger.esp
+EditorID: AmmoShotgunShell
+ObjectBounds:
+  First: -10, -10, -7
+  Second: 10, 10, 7
+Name:
+  TargetLanguage: English
+  Value: Shotgun Shell
+Model:
+  File: Weapons\Gunslinger\Bullets\GS_ShotgunShellPouch.nif
+Keywords:
+- 0917E7:Skyrim.esm
+- 000815:Gunslinger.esp
+Projectile: 00080F:Gunslinger.esp
+Damage: 16

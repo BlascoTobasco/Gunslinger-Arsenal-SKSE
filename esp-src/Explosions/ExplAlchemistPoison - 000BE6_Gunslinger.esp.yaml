@@ -1,0 +1,16 @@
+FormKey: 000BE6:Gunslinger.esp
+EditorID: ExplAlchemistPoison
+ObjectBounds:
+  First: -110, -110, -110
+  Second: 110, 110, 110
+Model:
+  File: Effects\ImpactEffects\MagPoisonSprayImpact.nif
+Sound1: 03EDD8:Skyrim.esm
+PlacedObject: 000BE9:Gunslinger.esp
+Force: 3
+Damage: 12
+Radius: 95
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

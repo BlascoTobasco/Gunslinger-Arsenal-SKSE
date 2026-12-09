@@ -1,0 +1,22 @@
+FormKey: 0009DD:Gunslinger.esp
+EditorID: EnchHeadhunterTrophy
+Name:
+  TargetLanguage: English
+  Value: Trophy Kill
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Touch
+EnchantType: Enchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 0009DE:Gunslinger.esp
+  Data:
+    Magnitude: 40
+    Duration: 1
+- BaseEffect: 0009DF:Gunslinger.esp
+  Data:
+    Magnitude: 0.25
+    Duration: 1

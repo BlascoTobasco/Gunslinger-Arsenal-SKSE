@@ -1,0 +1,25 @@
+FormKey: 00098B:Gunslinger.esp
+EditorID: MGEFSeerDetectLife
+Name:
+  TargetLanguage: English
+  Value: Unblinking Sight
+Flags:
+- NoDuration
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+BaseCost: 1
+MagicSkill: Alteration
+HitShader: 000146:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: DetectLife
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetDeadConditionData

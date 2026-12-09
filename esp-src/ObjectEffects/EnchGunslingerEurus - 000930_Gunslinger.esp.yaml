@@ -1,0 +1,25 @@
+FormKey: 000930:Gunslinger.esp
+EditorID: EnchGunslingerEurus
+Name:
+  TargetLanguage: English
+  Value: Gale of Akavir
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000934:Gunslinger.esp
+  Data:
+    Magnitude: 103
+- BaseEffect: 00092E:Gunslinger.esp
+  Data:
+    Magnitude: 0.5
+    Duration: 1
+- BaseEffect: 00092F:Gunslinger.esp
+  Data:
+    Magnitude: 69
+    Duration: 1

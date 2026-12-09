@@ -1,0 +1,7 @@
+FormKey: 000960:Gunslinger.esp
+EditorID: StatGlintstoneFirstPerson
+Model:
+  File: Weapons\Gunslinger\Pistols\Glintstone\1stPerson\GS_Glintstone_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

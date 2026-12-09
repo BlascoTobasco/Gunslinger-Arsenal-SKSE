@@ -1,0 +1,16 @@
+FormKey: 000BAD:Gunslinger.esp
+EditorID: EnchV4DawnguardSilver
+Name:
+  TargetLanguage: English
+  Value: Silver-Bore Bane
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 5000
+TargetType: Touch
+EnchantType: Enchantment
+Effects:
+- BaseEffect: 000BAC:Gunslinger.esp
+  Data:
+    Magnitude: 35

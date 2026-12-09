@@ -1,0 +1,21 @@
+FormKey: 000BB8:Gunslinger.esp
+EditorID: COBJ_V4GlassPrismCarbineForge
+Items:
+- Item:
+    Item: 05ADA1:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 05AD9F:Skyrim.esm
+    Count: 2
+- Item:
+    Item: 0800E4:Skyrim.esm
+    Count: 1
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 0CB411:Skyrim.esm
+  ComparisonValue: 1
+CreatedObject: 000B94:Gunslinger.esp
+WorkbenchKeyword: 088105:Skyrim.esm
+CreatedObjectCount: 1

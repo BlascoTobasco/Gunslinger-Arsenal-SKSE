@@ -1,0 +1,19 @@
+FormKey: 000883:Gunslinger.esp
+EditorID: EnchAdvancedShot
+Name:
+  TargetLanguage: English
+  Value: Advanced Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000882:Gunslinger.esp
+  Data:
+    Magnitude: 75
+- BaseEffect: 0009D9:Gunslinger.esp
+  Data: {}

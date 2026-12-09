@@ -1,0 +1,22 @@
+FormKey: 000998:Gunslinger.esp
+EditorID: MGEFRiftbreakerSunderFire
+Name:
+  TargetLanguage: English
+  Value: Rift-Torn Wards
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: ResistFire
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

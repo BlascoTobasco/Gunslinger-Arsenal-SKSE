@@ -1,0 +1,19 @@
+FormKey: 000AEA:Gunslinger.esp
+EditorID: MGEFDuelistMark
+Name:
+  TargetLanguage: English
+  Value: Opening
+Flags:
+- NoArea
+- HideInUI
+- NoRecast
+- PowerAffectsMagnitude
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: DamageResist
+CastType: FireAndForget
+TargetType: Aimed
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

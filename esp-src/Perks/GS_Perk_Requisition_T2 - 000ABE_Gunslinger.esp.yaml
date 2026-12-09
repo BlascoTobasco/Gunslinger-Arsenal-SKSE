@@ -1,0 +1,26 @@
+FormKey: 000ABE:Gunslinger.esp
+EditorID: GS_Perk_Requisition_T2
+Name:
+  TargetLanguage: English
+  Value: Cold Bore II
+Description:
+  TargetLanguage: English
+  Value: +100% against a target that has not detected you.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 40
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ABD:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ABF:Gunslinger.esp
+NumRanks: 1
+Playable: True

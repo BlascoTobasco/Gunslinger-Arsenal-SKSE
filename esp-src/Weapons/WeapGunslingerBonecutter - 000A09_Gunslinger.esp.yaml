@@ -1,0 +1,62 @@
+FormKey: 000A09:Gunslinger.esp
+EditorID: WeapGunslingerBonecutter
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_EquipPassiveScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PassiveSpell
+      Object: 000A0C:Gunslinger.esp
+ObjectBounds:
+  First: -28, -82, -12
+  Second: 11, 80, 2
+Name:
+  TargetLanguage: English
+  Value: Bonecutter
+Model:
+  File: Weapons\Gunslinger\Guillotines\Bonecutter\GS_Bonecutter.nif
+ObjectEffect: 000A12:Gunslinger.esp
+EnchantmentAmount: 5000
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C7:Skyrim.esm
+AlternateBlockMaterial: 0E64A9:Skyrim.esm
+Keywords:
+- 00081C:Gunslinger.esp
+- 06D932:Skyrim.esm
+- 01E719:Skyrim.esm
+- 08F958:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Butcher's gun-axe. The hungrier the blood, the deeper it carves.
+ImpactDataSet: 0193B8:Skyrim.esm
+FirstPersonModel: 000A0A:Gunslinger.esp
+AttackSound: 00081F:Gunslinger.esp
+AttackSound2D: 00081F:Gunslinger.esp
+AttackFailSound: 0E4CAC:Skyrim.esm
+EquipSound: 06036A:Skyrim.esm
+UnequipSound: 0605D3:Skyrim.esm
+BasicStats:
+  Value: 900
+  Weight: 8
+  Damage: 38
+Data:
+  AnimationType: TwoHandAxe
+  Unused: 0x000000
+  Speed: 0.7
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1068708659
+  RumbleLeftMotorStrength: 0.5
+  RumbleRightMotorStrength: 1
+  RumbleDuration: 0.33
+  Unknown3: 0x000000000000000000000000
+  Skill: TwoHanded
+  Stagger: 1.15
+Critical:
+  Damage: 8
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+DetectionSoundLevel: Loud

@@ -1,0 +1,7 @@
+FormKey: 000A59:Gunslinger.esp
+EditorID: StatAristocratsRifleFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\Aristocrat\1stPerson\GS_AristocratsRifle_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

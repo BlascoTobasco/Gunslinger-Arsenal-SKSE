@@ -1,0 +1,18 @@
+FormKey: 000BE7:Gunslinger.esp
+EditorID: HazdAlchemistFlame
+ObjectBounds:
+  First: -64, -64, 0
+  Second: 64, 64, 64
+Name:
+  TargetLanguage: English
+  Value: Alchemical Napalm Pool
+Model:
+  File: Effects\FXFireOilHazard.nif
+  Data: 0x020000000000000000000000
+Limit: 4
+Radius: 110
+Lifetime: 4
+TargetInterval: 2
+Flags:
+- DropToGround
+Spell: 000C12:Gunslinger.esp

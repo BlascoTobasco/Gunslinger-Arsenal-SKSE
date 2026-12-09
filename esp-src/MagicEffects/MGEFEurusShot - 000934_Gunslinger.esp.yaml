@@ -1,0 +1,30 @@
+FormKey: 000934:Gunslinger.esp
+EditorID: MGEFEurusShot
+Name:
+  TargetLanguage: English
+  Value: Gale of Akavir
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 00092D:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 00086B:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: Fires a high-velocity wind-sheared round that cuts cleanly to the target and batters them with cutting wind. Dragon-kind take an additional 30 piercing damage from this weapon.

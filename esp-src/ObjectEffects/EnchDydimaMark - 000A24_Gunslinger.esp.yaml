@@ -1,0 +1,18 @@
+FormKey: 000A24:Gunslinger.esp
+EditorID: EnchDydimaMark
+Name:
+  TargetLanguage: English
+  Value: Hunter's Mark
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Touch
+EnchantType: Enchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000A25:Gunslinger.esp
+  Data:
+    Magnitude: 250
+    Duration: 8

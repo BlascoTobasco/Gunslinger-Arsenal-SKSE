@@ -1,0 +1,47 @@
+FormKey: 00088E:Gunslinger.esp
+EditorID: WeapGunslingerRosemary
+ObjectBounds:
+  First: -8, -3, -7
+  Second: 25, 2, 6
+Name:
+  TargetLanguage: English
+  Value: Rosemary
+Model:
+  File: Weapons\Gunslinger\Pistols\Rosemary\GS_Rosemary.nif
+ObjectEffect: 000890:Gunslinger.esp
+EnchantmentAmount: 5000
+EquipmentType: 013F44:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000802:Gunslinger.esp
+- 01E716:Skyrim.esm
+- 0937A4:Skyrim.esm
+- 0C27BD:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Ordan elder sister, upgraded. Poisoned wit that turns friends into foes.
+FirstPersonModel: 00088F:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 750
+  Weight: 4
+Data:
+  AnimationType: Staff
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

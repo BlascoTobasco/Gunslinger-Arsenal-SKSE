@@ -1,0 +1,9 @@
+FormKey: 000896:Gunslinger.esp
+EditorID: COBJRosemaryTemper
+Items:
+- Item:
+    Item: 034CDD:Skyrim.esm
+    Count: 2
+CreatedObject: 00088E:Gunslinger.esp
+WorkbenchKeyword: 088108:Skyrim.esm
+CreatedObjectCount: 1

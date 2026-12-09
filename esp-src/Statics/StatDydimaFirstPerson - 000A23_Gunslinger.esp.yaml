@@ -1,0 +1,7 @@
+FormKey: 000A23:Gunslinger.esp
+EditorID: StatDydimaFirstPerson
+Model:
+  File: Weapons\Gunslinger\Incarnon\Dydima\1stPerson\GS_Dydima_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

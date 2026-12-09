@@ -1,0 +1,7 @@
+FormKey: 000A0E:Gunslinger.esp
+EditorID: StatAtronisFirstPerson
+Model:
+  File: Weapons\Gunslinger\Incarnon\Atronis\1stPerson\GS_Atronis_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

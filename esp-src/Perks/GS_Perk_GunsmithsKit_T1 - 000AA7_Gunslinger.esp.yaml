@@ -1,0 +1,26 @@
+FormKey: 000AA7:Gunslinger.esp
+EditorID: GS_Perk_GunsmithsKit_T1
+Name:
+  TargetLanguage: English
+  Value: Gunsmith's Kit 1
+Description:
+  TargetLanguage: English
+  Value: 'Unlocks Round Swap: standard, incendiary and cryo rounds.'
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 20
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AAA:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AA8:Gunslinger.esp
+NumRanks: 1
+Playable: True

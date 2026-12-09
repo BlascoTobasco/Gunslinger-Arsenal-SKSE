@@ -1,0 +1,21 @@
+FormKey: 000C00:Gunslinger.esp
+EditorID: GS_SpellSilverBurn
+Name:
+  TargetLanguage: English
+  Value: Silver-Vein Burn
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000C19:Gunslinger.esp
+  Data:
+    Magnitude: 100
+    Duration: 6
+- BaseEffect: 000B0B:Gunslinger.esp
+  Data:
+    Magnitude: 10
+    Duration: 6

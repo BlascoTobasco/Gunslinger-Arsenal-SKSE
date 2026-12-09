@@ -1,0 +1,34 @@
+FormKey: 0009CC:Gunslinger.esp
+EditorID: EnchGunslingerGoldfinger
+Name:
+  TargetLanguage: English
+  Value: Piercing Thunder
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 1
+Effects:
+- BaseEffect: 0009C4:Gunslinger.esp
+  Data:
+    Magnitude: 150
+- BaseEffect: 0009C5:Gunslinger.esp
+  Data:
+    Magnitude: 32
+- BaseEffect: 0009C6:Gunslinger.esp
+  Data:
+    Magnitude: 55
+- BaseEffect: 0009C7:Gunslinger.esp
+  Data:
+    Magnitude: 87
+- BaseEffect: 0009C8:Gunslinger.esp
+  Data:
+    Magnitude: 40
+    Duration: 12
+- BaseEffect: 0009C9:Gunslinger.esp
+  Data:
+    Magnitude: 1
+    Duration: 1

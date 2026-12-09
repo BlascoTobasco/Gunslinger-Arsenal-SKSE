@@ -1,0 +1,21 @@
+FormKey: 000972:Gunslinger.esp
+EditorID: EnchGlintstoneArcaneBramble
+Name:
+  TargetLanguage: English
+  Value: Arcane Bramble
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000969:Gunslinger.esp
+  Data:
+    Magnitude: 110
+- BaseEffect: 00096A:Gunslinger.esp
+  Data:
+    Magnitude: 30
+    Duration: 1

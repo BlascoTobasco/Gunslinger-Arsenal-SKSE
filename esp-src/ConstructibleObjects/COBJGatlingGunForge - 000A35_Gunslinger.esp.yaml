@@ -1,0 +1,33 @@
+FormKey: 000A35:Gunslinger.esp
+EditorID: COBJGatlingGunForge
+Items:
+- Item:
+    Item: 000A3A:Gunslinger.esp
+    Count: 1
+- Item:
+    Item: 0DB8A2:Skyrim.esm
+    Count: 12
+- Item:
+    Item: 05ACE5:Skyrim.esm
+    Count: 8
+- Item:
+    Item: 05ADA0:Skyrim.esm
+    Count: 4
+- Item:
+    Item: 03AD5E:Skyrim.esm
+    Count: 3
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 0CB40E:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetItemCountConditionData
+    ItemOrList: 000A3A:Gunslinger.esp
+  ComparisonValue: 1
+CreatedObject: 000A34:Gunslinger.esp
+WorkbenchKeyword: 088105:Skyrim.esm
+CreatedObjectCount: 1

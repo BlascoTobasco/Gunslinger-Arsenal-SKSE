@@ -1,0 +1,33 @@
+FormKey: 00096A:Gunslinger.esp
+EditorID: MGEFGlintstoneSiphon
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_GlintstoneSiphonScript
+    Properties:
+    - MutagenObjectType: ScriptFloatProperty
+      Name: DrainAmount
+      Data: 30
+    - MutagenObjectType: ScriptFloatProperty
+      Name: GiveAmount
+      Data: 15
+Name:
+  TargetLanguage: English
+  Value: Arcane siphon
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- FXPersist
+- HideInUI
+- PowerAffectsDuration
+- NoDeathDispel
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Drains 30 Magicka from the target (15 of it comes back to you).

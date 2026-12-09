@@ -1,0 +1,18 @@
+FormKey: 000B74:Gunslinger.esp
+EditorID: GS_SpellHarvestFlesh
+Name:
+  TargetLanguage: English
+  Value: Harvest Flesh
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Touch
+Effects:
+- BaseEffect: 000B75:Gunslinger.esp
+  Data: {}
+- BaseEffect: 000B76:Gunslinger.esp
+  Data:
+    Duration: 3600

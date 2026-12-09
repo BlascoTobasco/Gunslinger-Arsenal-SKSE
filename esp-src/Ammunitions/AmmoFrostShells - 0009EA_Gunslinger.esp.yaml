@@ -1,0 +1,15 @@
+FormKey: 0009EA:Gunslinger.esp
+EditorID: AmmoFrostShells
+ObjectBounds:
+  First: -10, -10, -7
+  Second: 10, 10, 7
+Name:
+  TargetLanguage: English
+  Value: Frost Shells
+Model:
+  File: Weapons\Gunslinger\Bullets\GS_ShellPouchFrost.nif
+Keywords:
+- 0917E7:Skyrim.esm
+- 000815:Gunslinger.esp
+Projectile: 0009EE:Gunslinger.esp
+Damage: 16

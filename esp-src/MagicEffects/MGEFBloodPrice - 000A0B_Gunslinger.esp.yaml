@@ -1,0 +1,26 @@
+FormKey: 000A0B:Gunslinger.esp
+EditorID: MGEFBloodPrice
+Name:
+  TargetLanguage: English
+  Value: Blood Price
+Flags:
+- Recover
+- NoDuration
+- NoArea
+- PowerAffectsMagnitude
+BaseCost: 1
+MagicSkill: Restoration
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: TwoHanded
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: LessThanOrEqualTo
+  Data:
+    MutagenObjectType: GetHealthPercentageConditionData
+  ComparisonValue: 0.5

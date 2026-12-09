@@ -1,0 +1,17 @@
+FormKey: 000C36:Gunslinger.esp
+EditorID: GS_SpellShadowMuffle
+Name:
+  TargetLanguage: English
+  Value: Shadow Muffle
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Self
+Effects:
+- BaseEffect: 000C35:Gunslinger.esp
+  Data:
+    Magnitude: -1
+    Duration: 4

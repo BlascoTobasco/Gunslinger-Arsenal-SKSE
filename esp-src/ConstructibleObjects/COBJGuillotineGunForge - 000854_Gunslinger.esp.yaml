@@ -1,0 +1,12 @@
+FormKey: 000854:Gunslinger.esp
+EditorID: COBJGuillotineGunForge
+Items:
+- Item:
+    Item: 0DB8A2:Skyrim.esm
+    Count: 3
+- Item:
+    Item: 06F993:Skyrim.esm
+    Count: 2
+CreatedObject: 000842:Gunslinger.esp
+WorkbenchKeyword: 088105:Skyrim.esm
+CreatedObjectCount: 1

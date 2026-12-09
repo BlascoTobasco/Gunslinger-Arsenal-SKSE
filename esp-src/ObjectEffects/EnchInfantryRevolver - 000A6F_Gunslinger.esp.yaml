@@ -1,0 +1,21 @@
+FormKey: 000A6F:Gunslinger.esp
+EditorID: EnchInfantryRevolver
+Name:
+  TargetLanguage: English
+  Value: Infantry Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000A67:Gunslinger.esp
+  Data:
+    Magnitude: 82
+- BaseEffect: 000A68:Gunslinger.esp
+  Data:
+    Magnitude: 35
+    Duration: 4

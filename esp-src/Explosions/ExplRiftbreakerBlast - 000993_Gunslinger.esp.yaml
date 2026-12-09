@@ -1,0 +1,15 @@
+FormKey: 000993:Gunslinger.esp
+EditorID: ExplRiftbreakerBlast
+ObjectBounds:
+  First: -110, -110, -110
+  Second: 110, 110, 110
+Model:
+  File: Magic\FireBallExpSmall01.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 03C8FC:Skyrim.esm
+Force: 150
+Radius: 150
+ISRadius: 20
+Flags:
+- IgnoreImageSpaceSwap
+SoundLevel: Normal

@@ -1,0 +1,21 @@
+FormKey: 000AEB:Gunslinger.esp
+EditorID: GS_SpellDuelistMark
+Name:
+  TargetLanguage: English
+  Value: Opening
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000AEF:Gunslinger.esp
+  Data:
+    Magnitude: 333
+    Duration: 3
+- BaseEffect: 000AF0:Gunslinger.esp
+  Data:
+    Magnitude: 40
+    Duration: 3

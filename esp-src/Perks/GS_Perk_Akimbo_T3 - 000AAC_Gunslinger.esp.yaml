@@ -1,0 +1,22 @@
+FormKey: 000AAC:Gunslinger.esp
+EditorID: GS_Perk_Akimbo_T3
+Name:
+  TargetLanguage: English
+  Value: Akimbo III
+Description:
+  TargetLanguage: English
+  Value: Akimbo shots also apply Duelist's Opening.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 60
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AAB:Gunslinger.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

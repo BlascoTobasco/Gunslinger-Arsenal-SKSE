@@ -1,0 +1,31 @@
+FormKey: 00087A:Gunslinger.esp
+EditorID: MGEFMortarPistolShot
+Name:
+  TargetLanguage: English
+  Value: Mortar Pistol Shot
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 2.5
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 00087C:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Sound: 03C8F8:Skyrim.esm
+- Type: Release
+  Sound: 000879:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: ''

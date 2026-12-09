@@ -1,0 +1,24 @@
+FormKey: 0009BE:Gunslinger.esp
+EditorID: EnchStakeDriverMercy
+Name:
+  TargetLanguage: English
+  Value: Stendarr's Mercy
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Touch
+EnchantType: Enchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 0009CE:Gunslinger.esp
+  Data:
+    Magnitude: 0.5
+    Duration: 1
+- BaseEffect: 0009C0:Gunslinger.esp
+  Data:
+    Duration: 2
+- BaseEffect: 000990:Gunslinger.esp
+  Data:
+    Magnitude: 10

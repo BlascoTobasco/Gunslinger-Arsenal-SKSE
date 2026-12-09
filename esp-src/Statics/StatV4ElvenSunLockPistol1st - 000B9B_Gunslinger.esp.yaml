@@ -1,0 +1,7 @@
+FormKey: 000B9B:Gunslinger.esp
+EditorID: StatV4ElvenSunLockPistol1st
+Model:
+  File: Weapons\Gunslinger\v4\elven-sunlock-pistol\1stPerson\GS_elven-sunlock-pistol_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

@@ -1,0 +1,21 @@
+FormKey: 000A6E:Gunslinger.esp
+EditorID: EnchBrigandsRevolver
+Name:
+  TargetLanguage: English
+  Value: Brigand's Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000A67:Gunslinger.esp
+  Data:
+    Magnitude: 62
+- BaseEffect: 000A68:Gunslinger.esp
+  Data:
+    Magnitude: 35
+    Duration: 4

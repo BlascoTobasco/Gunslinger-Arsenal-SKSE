@@ -1,0 +1,25 @@
+FormKey: 000A68:Gunslinger.esp
+EditorID: MGEFRevolverArmorBypass
+Name:
+  TargetLanguage: English
+  Value: Armor Penetration
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: DamageResist
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Bypasses armor, reducing target armor rating by 5% (<mag> points) for <dur> seconds.

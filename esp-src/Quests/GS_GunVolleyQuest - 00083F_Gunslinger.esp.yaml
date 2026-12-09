@@ -1,0 +1,12 @@
+FormKey: 00083F:Gunslinger.esp
+EditorID: GS_GunVolleyQuest
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_GunVolley
+  FileName: ''
+Name:
+  TargetLanguage: English
+  Value: Gun Volley Fire
+Flags:
+- StartGameEnabled
+QuestFormVersion: 32

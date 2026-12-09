@@ -1,0 +1,7 @@
+FormKey: 000B9E:Gunslinger.esp
+EditorID: StatV4GlassPrismCarbine1st
+Model:
+  File: Weapons\Gunslinger\v4\glass-prism-carbine\1stPerson\GS_glass-prism-carbine_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

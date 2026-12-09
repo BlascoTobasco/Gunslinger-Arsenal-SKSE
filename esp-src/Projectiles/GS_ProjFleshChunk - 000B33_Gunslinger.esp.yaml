@@ -1,0 +1,19 @@
+FormKey: 000B33:Gunslinger.esp
+EditorID: GS_ProjFleshChunk
+Model:
+  File: Weapons\Gunslinger\Flesh\GS_ProjFleshChunk.nif
+  Data: 0x020000000000000000000000
+Flags:
+- Explosion
+- Supersonic
+Type: Arrow
+Speed: 5400
+Range: 60000
+Light: 01CBB3:Skyrim.esm
+Explosion: 000B35:Gunslinger.esp
+FadeDuration: 0.5
+ImpactForce: 4
+CollisionRadius: 1
+RelaunchInterval: 0.25
+MuzzleFlashModel: ''
+SoundLevel: 1

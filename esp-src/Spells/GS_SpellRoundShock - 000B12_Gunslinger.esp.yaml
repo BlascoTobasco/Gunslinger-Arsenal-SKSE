@@ -1,0 +1,17 @@
+FormKey: 000B12:Gunslinger.esp
+EditorID: GS_SpellRoundShock
+Name:
+  TargetLanguage: English
+  Value: Arc Round
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000B0D:Gunslinger.esp
+  Data:
+    Magnitude: 5
+    Duration: 2

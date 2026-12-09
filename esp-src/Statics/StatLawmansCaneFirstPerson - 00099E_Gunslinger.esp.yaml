@@ -1,0 +1,7 @@
+FormKey: 00099E:Gunslinger.esp
+EditorID: StatLawmansCaneFirstPerson
+Model:
+  File: Weapons\Gunslinger\Rifles\LawmansCane\1stPerson\GS_LawmansCane_1st.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

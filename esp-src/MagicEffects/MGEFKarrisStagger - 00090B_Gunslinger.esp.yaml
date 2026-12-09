@@ -1,0 +1,25 @@
+FormKey: 00090B:Gunslinger.esp
+EditorID: MGEFKarrisStagger
+Name:
+  TargetLanguage: English
+  Value: Karris Stagger
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Stagger
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: Fires a crushing kinetic slug that shatters armor by <250> points and inflicts heavy stagger for <5> seconds. Striking a blocking foe breaks their guard and disarms them.

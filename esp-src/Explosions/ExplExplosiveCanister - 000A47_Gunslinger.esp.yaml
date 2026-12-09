@@ -1,0 +1,16 @@
+FormKey: 000A47:Gunslinger.esp
+EditorID: ExplExplosiveCanister
+ObjectBounds:
+  First: -200, -200, -200
+  Second: 200, 200, 200
+Model:
+  File: Magic\FireBallExp01.nif
+ImageSpaceModifier: 0439C1:Skyrim.esm
+Sound1: 02518E:Skyrim.esm
+Force: 1200
+Damage: 110
+Radius: 520
+ISRadius: 520
+Flags:
+- 0x1
+- IgnoreImageSpaceSwap

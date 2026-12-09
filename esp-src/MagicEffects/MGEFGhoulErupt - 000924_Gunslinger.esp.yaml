@@ -1,0 +1,33 @@
+FormKey: 000924:Gunslinger.esp
+EditorID: MGEFGhoulErupt
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_GhoulCorpseEruptScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: CorpseBlast
+      Object: 000874:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: LastDetonateStamp
+      Object: 000943:Gunslinger.esp
+Name:
+  TargetLanguage: English
+  Value: Ghoul Corpse Eruption
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

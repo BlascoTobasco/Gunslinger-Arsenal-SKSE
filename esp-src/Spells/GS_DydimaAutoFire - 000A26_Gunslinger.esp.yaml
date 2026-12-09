@@ -1,0 +1,17 @@
+FormKey: 000A26:Gunslinger.esp
+EditorID: GS_DydimaAutoFire
+Name:
+  TargetLanguage: English
+  Value: Dydima Autoloader
+MenuDisplayObject: 0435A5:Skyrim.esm
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Clockwork feed fitted to Dydima.
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+Effects:
+- BaseEffect: 000A27:Gunslinger.esp
+  Data: {}

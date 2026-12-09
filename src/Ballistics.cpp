@@ -399,6 +399,7 @@ namespace Gunslinger
 		struct DeferredShotWork
 		{
 			RE::BGSProjectile*             bproj{ nullptr };
+			RE::BGSProjectile*             bprojExtra{ nullptr };
 			bool                           isArrow{ false };
 			RE::TESAmmo*                   ammo{ nullptr };
 			RE::TESObjectWEAP*             weap{ nullptr };
@@ -445,20 +446,21 @@ namespace Gunslinger
 						DirToSkyrimAngles(a_dir, ax, az);
 						RE::Projectile::ProjectileRot angles{ std::clamp(ax, -1.55f, 1.55f), az };
 
+						RE::BGSProjectile* useBproj = (a_isPellet && w.bprojExtra) ? w.bprojExtra : w.bproj;
 						RE::Projectile::LaunchData ld;
 						if (w.isArrow && w.ammo && w.weap) {
 							ld = RE::Projectile::LaunchData(pl, w.origin, angles, w.ammo, w.weap);
 							ld.enchantItem = w.ench;
 							ld.poison = w.poison;
 						} else if (w.spell) {
-							ld = RE::Projectile::LaunchData(w.bproj, pl, w.origin, angles);
+							ld = RE::Projectile::LaunchData(useBproj, pl, w.origin, angles);
 							ld.spell = w.spell;
 							ld.castingSource = w.castSrc;
 							ld.area = w.area;
 						} else {
-							ld = RE::Projectile::LaunchData(w.bproj, pl, w.origin, angles);
+							ld = RE::Projectile::LaunchData(useBproj, pl, w.origin, angles);
 						}
-						ld.projectileBase = w.bproj;
+						ld.projectileBase = useBproj;
 						ld.origin = w.origin;
 						ld.useOrigin = true;
 						ld.autoAim = false;
@@ -488,10 +490,23 @@ namespace Gunslinger
 						}
 					};
 
+					// With crosshair correction OFF, re-derive the spread centre from CURRENT aim at execution
+					// (the captured dir is one task-hop stale). ON mode keeps the captured raycast dir.
+					RE::NiPoint3 centerDir = w.dir;
+					if (!w.crosshairAim) {
+						const float hdNow = pl->GetAimHeading();
+						const float ptNow = pl->GetAimAngle();
+						centerDir = {
+							std::sin(hdNow) * std::cos(ptNow),
+							std::cos(hdNow) * std::cos(ptNow),
+							-std::sin(ptNow)
+						};
+					}
+
 					// Shotgun conical multi-pellet spread (primary barrel)
 					if (w.isShotgun && w.pellets > 1) {
 						for (int i = 1; i < w.pellets; ++i) {
-							spawnDir(SampleConicalDirection(w.dir, w.spreadDeg), true);
+							spawnDir(SampleConicalDirection(centerDir, w.spreadDeg), true);
 						}
 					}
 
@@ -509,7 +524,7 @@ namespace Gunslinger
 						if (extra > 0) {
 							pl->RemoveItem(ammo, extra, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
 							for (int b = 0; b < extra; ++b) {
-								const RE::NiPoint3 barrelDir = SampleConicalDirection(w.dir, 0.4f);
+								const RE::NiPoint3 barrelDir = SampleConicalDirection(centerDir, 0.4f);
 								if (w.isShotgun) {
 									for (int p = 0; p < w.pellets; ++p) {
 										spawnDir(SampleConicalDirection(barrelDir, w.spreadDeg), true);
@@ -685,7 +700,7 @@ namespace Gunslinger
 						logShot = true;
 					}
 				} else {
-					if (g_freeLogCount < 15) {
+					if (g_freeLogCount < 120) {
 						++g_freeLogCount;
 						logShot = true;
 					}
@@ -744,6 +759,12 @@ namespace Gunslinger
 			if (spawnSpread || volleyNeed > 0 || mismatched || doShake) {
 				DeferredShotWork work;
 				work.bproj = a_data.projectileBase;
+				if (isAlchStream) {
+					// Extra globs use no-pool projectile variants: only the primary glob places a hazard.
+					// (Sustained 24 placements/s correlated with heap corruption + hang; see LOGBOOK 2026-12-09.)
+					const int mawMode = V4Weapons::GetAlchemistMode();
+					work.bprojExtra = (mawMode == 1) ? f.projAlchFrostNoPool : ((mawMode == 2) ? f.projAlchPoisonNoPool : f.projAlchFlameNoPool);
+				}
 				work.isArrow = isArrow;
 				work.ammo = a_data.ammoSource;
 				work.weap = weap;
@@ -770,6 +791,12 @@ namespace Gunslinger
 				DispatchDeferredShotWork(std::move(work));
 			}
 
+			if (logShot) {
+				RE::NiPoint3 cpTmp{};
+				if (Ballistics::GetCameraForward(pl, cpTmp, camFwd)) {
+					g_lastCamPos = cpTmp;
+				}
+			}
 			if (logShot) {
 				auto*       pcam = RE::PlayerCamera::GetSingleton();
 				auto*       wcam = RE::Main::WorldRootCamera();
@@ -835,6 +862,16 @@ namespace Gunslinger
 				(void)wPos;
 				(void)wX;
 				(void)rY;
+				{
+					const RE::NiPoint3 relCam = postLaunchPos - g_lastCamPos;
+					const float fwdAlong = relCam.Dot(camFwd);
+					const RE::NiPoint3 latVec = relCam - camFwd * fwdAlong;
+					const float latOff = latVec.Length();
+					const float camPitchDeg = std::asin(std::clamp(camFwd.z, -1.0f, 1.0f)) * (180.0f / std::numbers::pi_v<float>);
+					const bool tdmLockedNow = g_tdmApi && g_tdmApi->GetTargetLockState();
+					logger::info("[Ballistics:aimdiag] fid=0x{:08X} 1P={} crosshairCfg={} tdmLockNow={} postPitch={:.1f} camPitch={:.1f} latOff={:.1f} fwdAlong={:.1f}",
+						spawned->GetFormID(), is1P, cfg.bCrosshairAimCorrection, tdmLockedNow, postLaunchAngX, camPitchDeg, latOff, fwdAlong);
+				}
 			}
 
 			return res;

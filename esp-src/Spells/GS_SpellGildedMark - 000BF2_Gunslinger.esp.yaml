@@ -1,0 +1,16 @@
+FormKey: 000BF2:Gunslinger.esp
+EditorID: GS_SpellGildedMark
+Name:
+  TargetLanguage: English
+  Value: Gilded Mark
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000BF3:Gunslinger.esp
+  Data:
+    Duration: 8

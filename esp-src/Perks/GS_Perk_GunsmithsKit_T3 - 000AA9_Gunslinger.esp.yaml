@@ -1,0 +1,22 @@
+FormKey: 000AA9:Gunslinger.esp
+EditorID: GS_Perk_GunsmithsKit_T3
+Name:
+  TargetLanguage: English
+  Value: Gunsmith's Kit III
+Description:
+  TargetLanguage: English
+  Value: Round Swap gains piercing and explosive rounds.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 60
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AA8:Gunslinger.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True

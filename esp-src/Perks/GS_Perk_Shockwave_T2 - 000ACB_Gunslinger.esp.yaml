@@ -1,0 +1,26 @@
+FormKey: 000ACB:Gunslinger.esp
+EditorID: GS_Perk_Shockwave_T2
+Name:
+  TargetLanguage: English
+  Value: Shockwave II
+Description:
+  TargetLanguage: English
+  Value: The blast reaches 300 units and staggers twice as hard.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 40
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ACA:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ACC:Gunslinger.esp
+NumRanks: 1
+Playable: True

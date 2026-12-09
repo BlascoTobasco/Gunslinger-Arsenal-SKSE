@@ -1,0 +1,30 @@
+FormKey: 000966:Gunslinger.esp
+EditorID: MGEFStilettoShot
+Name:
+  TargetLanguage: English
+  Value: Widow's Retribution
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 000962:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 000A7E:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: A needle-barrel duelling round. Targets already trading blows take a further 40 damage and their weapon-damage resistance is halved for 6 seconds.

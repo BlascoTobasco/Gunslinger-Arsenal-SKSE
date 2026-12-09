@@ -1,0 +1,26 @@
+FormKey: 000ADB:Gunslinger.esp
+EditorID: GS_Perk_Demolitionist_T2
+Name:
+  TargetLanguage: English
+  Value: Crater II
+Description:
+  TargetLanguage: English
+  Value: The crater reaches 300 units.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 40
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ADA:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ADC:Gunslinger.esp
+NumRanks: 1
+Playable: True

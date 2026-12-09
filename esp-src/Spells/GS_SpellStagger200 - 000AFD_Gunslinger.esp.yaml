@@ -1,0 +1,18 @@
+FormKey: 000AFD:Gunslinger.esp
+EditorID: GS_SpellStagger200
+Name:
+  TargetLanguage: English
+  Value: Shockwave
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000AF4:Gunslinger.esp
+  Data:
+    Magnitude: 1
+    Area: 9
+    Duration: 1

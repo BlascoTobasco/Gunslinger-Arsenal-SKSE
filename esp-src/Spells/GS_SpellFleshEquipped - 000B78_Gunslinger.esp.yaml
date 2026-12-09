@@ -1,0 +1,16 @@
+FormKey: 000B78:Gunslinger.esp
+EditorID: GS_SpellFleshEquipped
+Name:
+  TargetLanguage: English
+  Value: Fleshbound
+EquipmentType: 013F44:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- IgnoreResistance
+- NoAbsorbOrReflect
+Type: Ability
+Effects:
+- BaseEffect: 000B79:Gunslinger.esp
+  Data: {}

@@ -1,0 +1,12 @@
+FormKey: 000863:Gunslinger.esp
+EditorID: COBJRifleBullets
+Items:
+- Item:
+    Item: 05ACE5:Skyrim.esm
+    Count: 1
+- Item:
+    Item: 06F993:Skyrim.esm
+    Count: 1
+CreatedObject: 000809:Gunslinger.esp
+WorkbenchKeyword: 088105:Skyrim.esm
+CreatedObjectCount: 12

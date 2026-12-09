@@ -1,0 +1,17 @@
+FormKey: 000BF0:Gunslinger.esp
+EditorID: EnchV4GildedSovereign
+Name:
+  TargetLanguage: English
+  Value: Gilded Sovereign Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 800
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 000BF1:Gunslinger.esp
+  Data:
+    Magnitude: 112

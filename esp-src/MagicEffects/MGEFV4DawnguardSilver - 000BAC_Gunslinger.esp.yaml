@@ -1,0 +1,35 @@
+FormKey: 000BAC:Gunslinger.esp
+EditorID: MGEFV4DawnguardSilver
+Name:
+  TargetLanguage: English
+  Value: Silver-Bore Bane
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- PowerAffectsMagnitude
+HitShader: 01B212:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+Conditions:
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: HasKeywordConditionData
+    Keyword: 013796:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Flags:
+  - OR
+  Data:
+    MutagenObjectType: HasKeywordConditionData
+    Keyword: 0A82BB:Skyrim.esm
+  ComparisonValue: 1
+Description:
+  TargetLanguage: English
+  Value: Silver-lined bores deal <mag> extra damage to Undead and Vampires.

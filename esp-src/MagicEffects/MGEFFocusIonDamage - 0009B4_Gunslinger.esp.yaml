@@ -1,0 +1,26 @@
+FormKey: 0009B4:Gunslinger.esp
+EditorID: MGEFFocusIonDamage
+Name:
+  TargetLanguage: English
+  Value: Ionised Discharge
+MenuDisplayObject: 09DB72:Skyrim.esm
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1
+MagicSkill: Destruction
+HitShader: 0647B9:Skyrim.esm
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Touch
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

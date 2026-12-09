@@ -1,0 +1,7 @@
+FormKey: 000B47:Gunslinger.esp
+EditorID: StatFleshClotBurstShotgunFirstPerson
+Model:
+  File: Weapons\Gunslinger\Flesh\GS_ClotBurstShotgun.nif
+  Data: 0x020000000000000000000000
+MaxAngle: 90
+Unused: 0x000000

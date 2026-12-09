@@ -1,0 +1,15 @@
+FormKey: 0009EB:Gunslinger.esp
+EditorID: AmmoStormShells
+ObjectBounds:
+  First: -10, -10, -7
+  Second: 10, 10, 7
+Name:
+  TargetLanguage: English
+  Value: Storm Shells
+Model:
+  File: Weapons\Gunslinger\Bullets\GS_ShellPouchStorm.nif
+Keywords:
+- 0917E7:Skyrim.esm
+- 000815:Gunslinger.esp
+Projectile: 0009EF:Gunslinger.esp
+Damage: 16

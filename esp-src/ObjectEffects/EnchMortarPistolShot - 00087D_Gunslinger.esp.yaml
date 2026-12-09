@@ -1,0 +1,17 @@
+FormKey: 00087D:Gunslinger.esp
+EditorID: EnchMortarPistolShot
+Name:
+  TargetLanguage: English
+  Value: Mortar Pistol Shot
+EnchantmentCost: 1
+Flags:
+- NoAutoCalc
+CastType: FireAndForget
+EnchantmentAmount: 3000
+TargetType: Aimed
+EnchantType: StaffEnchantment
+ChargeTime: 0.1
+Effects:
+- BaseEffect: 00087A:Gunslinger.esp
+  Data:
+    Magnitude: 72

@@ -1,0 +1,54 @@
+FormKey: 0009F5:Gunslinger.esp
+EditorID: WeapGunslingerImperialDragon
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_EquipPassiveScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PassiveSpell
+      Object: 0009F8:Gunslinger.esp
+ObjectBounds:
+  First: -1, -25, -3
+  Second: 6, 45, 13
+Name:
+  TargetLanguage: English
+  Value: Imperial Dragon Rifle
+Model:
+  File: Weapons\Gunslinger\Rifles\ImperialDragon\GS_ImperialDragon.nif
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000805:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Officer's dragon rifle. Steadfast guard of the Legion while drawn.
+FirstPersonModel: 0009F6:Gunslinger.esp
+AttackSound: 000817:Gunslinger.esp
+AttackSound2D: 000817:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 1500
+  Weight: 5
+  Damage: 68
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

@@ -1,0 +1,30 @@
+FormKey: 000936:Gunslinger.esp
+EditorID: MGEFAlixeShot
+Name:
+  TargetLanguage: English
+  Value: Dawn's Harvest
+Keywords:
+- 000AED:Gunslinger.esp
+Flags:
+- Hostile
+- Detrimental
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+Projectile: 000935:Gunslinger.esp
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Sounds:
+- Type: Release
+  Sound: 000A6A:Gunslinger.esp
+Description:
+  TargetLanguage: English
+  Value: Fires a consecrated solar round dealing <mag> damage. Undead and vampires take a further 40 unmitigated damage and are stunned by the blinding light.

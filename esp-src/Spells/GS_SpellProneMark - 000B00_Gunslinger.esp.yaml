@@ -1,0 +1,16 @@
+FormKey: 000B00:Gunslinger.esp
+EditorID: GS_SpellProneMark
+Name:
+  TargetLanguage: English
+  Value: Grounded
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000AF6:Gunslinger.esp
+  Data:
+    Duration: 3

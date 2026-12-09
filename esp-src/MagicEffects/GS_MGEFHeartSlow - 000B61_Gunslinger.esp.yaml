@@ -1,0 +1,19 @@
+FormKey: 000B61:Gunslinger.esp
+EditorID: GS_MGEFHeartSlow
+Name:
+  TargetLanguage: English
+  Value: Heart Slow
+Flags:
+- Hostile
+- Recover
+- Detrimental
+- HideInUI
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: SpeedMult
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

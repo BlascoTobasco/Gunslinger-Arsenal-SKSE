@@ -1,0 +1,36 @@
+FormKey: 000B5C:Gunslinger.esp
+EditorID: GS_MGEFHeartCore
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_HeartCoreEffectScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DetonateExplosion
+      Object: 000B60:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DetonateSpell
+      Object: 000B73:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PulseExplosion
+      Object: 000B5F:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: PulseSpell
+      Object: 000B72:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: SlowSpell
+      Object: 000B62:Gunslinger.esp
+Name:
+  TargetLanguage: English
+  Value: Heart Core
+Flags:
+- HideInUI
+- NoDeathDispel
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+TargetType: Touch
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

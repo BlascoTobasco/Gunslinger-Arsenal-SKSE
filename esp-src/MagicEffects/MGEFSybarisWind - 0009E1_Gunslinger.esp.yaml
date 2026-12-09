@@ -1,0 +1,20 @@
+FormKey: 0009E1:Gunslinger.esp
+EditorID: MGEFSybarisWind
+Name:
+  TargetLanguage: English
+  Value: Sybaris' Wind
+Flags:
+- Recover
+- NoDuration
+- NoArea
+- PowerAffectsMagnitude
+BaseCost: 1
+MagicSkill: Restoration
+Archetype:
+  MutagenObjectType: MagicEffectPeakValueModArchetype
+  ActorValue: StaminaRateMult
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

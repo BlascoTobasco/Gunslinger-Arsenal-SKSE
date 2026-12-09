@@ -1,0 +1,23 @@
+FormKey: 000892:Gunslinger.esp
+EditorID: MGEFRosemaryMist
+Name:
+  TargetLanguage: English
+  Value: Rosemary Mist
+Flags:
+- Hostile
+- Detrimental
+- FXPersist
+- NoRecast
+- PowerAffectsMagnitude
+- NoDeathDispel
+BaseCost: 1.2
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  ActorValue: Health
+CastType: FireAndForget
+TargetType: Aimed
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

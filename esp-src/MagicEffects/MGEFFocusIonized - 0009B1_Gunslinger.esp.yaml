@@ -1,0 +1,22 @@
+FormKey: 0009B1:Gunslinger.esp
+EditorID: MGEFFocusIonized
+Name:
+  TargetLanguage: English
+  Value: Ionised Circuit
+Flags:
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsDuration
+- NoDeathDispel
+BaseCost: 1
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

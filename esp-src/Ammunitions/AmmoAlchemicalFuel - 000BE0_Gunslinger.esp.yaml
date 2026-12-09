@@ -1,0 +1,15 @@
+FormKey: 000BE0:Gunslinger.esp
+EditorID: AmmoAlchemicalFuel
+ObjectBounds:
+  First: -10, -10, -7
+  Second: 10, 10, 7
+Name:
+  TargetLanguage: English
+  Value: Alchemical Fuel Canister
+Model:
+  File: Weapons\Gunslinger\Bullets\GS_GuillotineShellPouch.nif
+Keywords:
+- 0917E7:Skyrim.esm
+- 000C10:Gunslinger.esp
+Projectile: 000BE1:Gunslinger.esp
+Damage: 22

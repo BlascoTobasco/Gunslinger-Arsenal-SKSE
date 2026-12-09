@@ -1,0 +1,44 @@
+FormKey: 000ACD:Gunslinger.esp
+EditorID: GS_Perk_Breach_T1
+Name:
+  TargetLanguage: English
+  Value: Breach 1
+Description:
+  TargetLanguage: English
+  Value: A point-blank blast on a blocking enemy breaks the block and staggers.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 20
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ACA:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ACE:Gunslinger.esp
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: HasPerkConditionData
+        Perk: 000ACE:Gunslinger.esp
+  - RunOnTabIndex: 1
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: IsBlockingConditionData
+      ComparisonValue: 1
+  EntryPoint: ModTargetStagger
+  PerkConditionTabCount: 2
+  Modification: Multiply
+  Value: 2

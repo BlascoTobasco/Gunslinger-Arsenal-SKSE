@@ -1,0 +1,16 @@
+FormKey: 000C38:Gunslinger.esp
+EditorID: GS_SpellSithisVeil
+Name:
+  TargetLanguage: English
+  Value: Shadow Veil
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: Self
+Effects:
+- BaseEffect: 000C37:Gunslinger.esp
+  Data:
+    Duration: 4

@@ -1,0 +1,28 @@
+FormKey: 000B68:Gunslinger.esp
+EditorID: GS_Perk_CarnageCharge
+Name:
+  TargetLanguage: English
+  Value: Carnage
+Description:
+  TargetLanguage: English
+  Value: ''
+NumRanks: 1
+Hidden: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: HasMagicEffectConditionData
+        MagicEffect: 000B66:Gunslinger.esp
+      ComparisonValue: 1
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: GetEquippedConditionData
+        ItemOrList: 000B44:Gunslinger.esp
+      ComparisonValue: 1
+  EntryPoint: ModBashingDamage
+  PerkConditionTabCount: 2
+  Modification: Multiply
+  Value: 1.25

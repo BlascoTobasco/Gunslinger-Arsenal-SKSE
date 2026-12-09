@@ -1,0 +1,22 @@
+FormKey: 0009B2:Gunslinger.esp
+EditorID: MGEFFocusOvercharged
+Name:
+  TargetLanguage: English
+  Value: Overcharged Circuit
+Flags:
+- NoArea
+- FXPersist
+- NoRecast
+- PowerAffectsDuration
+- NoDeathDispel
+BaseCost: 1
+MagicSkill: Destruction
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Script
+CastType: FireAndForget
+SkillUsageMultiplier: 1
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

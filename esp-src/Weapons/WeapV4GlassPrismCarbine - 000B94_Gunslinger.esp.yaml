@@ -1,0 +1,51 @@
+FormKey: 000B94:Gunslinger.esp
+EditorID: WeapV4GlassPrismCarbine
+ObjectBounds:
+  First: -5, -26, -12
+  Second: 8, 46, 14
+Name:
+  TargetLanguage: English
+  Value: Glass Prism Carbine
+Model:
+  File: Weapons\Gunslinger\v4\glass-prism-carbine\GS_glass-prism-carbine.nif
+ObjectEffect: 000BAB:Gunslinger.esp
+EnchantmentAmount: 5000
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000805:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+- 01E71D:Skyrim.esm
+- 0C27BD:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Faceted malachite-and-moonstone precision carbine that charges every round with an arc flash.
+FirstPersonModel: 000B9E:Gunslinger.esp
+AttackSound: 0008A9:Gunslinger.esp
+AttackSound2D: 0008A9:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 1050
+  Weight: 5
+  Damage: 86
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

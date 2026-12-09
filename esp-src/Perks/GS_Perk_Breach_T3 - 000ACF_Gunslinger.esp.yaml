@@ -1,0 +1,35 @@
+FormKey: 000ACF:Gunslinger.esp
+EditorID: GS_Perk_Breach_T3
+Name:
+  TargetLanguage: English
+  Value: Breach III
+Description:
+  TargetLanguage: English
+  Value: Enemies within 300 units flinch as well.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 60
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000ACE:Gunslinger.esp
+  ComparisonValue: 1
+NumRanks: 1
+Playable: True
+Effects:
+- MutagenObjectType: PerkEntryPointModifyValue
+  Conditions:
+  - RunOnTabIndex: 1
+    Conditions:
+    - MutagenObjectType: ConditionFloat
+      Data:
+        MutagenObjectType: IsBlockingConditionData
+      ComparisonValue: 1
+  EntryPoint: ModTargetStagger
+  PerkConditionTabCount: 2
+  Modification: Multiply
+  Value: 4

@@ -1,0 +1,57 @@
+FormKey: 0008B0:Gunslinger.esp
+EditorID: WeapGunslingerDourhallow
+VirtualMachineAdapter:
+  Scripts:
+  - Name: GS_DourhallowAutoScript
+    Properties:
+    - MutagenObjectType: ScriptObjectProperty
+      Name: AutoLoaderAbility
+      Object: 0008B2:Gunslinger.esp
+    - MutagenObjectType: ScriptObjectProperty
+      Name: DrawSpeedPerk
+      Object: 105F19:Skyrim.esm
+ObjectBounds:
+  First: -6, -24, -8
+  Second: 3, 45, 17
+Name:
+  TargetLanguage: English
+  Value: Dourhallow
+Model:
+  File: Weapons\Gunslinger\Rifles\Dourhallow\GS_Dourhallow.nif
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000805:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: Automatic Dourhallow. Hold the trigger and hose the room.
+FirstPersonModel: 0008BB:Gunslinger.esp
+AttackSound: 0008B1:Gunslinger.esp
+AttackSound2D: 0008B1:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 2500
+  Weight: 6
+  Damage: 24
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud

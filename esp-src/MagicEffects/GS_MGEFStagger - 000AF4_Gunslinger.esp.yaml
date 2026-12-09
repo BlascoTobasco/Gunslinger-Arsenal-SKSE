@@ -1,0 +1,18 @@
+FormKey: 000AF4:Gunslinger.esp
+EditorID: GS_MGEFStagger
+Name:
+  TargetLanguage: English
+  Value: Concussion
+Flags:
+- Hostile
+- HideInUI
+- PowerAffectsMagnitude
+Archetype:
+  MutagenObjectType: MagicEffectArchetype
+  Type: Stagger
+CastType: FireAndForget
+TargetType: TargetActor
+DualCastScale: 1
+Description:
+  TargetLanguage: English
+  Value: ''

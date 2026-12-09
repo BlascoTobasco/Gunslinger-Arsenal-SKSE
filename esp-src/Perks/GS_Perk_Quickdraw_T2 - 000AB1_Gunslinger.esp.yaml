@@ -1,0 +1,26 @@
+FormKey: 000AB1:Gunslinger.esp
+EditorID: GS_Perk_Quickdraw_T2
+Name:
+  TargetLanguage: English
+  Value: Quickdraw II
+Description:
+  TargetLanguage: English
+  Value: That first shot also staggers.
+Conditions:
+- MutagenObjectType: ConditionFloat
+  CompareOperator: GreaterThanOrEqualTo
+  Data:
+    MutagenObjectType: GetGlobalValueConditionData
+    Global: 000AE0:Gunslinger.esp
+  ComparisonValue: 40
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AB0:Gunslinger.esp
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: HasPerkConditionData
+    Perk: 000AB2:Gunslinger.esp
+NumRanks: 1
+Playable: True
