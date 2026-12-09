@@ -659,10 +659,6 @@ namespace Gunslinger
 								mult *= (cfg.fPelletDamageTotalMult / static_cast<float>(pellets));
 							}
 						}
-						// Alchemist's Maw fires 3 globs per launch; scale every glob hit by 1/3 so the burst totals one round
-						if (weap == f.weapAlchemistsMaw) {
-							mult *= (1.0f / 3.0f);
-						}
 						// Ammo mismatch penalty
 						if (cfg.bAmmoMismatchPenalty) {
 							if (const auto* curAmmo = pl->GetCurrentAmmo(); curAmmo && !f.IsAmmoValidForWeapon(weap, curAmmo)) {

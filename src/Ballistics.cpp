@@ -822,10 +822,11 @@ namespace Gunslinger
 				pelletScale = cfg.fPelletDamageTotalMult / static_cast<float>(pellets);
 				// pellet-scale registry removed (was write-only, never read)
 			} else if (isAlchStream) {
-				// Alchemist's Maw pressurized liquid stream: 3 tight-cone gravity-arcing globs per 0.10s burst
-				pellets = 3;
-				spreadDeg = 2.4f;
-				pelletScale = 1.0f / 3.0f;
+				// Alchemist's Maw: single gravity-arcing glob per shot since the 2026-12-10
+				// rate cut (was 3 tight-cone globs per 0.10s burst = 30 projectiles/s, which
+				// correlated with the heap-corruption crashes and was grossly overpowered;
+				// interval is now 0.33s, so ~3 projectiles/s and no deferred extra globs).
+				pellets = 1;
 			}
 
 			const int  volleyNeed = ((cfg.bMultiBarrelVolley && isArrow && a_data.ammoSource) ? GetVolleyExtraCount(weap, f) : 0) + v4VolleyExtra;
@@ -836,9 +837,10 @@ namespace Gunslinger
 				DeferredShotWork work;
 				work.bproj = a_data.projectileBase;
 				if (isAlchStream) {
-					// Extra globs use no-pool projectile variants. Ground pools were removed
-					// entirely 2026-12-10 (primary explosion no longer places a hazard either);
-					// impact DoT is applied in V4Weapons::OnWeaponHit instead.
+					// Single glob per shot since the 2026-12-10 rate cut, so no-pool extras
+					// are never spawned now; kept for the mismatched-ammo deferred path.
+					// Ground pools were removed entirely earlier the same day; impact DoT
+					// is applied in V4Weapons::OnWeaponHit instead.
 					const int mawMode = V4Weapons::GetAlchemistMode();
 					work.bprojExtra = (mawMode == 1) ? f.projAlchFrostNoPool : ((mawMode == 2) ? f.projAlchPoisonNoPool : f.projAlchFlameNoPool);
 				}

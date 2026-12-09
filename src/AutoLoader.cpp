@@ -189,19 +189,8 @@ namespace Gunslinger
 			RE::ProjectileHandle handle{};
 			RE::Projectile::Launch(&handle, ld);
 
-			if (a_weap == f.weapAlchemistsMaw) {
-				static std::atomic<std::uint32_t> s_mawBursts{ 0 };
-				const std::uint32_t               n = s_mawBursts.fetch_add(1);
-				if ((n % 3) == 0) {
-					a_pl->RemoveItem(ammo, 1, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
-				}
-				if ((n % 2) == 0) {
-					PlaySound(a_weap->attackSound);
-				}
-			} else {
-				a_pl->RemoveItem(ammo, 1, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
-				PlaySound(a_weap->attackSound);
-			}
+			a_pl->RemoveItem(ammo, 1, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
+			PlaySound(a_weap->attackSound);
 			Perks::OnShotFired(a_weap, false);
 			return true;
 		}
