@@ -756,27 +756,30 @@ namespace Gunslinger
 	{
 		// Other plugins can overwrite our vtable slots after DataLoaded (observed
 		// 2026-12-09 evening: MT thunk fired twice at load, then never again all
-		// session, while CH stayed intact). Re-check at a few checkpoints after
-		// load; if a slot was taken, log the owning module and re-assert our
-		// thunk chained to the taker's code (write_vfunc returns their pointer,
-		// which our thunk then calls as func()).
-		static std::atomic<int>  s_calls{ 0 };
-		static std::atomic<bool> s_mt0Fixed{ false };
-		static std::atomic<bool> s_mt1Fixed{ false };
-		static std::atomic<bool> s_chFixed{ false };
-		const int                n = s_calls.fetch_add(1) + 1;
-		if (n != 1 && n != 60 && n != 300 && n != 1800) {
-			return;
-		}
-		auto readSlot = [](std::uintptr_t a_vtableAddr, std::size_t a_slot) {
-			return *reinterpret_cast<std::uintptr_t*>(a_vtableAddr + a_slot * sizeof(std::uintptr_t));
-		};
+		// session, while CH stayed intact; a checkpoint-only guard found the
+		// slots intact at ~30s, so the overwrite - if that is the mechanism -
+		// happens later). Continuous guard: called every PlayerUpdate and at
+		// every Gunslinger launch; three slot reads per call are cheap. On
+		// mismatch, log the owning module (warn-capped) and re-assert our
+		// thunk chained to the taker's code via write_vfunc's returned pointer.
+		static std::atomic<int> s_calls{ 0 };
+		static std::atomic<int> s_mt0Warn{ 0 };
+		static std::atomic<int> s_mt1Warn{ 0 };
+		static std::atomic<int> s_chWarn{ 0 };
+		const int               n = s_calls.fetch_add(1) + 1;
+		auto                    readSlot = [](std::uintptr_t a_vtableAddr, std::size_t a_slot) {
+            return *reinterpret_cast<std::uintptr_t*>(a_vtableAddr + a_slot * sizeof(std::uintptr_t));
+        };
+		bool allIntact = true;
 		{
 			REL::Relocation<std::uintptr_t> vt{ RE::VTABLE_Character[4] };
 			const std::uintptr_t            thunk = reinterpret_cast<std::uintptr_t>(&MagicTargetAddTargetHook<0>::Thunk);
 			const std::uintptr_t            cur = readSlot(vt.address(), 0x01);
-			if (cur != thunk && !s_mt0Fixed.exchange(true)) {
-				logger::warn("[Perks] MT(Character) slot overwritten by 0x{:X} ({}) - re-asserting chained", cur, ModuleNameForAddress(cur));
+			if (cur != thunk) {
+				allIntact = false;
+				if (s_mt0Warn.fetch_add(1) < 5) {
+					logger::warn("[Perks] MT(Character) slot overwritten by 0x{:X} ({}) - re-asserting chained", cur, ModuleNameForAddress(cur));
+				}
 				MagicTargetAddTargetHook<0>::func = vt.write_vfunc(0x01, MagicTargetAddTargetHook<0>::Thunk);
 			}
 		}
@@ -784,8 +787,11 @@ namespace Gunslinger
 			REL::Relocation<std::uintptr_t> vt{ RE::VTABLE_PlayerCharacter[4] };
 			const std::uintptr_t            thunk = reinterpret_cast<std::uintptr_t>(&MagicTargetAddTargetHook<1>::Thunk);
 			const std::uintptr_t            cur = readSlot(vt.address(), 0x01);
-			if (cur != thunk && !s_mt1Fixed.exchange(true)) {
-				logger::warn("[Perks] MT(Player) slot overwritten by 0x{:X} ({}) - re-asserting chained", cur, ModuleNameForAddress(cur));
+			if (cur != thunk) {
+				allIntact = false;
+				if (s_mt1Warn.fetch_add(1) < 5) {
+					logger::warn("[Perks] MT(Player) slot overwritten by 0x{:X} ({}) - re-asserting chained", cur, ModuleNameForAddress(cur));
+				}
 				MagicTargetAddTargetHook<1>::func = vt.write_vfunc(0x01, MagicTargetAddTargetHook<1>::Thunk);
 			}
 		}
@@ -794,10 +800,16 @@ namespace Gunslinger
 			REL::Relocation<std::uintptr_t> vt{ RE::VTABLE_Character[0] };
 			const std::uintptr_t            thunk = reinterpret_cast<std::uintptr_t>(&CharacterHandleHealthDamageHook::Thunk);
 			const std::uintptr_t            cur = readSlot(vt.address(), dmgSlot);
-			if (cur != thunk && !s_chFixed.exchange(true)) {
-				logger::warn("[Perks] CH slot overwritten by 0x{:X} ({}) - re-asserting chained", cur, ModuleNameForAddress(cur));
+			if (cur != thunk) {
+				allIntact = false;
+				if (s_chWarn.fetch_add(1) < 5) {
+					logger::warn("[Perks] CH slot overwritten by 0x{:X} ({}) - re-asserting chained", cur, ModuleNameForAddress(cur));
+				}
 				CharacterHandleHealthDamageHook::func = vt.write_vfunc(dmgSlot, CharacterHandleHealthDamageHook::Thunk);
 			}
+		}
+		if (n == 1800) {
+			logger::info("[Perks] slot guard: hooks intact={} at ~30s (continuous guard active thereafter)", allIntact);
 		}
 	}
 
