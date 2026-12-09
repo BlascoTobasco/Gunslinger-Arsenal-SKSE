@@ -21,7 +21,8 @@ namespace Gunslinger
 		Gatling,
 		Ballista,
 		Missile,
-		Alchemical
+		Alchemical,
+		Flesh
 	};
 
 	struct AutoLoaderConfig
@@ -207,6 +208,8 @@ namespace Gunslinger
 		RE::TESObjectWEAP* weapHushlockPistol{ nullptr };
 		RE::TESObjectWEAP* weapShadowmarkCarbine{ nullptr };
 		RE::TESObjectWEAP* weapSithisBreath{ nullptr };
+		RE::TESObjectWEAP* weapRosemary{ nullptr };
+		RE::TESObjectWEAP* weapMortarHeart{ nullptr };
 
 		// v4.0 projectiles / spells / items
 		RE::BGSProjectile*          projAlchFlame{ nullptr };
@@ -234,6 +237,8 @@ namespace Gunslinger
 		RE::EffectSetting*          efAlchFlame{ nullptr };
 		RE::EffectSetting*          efAlchFrost{ nullptr };
 		RE::EffectSetting*          efAlchPoison{ nullptr };
+		RE::SpellItem*              spRosemarySedate{ nullptr };
+		RE::SpellItem*              spRosemaryFrenzy{ nullptr };
 		RE::TESBoundObject*         itemGold{ nullptr };
 		RE::BGSSoundDescriptorForm* sndGoldfingerCharge{ nullptr };
 

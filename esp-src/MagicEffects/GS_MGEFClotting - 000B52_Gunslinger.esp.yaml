@@ -21,6 +21,7 @@ Flags:
 - Detrimental
 - NoArea
 - HideInUI
+- NoRecast
 Archetype:
   MutagenObjectType: MagicEffectArchetype
   ActorValue: Health

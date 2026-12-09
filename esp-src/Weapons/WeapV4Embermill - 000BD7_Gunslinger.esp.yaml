@@ -12,14 +12,13 @@ EquipmentType: 013F45:Skyrim.esm
 BlockBashImpact: 0193C6:Skyrim.esm
 AlternateBlockMaterial: 0774B6:Skyrim.esm
 Keywords:
-- 000A39:Gunslinger.esp
 - 01E715:Skyrim.esm
 - 0937A4:Skyrim.esm
 - 000805:Gunslinger.esp
 - 000A30:Gunslinger.esp
 Description:
   TargetLanguage: English
-  Value: Clockwork tri-barrel furnace rifle. Spins up from 4 to 8 rps; above 50% heat rounds turn incendiary; 100% heat vents a fiery blast cone.
+  Value: Clockwork tri-barrel furnace rifle. Spins up from 4 to 8 rps; above 50% heat rounds turn incendiary; 100% heat vents a fiery blast.
 FirstPersonModel: 000BDF:Gunslinger.esp
 AttackSound: 000A37:Gunslinger.esp
 AttackSound2D: 000A37:Gunslinger.esp

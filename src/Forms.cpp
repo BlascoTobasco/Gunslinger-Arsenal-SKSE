@@ -193,6 +193,8 @@ namespace Gunslinger
 		weapHushlockPistol = Lookup<RE::TESObjectWEAP>(dh, 0x0C3A);
 		weapShadowmarkCarbine = Lookup<RE::TESObjectWEAP>(dh, 0x0C3B);
 		weapSithisBreath = Lookup<RE::TESObjectWEAP>(dh, 0x0C3C);
+		weapRosemary = Lookup<RE::TESObjectWEAP>(dh, 0x088E);
+		weapMortarHeart = Lookup<RE::TESObjectWEAP>(dh, 0x0B43);
 
 		projAlchFlame = Lookup<RE::BGSProjectile>(dh, 0x0BE1);
 		projAlchFrost = Lookup<RE::BGSProjectile>(dh, 0x0BE2);
@@ -219,6 +221,8 @@ namespace Gunslinger
 		efAlchFlame = Lookup<RE::EffectSetting>(dh, 0x0C11);
 		efAlchFrost = Lookup<RE::EffectSetting>(dh, 0x0C13);
 		efAlchPoison = Lookup<RE::EffectSetting>(dh, 0x0C15);
+		spRosemarySedate = Lookup<RE::SpellItem>(dh, 0x0C57);
+		spRosemaryFrenzy = Lookup<RE::SpellItem>(dh, 0x0C58);
 		itemGold = Lookup<RE::TESBoundObject>(dh, 0x00000F, "Skyrim.esm");
 		sndGoldfingerCharge = Lookup<RE::BGSSoundDescriptorForm>(dh, 0x09D3);
 
@@ -317,6 +321,9 @@ namespace Gunslinger
 		if (kwMortarRifle && a_weap->HasKeyword(kwMortarRifle)) {
 			return AmmoCategory::Mortar;
 		}
+		if (weapMortarHeart && a_weap == weapMortarHeart) {
+			return AmmoCategory::Flesh;  // Mortar Heart: Bone Shards (spec) or Flesh Chunks
+		}
 		if (kwRifle && a_weap->HasKeyword(kwRifle)) {
 			return AmmoCategory::Rifle;
 		}
@@ -361,6 +368,8 @@ namespace Gunslinger
 			return isMissileAmmo;
 		case AmmoCategory::Alchemical:
 			return (a_ammo == ammoAlchemicalFuel);
+		case AmmoCategory::Flesh:
+			return (a_ammo == ammoBoneShard || a_ammo == ammoFleshChunk);
 		default:
 			return true;
 		}

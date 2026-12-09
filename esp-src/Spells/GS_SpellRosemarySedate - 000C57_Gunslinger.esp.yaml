@@ -1,0 +1,17 @@
+FormKey: 000C57:Gunslinger.esp
+EditorID: GS_SpellRosemarySedate
+Name:
+  TargetLanguage: English
+  Value: Rosemary Sedate
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000925:Gunslinger.esp
+  Data:
+    Magnitude: 30
+    Duration: 6

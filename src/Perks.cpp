@@ -240,13 +240,6 @@ namespace Gunslinger
 				return 0.50f;
 			}
 
-			// 40% - Duelist's Opening (also applies slow/drain mark)
-			if (a_fam == GunFamily::Pistol) {
-				if ((f.pkDuelist3 && a_pl->HasPerk(f.pkDuelist3)) || (f.pkDuelist2 && a_pl->HasPerk(f.pkDuelist2)) || (f.pkDuelist1 && a_pl->HasPerk(f.pkDuelist1))) {
-					return 0.40f;  // mark itself applied independently in ApplyControlAndRounds
-				}
-			}
-
 			// 25% - Akimbo 1
 			if (a_fam == GunFamily::Pistol && f.pkAkimbo1 && a_pl->HasPerk(f.pkAkimbo1) && a_akimbo) {
 				return 0.25f;
@@ -326,35 +319,57 @@ namespace Gunslinger
 					}
 				}
 			}
+			// Enumeration helper for the AoE perks below: every hostile to the player within
+			// radius of a centre point (Coup III / Breach III precedent). Spell-Area radii in
+			// feet around the victim understated the claimed 200/300/400u, hence exact units here.
+			auto forEachHostileNear = [&](const RE::NiPoint3& centre, float radius, auto&& fn) {
+				if (auto* plists = RE::ProcessLists::GetSingleton()) {
+					for (auto& ah : plists->highActorHandles) {
+						auto  optr = ah.get();
+						auto* other = optr.get();
+						if (!other || other == a_pl || other->IsDead()) continue;
+						if (!other->IsHostileToActor(a_pl)) continue;
+						if (other->GetPosition().GetDistance(centre) > radius) continue;
+						fn(other);
+					}
+				}
+			};
 			const float shockRange = (f.pkShock2 && a_pl->HasPerk(f.pkShock2)) ? 300.0f : 200.0f;
 			if (a_fam == GunFamily::Shotgun && f.pkShock1 && a_pl->HasPerk(f.pkShock1) && a_dist <= shockRange) {
-				if (f.pkShock3 && a_pl->HasPerk(f.pkShock3) && a_dist <= 150.0f) {
-					Perks::CastOn(f.spStagger300, a_tgt, a_pl);
-					Perks::Knockdown(a_pl, a_fam, a_tgt);
-				} else if (f.pkShock2 && a_pl->HasPerk(f.pkShock2)) {
-					Perks::CastOn(f.spStagger300, a_tgt, a_pl);
-				} else {
-					Perks::CastOn(f.spStagger200, a_tgt, a_pl);
-				}
+				const auto centre = a_tgt->GetPosition();
+				const bool shock3 = f.pkShock3 && a_pl->HasPerk(f.pkShock3);
+				forEachHostileNear(centre, shockRange, [&](RE::Actor* other) {
+					if (shock3 && other->GetPosition().GetDistance(centre) <= 150.0f) {
+						Perks::Knockdown(a_pl, a_fam, other);
+					} else {
+						Perks::CastOn(f.spStaggerSingle, other, a_pl);
+					}
+				});
 			}
 			if (a_fam == GunFamily::Shotgun && f.pkDouble3 && a_pl->HasPerk(f.pkDouble3) && a_shotIndex >= 3) {
 				Perks::Knockdown(a_pl, a_fam, a_tgt);
 			}
 			if (a_fam == GunFamily::Shotgun && f.pkNoWitnesses && a_pl->HasPerk(f.pkNoWitnesses) && a_hpPct < 0.20f) {
-				Perks::CastOn(f.spFear400, a_tgt, a_pl);
+				const auto centre = a_tgt->GetPosition();
+				forEachHostileNear(centre, 400.0f, [&](RE::Actor* other) {
+					Perks::CastOn(f.spFear400, other, a_pl);
+				});
 			}
 			if (a_fam == GunFamily::Rifle && f.pkCold3 && a_pl->HasPerk(f.pkCold3) && !a_detected) {
 				Perks::CastOn(f.spStaggerSingle, a_tgt, a_pl);
 			}
 			if (a_fam == GunFamily::Heavy && a_heavyStacks >= 10 && f.pkCrater1 && a_pl->HasPerk(f.pkCrater1)) {
-				if (f.pkCrater3 && a_pl->HasPerk(f.pkCrater3) && a_dist <= 150.0f) {
-					Perks::Knockdown(a_pl, a_fam, a_tgt);
-					Perks::CastOn(f.spStagger300, a_tgt, a_pl);
-				} else if (f.pkCrater2 && a_pl->HasPerk(f.pkCrater2)) {
-					Perks::CastOn(f.spStagger300, a_tgt, a_pl);
-				} else {
-					Perks::CastOn(f.spStagger200, a_tgt, a_pl);
-				}
+				const auto centre = a_tgt->GetPosition();
+				const bool crater3 = f.pkCrater3 && a_pl->HasPerk(f.pkCrater3);
+				const bool crater2 = f.pkCrater2 && a_pl->HasPerk(f.pkCrater2);
+				const float craterRange = (crater3 || crater2) ? 300.0f : 200.0f;
+				forEachHostileNear(centre, craterRange, [&](RE::Actor* other) {
+					if (crater3 && other->GetPosition().GetDistance(centre) <= 150.0f) {
+						Perks::Knockdown(a_pl, a_fam, other);
+					} else {
+						Perks::CastOn(f.spStaggerSingle, other, a_pl);
+					}
+				});
 			}
 			if (a_fam == GunFamily::Heavy && f.pkOverpressure && a_pl->HasPerk(f.pkOverpressure)) {
 				const auto cap = StackCap(a_pl);

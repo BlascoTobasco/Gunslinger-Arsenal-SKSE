@@ -1,0 +1,17 @@
+FormKey: 000C58:Gunslinger.esp
+EditorID: GS_SpellRosemaryFrenzy
+Name:
+  TargetLanguage: English
+  Value: Rosemary Frenzy
+Description:
+  TargetLanguage: English
+  Value: ''
+Flags:
+- ManualCostCalc
+CastType: FireAndForget
+TargetType: TargetActor
+Effects:
+- BaseEffect: 000926:Gunslinger.esp
+  Data:
+    Magnitude: 25
+    Duration: 6

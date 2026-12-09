@@ -19,11 +19,4 @@ Effects:
   Data:
     Magnitude: 14
     Duration: 4
-- BaseEffect: 000925:Gunslinger.esp
-  Data:
-    Magnitude: 30
-    Duration: 6
-- BaseEffect: 000926:Gunslinger.esp
-  Data:
-    Magnitude: 25
-    Duration: 6
+

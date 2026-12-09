@@ -28,8 +28,9 @@ namespace Gunslinger
 			std::chrono::steady_clock::time_point tonalLastRelease{};
 
 			// 4. Trinity Breaker: 1 -> 2 -> 3 simultaneous 3-hammer volley
-			int  trinityShotCount{ 0 };
-			bool trinityVolleyActive{ false };
+			int                                   trinityShotCount{ 0 };
+			int                                   trinityVolleyPending{ 0 };
+			std::chrono::steady_clock::time_point trinityVolleyTime{};
 
 			// 5. Chainbound: pellet hit counter per victim within 0.20s
 			struct PelletBurst
@@ -136,7 +137,8 @@ namespace Gunslinger
 		g_v4.tonalLastTier = 1;
 		g_v4.tonalLastRelease = {};
 		g_v4.trinityShotCount = 0;
-		g_v4.trinityVolleyActive = false;
+		g_v4.trinityVolleyPending = 0;
+		g_v4.trinityVolleyTime = {};
 		g_v4.chainBursts.clear();
 		g_v4.chainShackledUntil.clear();
 		g_v4.silverStacks.clear();
@@ -399,7 +401,12 @@ namespace Gunslinger
 				std::scoped_lock lk(g_v4.mutex);
 				g_v4.trinityShotCount = (g_v4.trinityShotCount + 1) % 3;
 				fireVolley = (g_v4.trinityShotCount == 0);
-				g_v4.trinityVolleyActive = fireVolley;
+				if (fireVolley) {
+					// Damage hooks cannot see which projectile hit, so attribute by pending
+					// count: the next 3 hits (within the flight window) are the volley hammers.
+					g_v4.trinityVolleyPending = 3;
+					g_v4.trinityVolleyTime = std::chrono::steady_clock::now();
+				}
 			}
 			return fireVolley ? 2 : 0;
 		}
@@ -569,7 +576,14 @@ namespace Gunslinger
 			bool volley = false;
 			{
 				std::scoped_lock lk(g_v4.mutex);
-				volley = g_v4.trinityVolleyActive;
+				if (g_v4.trinityVolleyPending > 0) {
+					if (ElapsedSec(g_v4.trinityVolleyTime, now) <= 2.0f) {
+						g_v4.trinityVolleyPending -= 1;
+						volley = true;
+					} else {
+						g_v4.trinityVolleyPending = 0;  // volley hammers never landed; drop attribution
+					}
+				}
 			}
 			if (volley && f.spTrinitySunder) {
 				if (auto* tasks = SKSE::GetTaskInterface()) {
@@ -755,6 +769,18 @@ namespace Gunslinger
 					});
 				}
 			}
+		}
+
+		// 11. Rosemary: undetected hit -> Sedate (calm); detected/open-combat hit -> Frenzy.
+		// Decision moved from ENCH-entry IsInCombat conditions (race-prone at hit instant)
+		// to the proven pre-hit detection cache used by the stealth branches above.
+		if (a_weap == f.weapRosemary) {
+			const bool undetectedNow = Perks::PlayerUndetectedBy(a_victim);
+			auto*      moodSpell = undetectedNow ? f.spRosemarySedate : f.spRosemaryFrenzy;
+			if (moodSpell) {
+				Perks::CastOnDeferred(moodSpell, a_victim, a_player);
+			}
+			return;
 		}
 	}
 }

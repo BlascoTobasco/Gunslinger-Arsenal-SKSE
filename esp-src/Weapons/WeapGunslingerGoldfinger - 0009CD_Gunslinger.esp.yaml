@@ -19,7 +19,7 @@ Keywords:
 - 0937A4:Skyrim.esm
 Description:
   TargetLanguage: English
-  Value: Artificer's experimental railgun. Hold to charge, release a piercing thunderbolt. Farther targets suffer worse.
+  Value: Artificer's experimental railgun. Must be held to charge, then released to fire its thunderbolt.
 FirstPersonModel: 0009C1:Gunslinger.esp
 AttackFailSound: 03C730:Skyrim.esm
 EquipSound: 03DE2C:Skyrim.esm
