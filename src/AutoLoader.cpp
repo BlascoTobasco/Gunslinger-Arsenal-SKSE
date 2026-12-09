@@ -289,11 +289,13 @@ namespace Gunslinger
 					return;
 				}
 				Trigger::Update(pl);
+				Perks::EnsureMTSlot();
 				Perks::UpdateDetectionCache();
 				V4Weapons::Update(pl, a_delta);
 				// Grant retry: PostLoadGame AddSpell can silently miss timing on some loads;
 				// retry a few player updates and log the outcome exactly once per success.
 				if (g_feed.grantRetries < 5) {
+					AutoLoader::RegisterPlayerSink();  // PostLoadGame registration can attach to a discarded graph; re-assert while retrying grants
 					++g_feed.grantRetries;
 					if (f.powerRoundSwap && !pl->HasSpell(f.powerRoundSwap)) {
 						pl->AddSpell(f.powerRoundSwap);

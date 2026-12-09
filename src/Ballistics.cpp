@@ -377,63 +377,7 @@ namespace Gunslinger
 			static inline REL::Relocation<decltype(Thunk)> func;
 		};
 
-		// Thread-affinity probe only (passthrough, no behaviour change): logs which
-		// thread runs ProcessImpacts and what it is about to hit. Slot 0xAC SE/AE, 0xAD VR
-		// (CommonLibVR RE/ArrowProjectile.h). Foundation test for a possible Future
-		// ProcessImpacts-side Family B damage hook - do not scale damage here yet.
-		struct ArrowProcessImpactsHook
-		{
-			static bool Thunk(RE::Projectile* a_this)
-			{
-				static std::atomic<int> s_probe{ 0 };
-				if (s_probe.fetch_add(1) < 25) {
-					auto&        rt = a_this->GetProjectileRuntimeData();
-					std::string  hitName = "none";
-					RE::FormID   hitId = 0;
-					if (!rt.impacts.empty()) {  // BSSimpleList::front() is assert-only on empty lists (null deref in Release)
-						if (auto* imp = rt.impacts.front()) {
-							if (auto ref = imp->collidee.get()) {
-								hitId = ref->GetFormID();
-								if (const char* n = ref->GetName(); n && n[0]) {
-									hitName = n;
-								}
-							}
-						}
-					}
-					logger::info("[Probe] Arrow ProcessImpacts tid={} fid=0x{:08X} shooterPlayer={} impacts={} weapDmg={:.1f} hit='{}'(0x{:08X})",
-						GetCurrentThreadId(), a_this->GetFormID(), rt.shooter.native_handle() == 0x100000, rt.impacts.size(), rt.weaponDamage, hitName, hitId);
-				}
-				return func(a_this);
-			}
-			static inline REL::Relocation<decltype(Thunk)> func;
-		};
-
-		struct MissileProcessImpactsHook
-		{
-			static bool Thunk(RE::Projectile* a_this)
-			{
-				static std::atomic<int> s_probe{ 0 };
-				if (s_probe.fetch_add(1) < 25) {
-					auto&        rt = a_this->GetProjectileRuntimeData();
-					std::string  hitName = "none";
-					RE::FormID   hitId = 0;
-					if (!rt.impacts.empty()) {  // BSSimpleList::front() is assert-only on empty lists (null deref in Release)
-						if (auto* imp = rt.impacts.front()) {
-							if (auto ref = imp->collidee.get()) {
-								hitId = ref->GetFormID();
-								if (const char* n = ref->GetName(); n && n[0]) {
-									hitName = n;
-								}
-							}
-						}
-					}
-					logger::info("[Probe] Missile ProcessImpacts tid={} fid=0x{:08X} shooterPlayer={} impacts={} weapDmg={:.1f} hit='{}'(0x{:08X})",
-						GetCurrentThreadId(), a_this->GetFormID(), rt.shooter.native_handle() == 0x100000, rt.impacts.size(), rt.weaponDamage, hitName, hitId);
-				}
-				return func(a_this);
-			}
-			static inline REL::Relocation<decltype(Thunk)> func;
-		};
+		// (ProcessImpacts probe structs removed 2026-12-09; see Install note.)
 
 		RE::NiPoint3 ResolveMuzzleOrigin(RE::PlayerCharacter* a_pl, RE::TESObjectWEAP* a_weap,
 			const RE::Projectile::LaunchData& a_data, bool a_isArrow)
@@ -1005,10 +949,8 @@ namespace Gunslinger
 		REL::Relocation<std::uintptr_t> missileVT{ RE::VTABLE_MissileProjectile[0] };
 		MissileUpdateImplHook::func = missileVT.write_vfunc(updateImplSlot, MissileUpdateImplHook::Thunk);
 
-		const std::size_t               impactsSlot = REL::Module::IsVR() ? 0xAD : 0xAC;
-		ArrowProcessImpactsHook::func = arrowVT.write_vfunc(impactsSlot, ArrowProcessImpactsHook::Thunk);
-		MissileProcessImpactsHook::func = missileVT.write_vfunc(impactsSlot, MissileProcessImpactsHook::Thunk);
-		logger::info("Installed ProcessImpacts thread probes (slot 0x{:X}).", impactsSlot);
+		// ProcessImpacts probes removed 2026-12-09: thread data captured (job-thread
+		// pool, called every tick per projectile); passthrough risk not worth keeping.
 
 		if (auto* holder = RE::ScriptEventSourceHolder::GetSingleton()) {
 			holder->AddEventSink(EquipEventSink::GetSingleton());

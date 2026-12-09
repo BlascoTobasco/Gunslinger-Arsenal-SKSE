@@ -9,6 +9,7 @@ namespace Gunslinger
 	public:
 		static void Install();
 		static void ResetState();
+		static void EnsureMTSlot();
 
 		// Called by AutoLoader animation event sink
 		static void OnPlayerMoved();

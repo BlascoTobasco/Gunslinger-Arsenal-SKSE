@@ -570,8 +570,13 @@ namespace Gunslinger
 				const auto& cfg = Settings::Get();
 				const auto& f = Forms::Get();
 				auto*       pl = RE::PlayerCharacter::GetSingleton();
+				bool        flipDamageSign = false;  // vanilla damage arrives negative; scaling below works positive, flipped back before func()
 
-				if (cfg.bEnablePerkEngine && f.loaded && pl && a_this && a_this != pl && a_attacker == pl && a_damage > 0.0f) {
+				if (cfg.bEnablePerkEngine && f.loaded && pl && a_this && a_this != pl && a_attacker == pl && a_damage != 0.0f) {
+					flipDamageSign = a_damage < 0.0f;
+					if (flipDamageSign) {
+						a_damage = -a_damage;
+					}
 					auto* eq = pl->GetEquippedObject(false);
 					auto* weap = eq ? eq->As<RE::TESObjectWEAP>() : nullptr;
 					if (weap && weap->IsCrossbow() && f.IsGunslingerGun(weap)) {
@@ -665,6 +670,9 @@ namespace Gunslinger
 						}
 					}
 				}
+				if (flipDamageSign) {
+					a_damage = -a_damage;
+				}
 				func(a_this, a_attacker, a_damage);
 			}
 
@@ -714,6 +722,83 @@ namespace Gunslinger
 
 			static inline REL::Relocation<decltype(Thunk)> func;
 		};
+	}
+
+	static const char* ModuleNameForAddress(std::uintptr_t a_addr)
+	{
+		static constexpr const char* kCandidates[] = {
+			"ScrambledBugs.dll", "TrueHUD.dll", "Precision.dll", "spellcastingreworked.dll",
+			"NPCSenses.dll", "po3_SpellPerkItemDistributor.dll", "SpellHotbar2.dll",
+			"EM03SpellCrafting.dll", "DynamicPersistentForms.dll", "NPCSpellVariance.dll",
+			"TrueDirectionalMovement.dll", "Gunslinger.dll",
+		};
+		for (const char* name : kCandidates) {
+			const auto base = reinterpret_cast<std::uintptr_t>(GetModuleHandleA(name));
+			if (!base) {
+				continue;
+			}
+			const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
+			if (dos->e_magic != IMAGE_DOS_SIGNATURE) {
+				continue;
+			}
+			const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS*>(base + dos->e_lfanew);
+			if (nt->Signature != IMAGE_NT_SIGNATURE) {
+				continue;
+			}
+			if (a_addr >= base && a_addr < base + nt->OptionalHeader.SizeOfImage) {
+				return name;
+			}
+		}
+		return "unknown-module";
+	}
+
+	void Perks::EnsureMTSlot()
+	{
+		// Other plugins can overwrite our vtable slots after DataLoaded (observed
+		// 2026-12-09 evening: MT thunk fired twice at load, then never again all
+		// session, while CH stayed intact). Re-check at a few checkpoints after
+		// load; if a slot was taken, log the owning module and re-assert our
+		// thunk chained to the taker's code (write_vfunc returns their pointer,
+		// which our thunk then calls as func()).
+		static std::atomic<int>  s_calls{ 0 };
+		static std::atomic<bool> s_mt0Fixed{ false };
+		static std::atomic<bool> s_mt1Fixed{ false };
+		static std::atomic<bool> s_chFixed{ false };
+		const int                n = s_calls.fetch_add(1) + 1;
+		if (n != 1 && n != 60 && n != 300 && n != 1800) {
+			return;
+		}
+		auto readSlot = [](std::uintptr_t a_vtableAddr, std::size_t a_slot) {
+			return *reinterpret_cast<std::uintptr_t*>(a_vtableAddr + a_slot * sizeof(std::uintptr_t));
+		};
+		{
+			REL::Relocation<std::uintptr_t> vt{ RE::VTABLE_Character[4] };
+			const std::uintptr_t            thunk = reinterpret_cast<std::uintptr_t>(&MagicTargetAddTargetHook<0>::Thunk);
+			const std::uintptr_t            cur = readSlot(vt.address(), 0x01);
+			if (cur != thunk && !s_mt0Fixed.exchange(true)) {
+				logger::warn("[Perks] MT(Character) slot overwritten by 0x{:X} ({}) - re-asserting chained", cur, ModuleNameForAddress(cur));
+				MagicTargetAddTargetHook<0>::func = vt.write_vfunc(0x01, MagicTargetAddTargetHook<0>::Thunk);
+			}
+		}
+		{
+			REL::Relocation<std::uintptr_t> vt{ RE::VTABLE_PlayerCharacter[4] };
+			const std::uintptr_t            thunk = reinterpret_cast<std::uintptr_t>(&MagicTargetAddTargetHook<1>::Thunk);
+			const std::uintptr_t            cur = readSlot(vt.address(), 0x01);
+			if (cur != thunk && !s_mt1Fixed.exchange(true)) {
+				logger::warn("[Perks] MT(Player) slot overwritten by 0x{:X} ({}) - re-asserting chained", cur, ModuleNameForAddress(cur));
+				MagicTargetAddTargetHook<1>::func = vt.write_vfunc(0x01, MagicTargetAddTargetHook<1>::Thunk);
+			}
+		}
+		{
+			const std::size_t               dmgSlot = REL::Module::IsVR() ? 0x106 : 0x104;
+			REL::Relocation<std::uintptr_t> vt{ RE::VTABLE_Character[0] };
+			const std::uintptr_t            thunk = reinterpret_cast<std::uintptr_t>(&CharacterHandleHealthDamageHook::Thunk);
+			const std::uintptr_t            cur = readSlot(vt.address(), dmgSlot);
+			if (cur != thunk && !s_chFixed.exchange(true)) {
+				logger::warn("[Perks] CH slot overwritten by 0x{:X} ({}) - re-asserting chained", cur, ModuleNameForAddress(cur));
+				CharacterHandleHealthDamageHook::func = vt.write_vfunc(dmgSlot, CharacterHandleHealthDamageHook::Thunk);
+			}
+		}
 	}
 
 	void Perks::Install()
