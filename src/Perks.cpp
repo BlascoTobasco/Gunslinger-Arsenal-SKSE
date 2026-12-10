@@ -819,15 +819,20 @@ namespace Gunslinger
 		// 2026-12-09 evening: MT thunk fired twice at load, then never again all
 		// session, while CH stayed intact; a checkpoint-only guard found the
 		// slots intact at ~30s, so the overwrite - if that is the mechanism -
-		// happens later). Continuous guard: called every PlayerUpdate and at
-		// every Gunslinger launch; three slot reads per call are cheap. On
-		// mismatch, log the owning module (warn-capped) and re-assert our
-		// thunk chained to the taker's code via write_vfunc's returned pointer.
+		// happens later). Checkpoint guard (user decision 2026-12-10, reverting
+		// the 237caf0 continuous polling): slot reads only at calls 1/60/300/1800
+		// (~30s mark; calls arrive every PlayerUpdate + GS launch). On mismatch,
+		// log the owning module (warn-capped) and re-assert our thunk chained to
+		// the taker's code via write_vfunc's returned pointer. Checkpoints give
+		// enough signal to name a conflicting plugin without per-frame polling.
 		static std::atomic<int> s_calls{ 0 };
 		static std::atomic<int> s_mt0Warn{ 0 };
 		static std::atomic<int> s_mt1Warn{ 0 };
 		static std::atomic<int> s_chWarn{ 0 };
 		const int               n = s_calls.fetch_add(1) + 1;
+		if (n != 1 && n != 60 && n != 300 && n != 1800) {
+			return;
+		}
 		auto                    readSlot = [](std::uintptr_t a_vtableAddr, std::size_t a_slot) {
             return *reinterpret_cast<std::uintptr_t*>(a_vtableAddr + a_slot * sizeof(std::uintptr_t));
         };
@@ -870,7 +875,7 @@ namespace Gunslinger
 			}
 		}
 		if (n == 1800) {
-			logger::info("[Perks] slot guard: hooks intact={} at ~30s (continuous guard active thereafter)", allIntact);
+			logger::info("[Perks] slot guard: hooks intact={} at ~30s checkpoint (checkpoint guard active thereafter)", allIntact);
 		}
 	}
 
