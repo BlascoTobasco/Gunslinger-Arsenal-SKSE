@@ -122,25 +122,60 @@ namespace Gunslinger
 				// with amPlay=true every shot). Player's own weapon sounds are
 				// played by the engine as 2D: attackSound2D + flags 18,
 				// positioned, via sound handle. Callers pass flags 18/16.
-				RE::BSSoundHandle handle{};
-				const bool        got = am->GetSoundHandle(handle, a_sound, a_flags);
-				bool              played = false;
-				bool              valid = false;
-				std::uint32_t     soundID = RE::BSSoundHandle::kInvalidID;
-				std::uint64_t     dur = 0;
+				// 2026-12-10 addendum 44: every shot logged dur=0 with played=true, i.e. a
+				// voice with NO audio data. Suspect: we passed the FORM's embedded
+				// BSISoundDescriptor sub-object (form+0x20); the engine/Papyrus path hands
+				// the audio manager the real BGSStandardSoundDef (form->soundDescriptor).
+				// Variants are cycled until one yields dur>0 (then locked in); each is logged.
+				//   0 = form sub-object (old, known silent)
+				//   1 = soundDescriptor, flags 0x1A, positioned + follows player node
+				//   2 = soundDescriptor, caller flags, positioned
+				//   3 = soundDescriptor, flags 0x1A, no position (engine default)
+				static std::atomic<int> s_locked{ -1 };
+				static std::atomic<int> s_cycle{ 0 };
+				static std::atomic<int> s_playLog{ 0 };
+				int variant = s_locked.load();
+				if (variant < 0) {
+					variant = s_cycle.fetch_add(1) % 4;
+				}
+				RE::BSISoundDescriptor* desc = a_sound->soundDescriptor ?
+				                                   static_cast<RE::BSISoundDescriptor*>(a_sound->soundDescriptor) :
+				                                   static_cast<RE::BSISoundDescriptor*>(a_sound);
+				if (variant == 0) {
+					desc = a_sound;
+				}
+				const std::uint32_t flags = (variant == 2) ? a_flags : 0x1A;
+				RE::BSSoundHandle   handle{};
+				const bool          got = am->GetSoundHandle(handle, desc, flags);
+				bool                played = false;
+				bool                valid = false;
+				std::uint32_t       soundID = RE::BSSoundHandle::kInvalidID;
+				std::uint64_t       dur = 0;
+				bool                playing = false;
 				if (got) {
 					valid = handle.IsValid();
 					soundID = handle.soundID;
-					if (a_pos) {
-						handle.SetPosition(*a_pos);
+					if (variant != 3) {
+						if (a_pos) {
+							handle.SetPosition(*a_pos);
+						}
+						if (variant == 1) {
+							if (auto* pl = RE::PlayerCharacter::GetSingleton(); pl && pl->Get3D()) {
+								handle.SetObjectToFollow(pl->Get3D());
+							}
+						}
 					}
 					played = handle.Play();
 					dur = handle.GetDuration();
+					playing = handle.IsPlaying();
+					if (s_locked.load() < 0 && variant > 0 && dur > 0) {
+						s_locked.store(variant);
+						logger::info("[AutoLoader:diag] PlaySound LOCKED variant {} (dur>0)", variant);
+					}
 				}
-				static std::atomic<int> s_playLog{ 0 };
-				if (s_playLog.fetch_add(1) < 60) {
-					logger::info("[AutoLoader:diag] PlaySound form=0x{:08X} flags={} got={} valid={} soundID={} dur={} played={}",
-						a_sound->GetFormID(), a_flags, got, valid, soundID, dur, played);
+				if (s_playLog.fetch_add(1) < 80) {
+					logger::info("[AutoLoader:diag] PlaySound v{} form=0x{:08X} flags=0x{:X} got={} valid={} soundID={} dur={} played={} playing={}",
+						variant, a_sound->GetFormID(), flags, got, valid, soundID, dur, played, playing);
 				}
 			}
 		}
