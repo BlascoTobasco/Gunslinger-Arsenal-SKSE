@@ -2,6 +2,16 @@
 
 Tracks releases and post-release bugfix intake. Newest first.
 
+## v4.1.0 (2026-12-10)
+
+- **New:** Reconifex (coil-caged siege rifle, hold-bash fire-mode switch: automatic repeater / single gold slug x3). Sold by high-level blacksmiths from level 20 (no forge recipe). Auto mode uses the Gatling Gun shot sound.
+- **Retextures:** Karris, Winter's Woe, Reconifex, Rosemary get orientation-compensated albedo (baked top-lighting lifted on undersides) on top of the v4.0 tone curve. Ordan reverted to its v4.0.1 mesh and textures. Rosemary mesh rolled 180 degrees about the bore and re-seated so the hand holds the grip.
+- **Autoloader sound:** one fixed positioned shot-sound path (`[AutoLoader] iSoundVariant`, default 1) instead of cycling variants per shot (alternate shots were silent); feed timer carries frame overshoot so Gatling/Reconifex hold their designed rate.
+- **Skill:** XP `improveMult` 0.07 (about 1,300 shots to level 40, 4,500 to 60, 15,000 to 90). Level global is now a Short so Custom Skills Framework shows the engine "Requires N" line; hand-typed requirement text removed from perk descriptions.
+- **Perks:** AoE perks (No Witnesses, Shockwave, Crater) now fire on killing blows; shotgun post-effects run once per shot instead of once per pellet; Overwatch knockdown no longer lost to higher tiers; Steady Breath III no longer consumes the stand-still window; Kit II gates the shock-round explosion; No Witnesses fear spell no longer spreads from each target.
+- **Effects:** Rosemary Sedate/Frenzy effects delivery matched to their spells; Hushlock/Shadowmark projectiles set to Silent; Silver-Blood description matches the kill-only gold payout.
+- **Distribution:** Explosive Rifle Bullets, Explosive Shotgun Shells and Explosive Canisters added to dungeon loot and blacksmith ammo shelves.
+
 ## Unreleased — SKSE fix rounds after v4.0.1 (2026-12-09, live retest pending)
 
 Deployed ESP `1009` records (SHA-256 prefix `A314BF04EA1F`); `esp-src/` is now tracked in this repo and reconciled to the deployed ESP (live projectile speeds 5400–6500 are intentional — do not rebuild from stale values).
