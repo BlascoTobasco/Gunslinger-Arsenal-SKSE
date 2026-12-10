@@ -283,11 +283,16 @@ namespace Gunslinger
 				}
 				const auto centre = a_tgt->GetPosition();
 				const bool shock3 = f.pkShock3 && a_pl->HasPerk(f.pkShock3);
+				const bool shock2 = f.pkShock2 && a_pl->HasPerk(f.pkShock2);
 				forEachHostileNear(centre, shockRange, [&](RE::Actor* other) {
 					if (shock3 && other->GetPosition().GetDistance(centre) <= 150.0f) {
 						Perks::Knockdown(a_pl, a_fam, other);
 					} else {
 						Perks::CastOn(f.spStaggerSingle, other, a_pl);
+						if (shock2) {
+							// Shockwave II (v4.1): the blast also shoves enemies back (replaces the unimplementable "twice as hard" stagger)
+							PushTargetAway(a_pl, other, PushForceForFamily(a_fam));
+						}
 					}
 				});
 			}
