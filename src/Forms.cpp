@@ -193,6 +193,7 @@ namespace Gunslinger
 		weapHushlockPistol = Lookup<RE::TESObjectWEAP>(dh, 0x0C3A);
 		weapShadowmarkCarbine = Lookup<RE::TESObjectWEAP>(dh, 0x0C3B);
 	weapReconifex = Lookup<RE::TESObjectWEAP>(dh, 0x0C60);
+		weapGatling = Lookup<RE::TESObjectWEAP>(dh, 0x0A34);
 		weapSithisBreath = Lookup<RE::TESObjectWEAP>(dh, 0x0C3C);
 		weapRosemary = Lookup<RE::TESObjectWEAP>(dh, 0x088E);
 		weapMortarHeart = Lookup<RE::TESObjectWEAP>(dh, 0x0B43);

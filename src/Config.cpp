@@ -37,6 +37,7 @@ namespace Gunslinger
 		fPelletDamageTotalMult = std::clamp<float>(static_cast<float>(ini.GetDoubleValue("Shotguns", "fPelletDamageTotalMult", fPelletDamageTotalMult)), 0.5f, 3.0f);
 
 		bEnableNativeAutoLoaders = ini.GetBoolValue("AutoLoader", "bEnableNativeAutoLoaders", bEnableNativeAutoLoaders);
+		iAutoLoaderSoundVariant = std::clamp<int>(static_cast<int>(ini.GetLongValue("AutoLoader", "iSoundVariant", iAutoLoaderSoundVariant)), 0, 3);
 		bEnablePerkEngine = ini.GetBoolValue("Perks", "bEnablePerkEngine", bEnablePerkEngine);
 
 		bOneClickFirePistols = ini.GetBoolValue("Controls", "bOneClickFirePistols", bOneClickFirePistols);

@@ -211,6 +211,7 @@ namespace Gunslinger
 		RE::TESObjectWEAP* weapRosemary{ nullptr };
 		RE::TESObjectWEAP* weapMortarHeart{ nullptr };
 		RE::TESObjectWEAP* weapReconifex{ nullptr };
+		RE::TESObjectWEAP* weapGatling{ nullptr };  // Reconifex auto mode borrows its shot sound
 
 		// v4.0 projectiles / spells / items
 		RE::BGSProjectile*          projAlchFlame{ nullptr };

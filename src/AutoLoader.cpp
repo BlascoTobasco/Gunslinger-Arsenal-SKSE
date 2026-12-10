@@ -126,17 +126,21 @@ namespace Gunslinger
 				// voice with NO audio data. Suspect: we passed the FORM's embedded
 				// BSISoundDescriptor sub-object (form+0x20); the engine/Papyrus path hands
 				// the audio manager the real BGSStandardSoundDef (form->soundDescriptor).
-				// Variants are cycled until one yields dur>0 (then locked in); each is logged.
+				// 2026-12-10 addendum 47: cycling per shot made only the positioned variants audible (every 2nd
+				// shot -> irregular, not matching fire rate). Variant is now fixed from Gunslinger.ini
+				// [AutoLoader] iSoundVariant (default 1). GetDuration()/IsPlaying() read 0/false right after
+				// Play() for every variant, so they are NOT success signals; the next shot logs 'prev' instead.
 				//   0 = form sub-object (old, known silent)
 				//   1 = soundDescriptor, flags 0x1A, positioned + follows player node
 				//   2 = soundDescriptor, caller flags, positioned
 				//   3 = soundDescriptor, flags 0x1A, no position (engine default)
-				static std::atomic<int> s_locked{ -1 };
-				static std::atomic<int> s_cycle{ 0 };
 				static std::atomic<int> s_playLog{ 0 };
-				int variant = s_locked.load();
-				if (variant < 0) {
-					variant = s_cycle.fetch_add(1) % 4;
+				static RE::BSSoundHandle s_prev{};
+				static int               s_prevVariant = -1;
+				const int                variant = std::clamp(Settings::Get().iAutoLoaderSoundVariant, 0, 3);
+				// Evidence for the NEXT shot's log line: is the previous shot's voice still playing?
+				if (s_prevVariant >= 0 && s_playLog.load() < 60) {
+					logger::info("[AutoLoader:diag] prev v{} still playing={} dur={}", s_prevVariant, s_prev.IsPlaying(), s_prev.GetDuration());
 				}
 				RE::BSISoundDescriptor* desc = a_sound->soundDescriptor ?
 				                                   static_cast<RE::BSISoundDescriptor*>(a_sound->soundDescriptor) :
@@ -148,13 +152,7 @@ namespace Gunslinger
 				RE::BSSoundHandle   handle{};
 				const bool          got = am->GetSoundHandle(handle, desc, flags);
 				bool                played = false;
-				bool                valid = false;
-				std::uint32_t       soundID = RE::BSSoundHandle::kInvalidID;
-				std::uint64_t       dur = 0;
-				bool                playing = false;
 				if (got) {
-					valid = handle.IsValid();
-					soundID = handle.soundID;
 					if (variant != 3) {
 						if (a_pos) {
 							handle.SetPosition(*a_pos);
@@ -166,16 +164,12 @@ namespace Gunslinger
 						}
 					}
 					played = handle.Play();
-					dur = handle.GetDuration();
-					playing = handle.IsPlaying();
-					if (s_locked.load() < 0 && variant > 0 && dur > 0) {
-						s_locked.store(variant);
-						logger::info("[AutoLoader:diag] PlaySound LOCKED variant {} (dur>0)", variant);
-					}
+					s_prev = handle;
+					s_prevVariant = variant;
 				}
-				if (s_playLog.fetch_add(1) < 80) {
-					logger::info("[AutoLoader:diag] PlaySound v{} form=0x{:08X} flags=0x{:X} got={} valid={} soundID={} dur={} played={} playing={}",
-						variant, a_sound->GetFormID(), flags, got, valid, soundID, dur, played, playing);
+				if (s_playLog.fetch_add(1) < 60) {
+					logger::info("[AutoLoader:diag] PlaySound v{} form=0x{:08X} flags=0x{:X} got={} valid={} soundID={} played={}",
+						variant, a_sound->GetFormID(), flags, got, handle.IsValid(), handle.soundID, played);
 				}
 			}
 		}
@@ -290,10 +284,20 @@ namespace Gunslinger
 			a_pl->RemoveItem(ammo, 1, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
 			// Player's own shots: engine uses attackSound2D + flags 18 (2D,
 			// distance-independent); fall back to attackSound + flags 16.
-			if (a_weap->attackSound2D) {
-				PlaySound(a_weap->attackSound2D, &origin, 18);
+			// Reconifex AUTO mode only: use the Gatling Gun's shot sound (user request 2026-12-10).
+			// The single/heavy tap shot goes through the native path and keeps Reconifex's own sound.
+			const RE::TESObjectWEAP* sndSrc = a_weap;
+			{
+				const auto& fs = Forms::Get();
+				if (a_weap == fs.weapReconifex && fs.weapGatling &&
+					(fs.weapGatling->attackSound2D || fs.weapGatling->attackSound)) {
+					sndSrc = fs.weapGatling;
+				}
+			}
+			if (sndSrc->attackSound2D) {
+				PlaySound(sndSrc->attackSound2D, &origin, 18);
 			} else {
-				PlaySound(a_weap->attackSound, &origin, 16);
+				PlaySound(sndSrc->attackSound, &origin, 16);
 			}
 			Perks::OnShotFired(a_weap, false);
 			return true;
@@ -478,7 +482,9 @@ namespace Gunslinger
 										}
 										if (allowFire) {
 											g_feed.roundsLeft -= 1;
-											g_feed.timer = nextInterval;
+											// carry the frame overshoot (timer is <= 0 here) so the average rate equals 1/interval
+											// instead of drifting to the next frame boundary (0.33s read 0.33-0.37s, Gatling 11.8/s)
+											g_feed.timer = std::max(g_feed.timer + nextInterval, 0.5f * nextInterval);
 											g_feed.firedAny = true;
 											fireWeap = autoCfg->weapon;
 										} else {
