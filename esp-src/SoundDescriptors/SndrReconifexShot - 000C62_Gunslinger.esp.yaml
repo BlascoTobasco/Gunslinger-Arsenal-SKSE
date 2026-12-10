@@ -6,7 +6,7 @@ SoundFiles:
 - data\sound\gunslinger\rifles\reconifex\reconifex-mix.wav
 OutputModel: 0FD93D:Skyrim.esm
 LoopAndRumble: {}
-PercentFrequencyVariance: 12
+PercentFrequencyVariance: 8
 Priority: 128
 Variance: 2
-StaticAttenuation: 3.08
+StaticAttenuation: 1.5

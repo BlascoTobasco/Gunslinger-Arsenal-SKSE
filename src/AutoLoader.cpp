@@ -1,4 +1,5 @@
 #include "AutoLoader.h"
+#include "RE/B/BGSStandardSoundDef.h"
 #include "Ballistics.h"
 #include "Config.h"
 #include "Forms.h"
@@ -90,6 +91,30 @@ namespace Gunslinger
 				return;
 			}
 			if (auto* am = RE::BSAudioManager::GetSingleton()) {
+				// TEMP diag (sound hunt 2026-12-10): once per descriptor, dump the
+				// engine-loaded state so Reconifex can be diffed against Gatling.
+				{
+					static RE::BGSSoundDescriptorForm* seen[16]{};
+					static int seenCount = 0;
+					bool known = false;
+					for (int i = 0; i < seenCount; ++i) {
+						known = known || (seen[i] == a_sound);
+					}
+					if (!known && seenCount < 16) {
+						seen[seenCount++] = a_sound;
+						auto* desc = a_sound->soundDescriptor;
+						if (desc) {
+							auto* def = static_cast<RE::BGSStandardSoundDef*>(desc);
+							logger::info("[AutoLoader:diag] desc form=0x{:08X} type=0x{:08X} files={} freqVar={} prio={} dbVar={} staticAtt={} maxDist={:.1f}",
+								a_sound->GetFormID(), desc->GetType(), def->soundFiles.size(),
+								def->soundCharacteristics.frequencyVariance, def->soundCharacteristics.priority,
+								def->soundCharacteristics.dbVariance, def->soundCharacteristics.staticAttenuation,
+								desc->GetMaxAudibleDistance());
+						} else {
+							logger::info("[AutoLoader:diag] desc form=0x{:08X} soundDescriptor=NULL", a_sound->GetFormID());
+						}
+					}
+				}
 				// Sound-handle path (engine 3D playback): am->Play(descriptor) was
 				// inaudible for the new Reconifex descriptor (2026-12-10 diag:
 				// FireAutoRound reached PlaySound with valid ptr, no audio).
