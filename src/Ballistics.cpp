@@ -27,6 +27,7 @@ namespace Gunslinger
 			bool isPrimary{ false };
 			std::uint8_t ticks{ 0 };
 			bool loggedImpact{ false };
+			bool snapFix{ false };  // v5: cancel engine +Y init advance at ticks 1-2 (position only)
 		};
 
 		std::mutex                                        g_trajMutex;
@@ -49,13 +50,13 @@ namespace Gunslinger
 		thread_local bool                                 g_lastPulledOrigin{ false };
 
 		void RecordDesiredTrajectory(RE::FormID a_id, const RE::NiPoint3& a_origin, const RE::NiPoint3& a_aimPoint,
-			float a_angleX, float a_angleZ, bool a_zeroGrav, bool a_tdmLocked, bool a_enforce, bool a_isPrimary)
+			float a_angleX, float a_angleZ, bool a_zeroGrav, bool a_tdmLocked, bool a_enforce, bool a_isPrimary, bool a_snapFix = false)
 		{
 			std::scoped_lock lk(g_trajMutex);
 			if (g_desiredTraj.size() > 1024) {
 				g_desiredTraj.clear();
 			}
-			g_desiredTraj[a_id] = { a_origin, a_aimPoint, a_angleX, a_angleZ, a_zeroGrav, a_tdmLocked, a_enforce, a_isPrimary, 0, false };
+			g_desiredTraj[a_id] = { a_origin, a_aimPoint, a_angleX, a_angleZ, a_zeroGrav, a_tdmLocked, a_enforce, a_isPrimary, 0, false, a_snapFix };
 		}
 
 		void EraseDesiredTrajectory(RE::FormID a_id)
@@ -289,6 +290,32 @@ namespace Gunslinger
 					EnforceVelocity(a_proj, a_outTraj.angleX, a_outTraj.angleZ, a_outTraj.zeroGrav);
 				}
 			}
+			// v5 snap-fix (addendum 24): the engine's unrotated +Y init advance (280u on
+			// GS_BulletTracer-class models) lands BEFORE tick 1 on some launches
+			// (distMoved already 280 at PreUpdate; Dawnguard primary always, Shadowmark
+			// rarely) — position ends up offset a constant 280u world-north of the
+			// intended trajectory while velocity stays correct. Snap POSITION ONLY
+			// back onto the recorded trajectory line at ticks 1-2; velocity untouched.
+			if (a_outTraj.snapFix && !a_outTraj.enforce && (a_outTick == 1 || a_outTick == 2)) {
+				const RE::NiPoint3 trajDir{
+					std::sin(a_outTraj.angleZ) * std::cos(a_outTraj.angleX),
+					std::cos(a_outTraj.angleZ) * std::cos(a_outTraj.angleX),
+					-std::sin(a_outTraj.angleX)
+				};
+				const RE::NiPoint3 expectedPos = a_outTraj.origin + trajDir * (a_outTick == 1 ? 0.0f : preDist);
+				if ((prePos - expectedPos).Length() > 2.0f) {
+					a_proj->data.location = expectedPos;
+					rt.unk0A8.translate = expectedPos;
+					if (a_outTick == 1) {
+						rt.distanceMoved = 0.0f;
+					}
+					if (auto* obj3d = a_proj->Get3D()) {
+						obj3d->local.translate = expectedPos;
+						obj3d->world.translate = expectedPos;
+					}
+					snappedOrigin = true;
+				}
+			}
 			// v3 diagnostic (2026-12-10): tick-1/2 pre-update velocity. Launch-time
 			// postVel reads 0 (velocity initializes in/after first UpdateImpl), and
 			// flight direction is two-state (parallel vs engine-converged) — this log
@@ -470,6 +497,7 @@ namespace Gunslinger
 			int                            volleyNeed{ 0 };
 			bool                           mismatched{ false };
 			bool                           doShake{ false };
+			bool                           isGS{ false };  // v5: gates pellet/volley advance-snap tracking
 		};
 
 		void DispatchDeferredShotWork(DeferredShotWork&& a_work)
@@ -527,6 +555,9 @@ namespace Gunslinger
 							}
 							if (w.crosshairAim) {
 								RecordDesiredTrajectory(extraProj->GetFormID(), w.origin, w.aimPoint, ld.angleX, ld.angleZ, w.zeroGrav, w.tdmLocked, true, false);
+							} else if (w.isGS && w.zeroGrav) {
+								// v5: track deferred pellets/volleys for tick1/2 advance snap.
+								RecordDesiredTrajectory(extraProj->GetFormID(), w.origin, w.origin + a_dir * 1000.0f, ld.angleX, ld.angleZ, w.zeroGrav, w.tdmLocked, false, false, true);
 							}
 							const RE::FormID sid = extraProj->GetFormID();
 							if (a_isPellet) {
@@ -751,11 +782,24 @@ namespace Gunslinger
 			// at the magic node's forward distance (vanilla-style on-ray spawn, straight
 			// flight, residual convergence = pitchGap only). 3P keeps v3 convergence from
 			// the magic node (diagonal-from-gun is vanilla-normal there).
-			if (!cfg.bCrosshairAimCorrection && isGS && isArrow && zeroGrav && weap != f.weapAlchemistsMaw) {
+			//
+			// v5 (2026-12-10, live-test addendum 24): extend convergence to staff Missiles in
+			// 3P only (3P staff velocity initializes pitched/yawed off data.angle — engine
+			// 3P aim init; 1P staff is centred native and stays untouched). Arrow behaviour
+			// unchanged from v4. The shotgun/pellet diagonal at ticks 1-2 was NOT direction:
+			// velocity == convAng, but position carried the engine's unrotated +Y init
+			// advance (+280u world-north, distMoved=280 at tick 1 on Dawnguard/Damascus,
+			// 0.0 on clean Shadowmark shots) — handled by the snapFix in PreUpdateLock.
+			const bool is1PNow = []() {
+				auto* pcamNow = RE::PlayerCamera::GetSingleton();
+				return pcamNow && pcamNow->IsInFirstPerson();
+			}();
+			const bool isStaffSpell = (!isArrow && a_data.spell && weap->IsStaff());
+			if (!cfg.bCrosshairAimCorrection && isGS && zeroGrav && weap != f.weapAlchemistsMaw && (isArrow || (isStaffSpell && !is1PNow))) {
 				RE::NiPoint3 convergeOrigin = origin;
 				bool         projected = false;
 				float        projFwd = -1.0f;
-				if (auto* pcamNow = RE::PlayerCamera::GetSingleton(); pcamNow && pcamNow->IsInFirstPerson()) {
+				if (isArrow && is1PNow) {
 					RE::NiPoint3 camPosTmp{};
 					RE::NiPoint3 camFwdTmp2{};
 					if (Ballistics::GetCameraForward(pl, camPosTmp, camFwdTmp2)) {
@@ -798,15 +842,15 @@ namespace Gunslinger
 					targetAngleX = convX;
 					targetAngleZ = convZ;
 					dir = toTarget;
-					static std::atomic<int> s_v4Log{ 0 };
-					if (s_v4Log.fetch_add(1) < 120) {
+					static std::atomic<int> s_v5Log{ 0 };
+					if (s_v5Log.fetch_add(1) < 120) {
 						float magicDelta = -1.0f;
 						if (auto* procNow = pl->GetActorRuntimeData().currentProcess) {
 							if (auto* mnode = procNow->GetMagicNode(pl->GetBiped2())) {
 								magicDelta = (mnode->world.translate - convergeOrigin).Length();
 							}
 						}
-						logger::info("[Ballistics:v4] weap=0x{:08X} '{}' projected={} projFwd={:.1f} origin=({:.1f},{:.1f},{:.1f}) magicDelta={:.1f} origAng=({:.2f},{:.2f}) convAng=({:.2f},{:.2f}) tgtDist={:.0f}",
+						logger::info("[Ballistics:v5] weap=0x{:08X} '{}' projected={} projFwd={:.1f} origin=({:.1f},{:.1f},{:.1f}) magicDelta={:.1f} origAng=({:.2f},{:.2f}) convAng=({:.2f},{:.2f}) tgtDist={:.0f}",
 							weap->GetFormID(), weap->GetName(), projected, projFwd, convergeOrigin.x, convergeOrigin.y, convergeOrigin.z, magicDelta,
 							origXDeg, origZDeg,
 							convX * (180.0f / std::numbers::pi_v<float>), convZ * (180.0f / std::numbers::pi_v<float>), toTargetDist);
@@ -863,8 +907,11 @@ namespace Gunslinger
 					std::cos(targetAngleZ) * std::cos(targetAngleX),
 					-std::sin(targetAngleX)
 				};
-				if (logShot) {
-					RecordDesiredTrajectory(spawned->GetFormID(), origin, origin + dir * 1000.0f, targetAngleX, targetAngleZ, zeroGrav, false, false, true);
+				// v5: record GS zero-grav primaries unconditionally (snap-fix coverage must
+				// not stop at the 120-shot diagnostic cap); imp-logging stays capped via
+				// isPrimary=logShot (PostUpdateCheck only logs/consumes primaries).
+				if (logShot || (isGS && zeroGrav)) {
+					RecordDesiredTrajectory(spawned->GetFormID(), origin, origin + dir * 1000.0f, targetAngleX, targetAngleZ, zeroGrav, false, false, logShot, isGS && zeroGrav);
 				}
 			}
 
@@ -930,6 +977,7 @@ namespace Gunslinger
 				work.volleyNeed = volleyNeed;
 				work.mismatched = mismatched;
 				work.doShake = doShake;
+				work.isGS = isGS;
 				DispatchDeferredShotWork(std::move(work));
 			}
 
