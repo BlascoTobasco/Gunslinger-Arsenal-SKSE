@@ -115,22 +115,16 @@ namespace Gunslinger
 						}
 					}
 				}
-				// Sound-handle path (engine 3D playback): am->Play(descriptor) was
-				// inaudible for the new Reconifex descriptor (2026-12-10 diag:
-				// FireAutoRound reached PlaySound with valid ptr, no audio).
-				RE::BSSoundHandle handle{};
-				const bool        got = am->GetSoundHandle(handle, a_sound);
-				bool              played = false;
-				if (got) {
-					if (auto* plNow = RE::PlayerCharacter::GetSingleton()) {
-						handle.SetPosition(plNow->GetPosition());
-					}
-					played = handle.Play();
-				}
+				// Back to am->Play(descriptor) (2026-12-10): the sound-handle path
+				// reported played=true yet stayed inaudible even with the
+				// Gatling-mimicked descriptor loaded correctly (diag above).
+				// am->Play is the path proven on Gatling/Heavy Cannon; the
+				// Reconifex descriptor fields/wav now match theirs exactly.
+				const bool played = am->Play(a_sound);
 				static std::atomic<int> s_playLog{ 0 };
 				if (s_playLog.fetch_add(1) < 60) {
-					logger::info("[AutoLoader:diag] PlaySound snd={:p} gotHandle={} played={}",
-						static_cast<void*>(a_sound), got, played);
+					logger::info("[AutoLoader:diag] PlaySound snd={:p} amPlay={}",
+						static_cast<void*>(a_sound), played);
 				}
 			}
 		}
