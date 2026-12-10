@@ -6,7 +6,7 @@ Model:
 Flags:
 - Supersonic
 Type: Arrow
-Speed: 6500
+Speed: 9100
 Range: 20000
 FadeDuration: 0.5
 CollisionRadius: 1

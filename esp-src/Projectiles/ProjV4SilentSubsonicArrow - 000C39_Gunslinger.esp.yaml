@@ -6,7 +6,7 @@ Model:
 Flags:
 - Explosion
 Type: Arrow
-Speed: 5400
+Speed: 7560
 Range: 18000
 TracerChance: 0.35
 Explosion: 000C33:Gunslinger.esp

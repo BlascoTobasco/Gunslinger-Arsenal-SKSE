@@ -6,7 +6,7 @@ Model:
 Flags:
 - Explosion
 Type: Missile
-Speed: 6500
+Speed: 9100
 Range: 22000
 Light: 01CBB3:Skyrim.esm
 Explosion: 000993:Gunslinger.esp

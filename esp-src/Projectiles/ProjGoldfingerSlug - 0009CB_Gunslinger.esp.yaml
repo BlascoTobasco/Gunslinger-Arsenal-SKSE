@@ -7,7 +7,7 @@ Flags:
 - Explosion
 - Supersonic
 Type: Missile
-Speed: 6500
+Speed: 9100
 Range: 60000
 Light: 01CBB3:Skyrim.esm
 Explosion: 0009CA:Gunslinger.esp

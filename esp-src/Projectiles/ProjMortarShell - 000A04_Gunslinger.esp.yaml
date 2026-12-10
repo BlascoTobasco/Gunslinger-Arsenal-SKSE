@@ -6,7 +6,7 @@ Flags:
 - Explosion
 Type: Arrow
 Gravity: 1.5
-Speed: 3200
+Speed: 4480
 Range: 60000
 Light: 01CBB3:Skyrim.esm
 Explosion: 000822:Gunslinger.esp
