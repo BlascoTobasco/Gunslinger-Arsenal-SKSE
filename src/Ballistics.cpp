@@ -289,10 +289,23 @@ namespace Gunslinger
 					EnforceVelocity(a_proj, a_outTraj.angleX, a_outTraj.angleZ, a_outTraj.zeroGrav);
 				}
 			}
-			(void)preVel;
-			(void)preAngX;
-			(void)preAngZ;
-			(void)preDist;
+			// v3 diagnostic (2026-12-10): tick-1/2 pre-update velocity. Launch-time
+			// postVel reads 0 (velocity initializes in/after first UpdateImpl), and
+			// flight direction is two-state (parallel vs engine-converged) — this log
+			// shows where the divergence appears. preAng values are already degrees.
+			if (a_outTick == 1 || a_outTick == 2) {
+				static std::atomic<int> s_velPreLog{ 0 };
+				if (s_velPreLog.fetch_add(1) < 120) {
+					const float spdPre = preVel.Length();
+					float       yawZPre = std::atan2(preVel.x, preVel.y) * (180.0f / std::numbers::pi_v<float>);
+					if (yawZPre < 0.0f) {
+						yawZPre += 360.0f;
+					}
+					const float pitchUpPre = (spdPre > 1.0f) ? std::asin(std::clamp(preVel.z / spdPre, -1.0f, 1.0f)) * (180.0f / std::numbers::pi_v<float>) : 0.0f;
+					logger::info("[Ballistics:velPre] fid=0x{:08X} tick={} velYawZ={:.2f} velPitchUp={:.2f} spd={:.0f} preAng=({:.2f},{:.2f}) distMoved={:.1f} enforce={} tdm={}",
+						a_proj->GetFormID(), static_cast<int>(a_outTick), yawZPre, pitchUpPre, spdPre, preAngX, preAngZ, preDist, a_outTraj.enforce, a_outTraj.tdmLocked);
+				}
+			}
 			(void)snappedOrigin;
 			return true;
 		}
@@ -304,6 +317,25 @@ namespace Gunslinger
 			}
 			auto&      rt = a_proj->GetProjectileRuntimeData();
 			const bool hasImpact = !rt.impacts.empty();
+
+			// v3 diagnostic: post-update velocity at ticks 1-2 (after engine UpdateImpl
+			// has initialized velocity) — compare with [Ballistics:velPre] same fid.
+			if (a_tick == 1 || a_tick == 2) {
+				static std::atomic<int> s_velPostLog{ 0 };
+				if (s_velPostLog.fetch_add(1) < 120) {
+					const RE::NiPoint3& pv = rt.linearVelocity;
+					const float         spdPost = pv.Length();
+					float               yawZPost = std::atan2(pv.x, pv.y) * (180.0f / std::numbers::pi_v<float>);
+					if (yawZPost < 0.0f) {
+						yawZPost += 360.0f;
+					}
+					const float pitchUpPost = (spdPost > 1.0f) ? std::asin(std::clamp(pv.z / spdPost, -1.0f, 1.0f)) * (180.0f / std::numbers::pi_v<float>) : 0.0f;
+					logger::info("[Ballistics:velPost] fid=0x{:08X} tick={} velYawZ={:.2f} velPitchUp={:.2f} spd={:.0f} dataAng=({:.2f},{:.2f}) autoAimFlag={}",
+						a_proj->GetFormID(), static_cast<int>(a_tick), yawZPost, pitchUpPost, spdPost,
+						a_proj->data.angle.x * (180.0f / std::numbers::pi_v<float>), a_proj->data.angle.z * (180.0f / std::numbers::pi_v<float>),
+						rt.flags.any(RE::Projectile::Flags::kAutoAim));
+				}
+			}
 
 			if (hasImpact && a_traj.isPrimary) {
 				bool doLog = false;
@@ -699,6 +731,61 @@ namespace Gunslinger
 			// adjusted pitch only (yaw delta 0.000deg live), v2 explicit ray convergence never
 			// engaged for Arrow (GetFireNode null on our meshes). Vanilla aiming is pose-driven;
 			// OFF mode is pass-through again. Pellet centre fix (captured dir) retained.
+			//
+			// v3 (2026-12-10, DLL audit addendum 20): v2's Arrow failure was a wrong-API bug,
+			// NOT a mesh defect — TESObjectWEAP::GetFireNode searches for a "ProjectileNode"
+			// (absent even in vanilla crossbow meshes/skeletons); the crossbow launch path
+			// uses the RMagicNode (LaunchArrow parity: proc->GetMagicNode for crossbows).
+			// Live Family B flight is two-state: parallel-to-aim vs engine-converged to a
+			// near point (~360u ahead), overshooting at wall range. v3 converges explicitly
+			// from the actual spawn origin (`origin`, already ResolveMuzzleOrigin-resolved:
+			// native prefill / FireAutoRound origin / magic-node fallback) onto the crosshair
+			// surface point, with autoAim=false (deferred-pellet precedent) so the engine does
+			// not re-converge on top. GS Arrow primaries only, zero-gravity projectiles only,
+			// Maw excluded; staff and vanilla weapons stay native. ON mode untouched.
+			if (!cfg.bCrosshairAimCorrection && isGS && isArrow && zeroGrav && weap != f.weapAlchemistsMaw) {
+				const RE::NiPoint3 convergeOrigin = origin;
+				RE::NiPoint3       targetPoint{};
+				RE::NiPoint3       camFwdTmp{};
+				bool               haveTarget = Ballistics::ComputeCrosshairAimPoint(pl, convergeOrigin, targetPoint, &camFwdTmp);
+				if (!haveTarget) {
+					RE::NiPoint3 camPosTmp{};
+					if (Ballistics::GetCameraForward(pl, camPosTmp, camFwdTmp)) {
+						targetPoint = camPosTmp + camFwdTmp * 2000.0f;
+						haveTarget = true;
+					}
+				}
+				RE::NiPoint3 toTarget = targetPoint - convergeOrigin;
+				const float  toTargetDist = toTarget.Length();
+				// Skip point-blank/behind-muzzle targets: keep the native launch untouched there.
+				if (haveTarget && toTargetDist > 20.0f && toTarget.Dot(camFwdTmp) > 0.0f) {
+					toTarget /= toTargetDist;
+					float convX = 0.0f, convZ = 0.0f;
+					DirToSkyrimAngles(toTarget, convX, convZ);
+					a_data.origin = convergeOrigin;
+					a_data.useOrigin = true;
+					a_data.autoAim = false;
+					a_data.deferInitialization = false;
+					a_data.angleX = convX;
+					a_data.angleZ = convZ;
+					targetAngleX = convX;
+					targetAngleZ = convZ;
+					dir = toTarget;
+					static std::atomic<int> s_v3Log{ 0 };
+					if (s_v3Log.fetch_add(1) < 120) {
+						float magicDelta = -1.0f;
+						if (auto* procNow = pl->GetActorRuntimeData().currentProcess) {
+							if (auto* mnode = procNow->GetMagicNode(pl->GetBiped2())) {
+								magicDelta = (mnode->world.translate - convergeOrigin).Length();
+							}
+						}
+						logger::info("[Ballistics:v3] weap=0x{:08X} '{}' origin=({:.1f},{:.1f},{:.1f}) magicDelta={:.1f} origAng=({:.2f},{:.2f}) convAng=({:.2f},{:.2f}) tgtDist={:.0f}",
+							weap->GetFormID(), weap->GetName(), convergeOrigin.x, convergeOrigin.y, convergeOrigin.z, magicDelta,
+							origXDeg, origZDeg,
+							convX * (180.0f / std::numbers::pi_v<float>), convZ * (180.0f / std::numbers::pi_v<float>), toTargetDist);
+					}
+				}
+			}
 			const bool isAlchStream = (weap == f.weapAlchemistsMaw);
 			if (isAlchStream && a_data.power < 0.5f) {
 				a_data.power = 1.0f;
@@ -890,12 +977,14 @@ namespace Gunslinger
 						// bore-aligned travel from aim-angle travel on native launches.
 						float boreYaw = 0.0f, borePitch = 0.0f;
 						bool  haveBore = false;
+						RE::NiPoint3 boreVec{};
 						if (auto* proc = pl2->GetActorRuntimeData().currentProcess) {
 							if (auto* wnode = proc->GetWeaponNode(pl2->GetBiped2())) {
 								const RE::NiPoint3 boreDir = wnode->world.rotate.GetVectorY();
 								if (boreDir.Length() > 0.5f) {
 									boreYaw = std::atan2(-boreDir.x, boreDir.y) * (180.0f / std::numbers::pi_v<float>);
 									borePitch = std::asin(std::clamp(boreDir.z, -1.0f, 1.0f)) * (180.0f / std::numbers::pi_v<float>);
+									boreVec = boreDir;
 									haveBore = true;
 								}
 							}
@@ -903,8 +992,8 @@ namespace Gunslinger
 						const float camPitchDeg = std::asin(std::clamp(camFwd2.z, -1.0f, 1.0f)) * (180.0f / std::numbers::pi_v<float>);
 						const float postPitchUpDeg = -diagPostAngX;  // angle.x is down-positive; camPitch is up-positive
 						const bool tdmLockedNow = g_tdmApi && g_tdmApi->GetTargetLockState();
-						logger::info("[Ballistics:aimdiag] fid=0x{:08X} 1P={} crosshairCfg={} tdmLockNow={} postAngX={:.1f} postPitchUp={:.1f} camPitch={:.1f} pitchGap={:.1f} latOff={:.1f} fwdAlong={:.1f} latR={:.1f} latU={:.1f} boreYP=({:.1f},{:.1f}) haveBore={}",
-							diagFid, is1P2, diagCrosshair, tdmLockedNow, diagPostAngX, postPitchUpDeg, camPitchDeg, postPitchUpDeg - camPitchDeg, latOff, fwdAlong, latR, latU, boreYaw, borePitch, haveBore);
+						logger::info("[Ballistics:aimdiag] fid=0x{:08X} 1P={} crosshairCfg={} tdmLockNow={} postAngX={:.1f} postPitchUp={:.1f} camPitch={:.1f} pitchGap={:.1f} latOff={:.1f} fwdAlong={:.1f} latR={:.1f} latU={:.1f} boreYP=({:.1f},{:.1f}) haveBore={} boreVec=({:.3f},{:.3f},{:.3f})",
+							diagFid, is1P2, diagCrosshair, tdmLockedNow, diagPostAngX, postPitchUpDeg, camPitchDeg, postPitchUpDeg - camPitchDeg, latOff, fwdAlong, latR, latU, boreYaw, borePitch, haveBore, boreVec.x, boreVec.y, boreVec.z);
 					});
 				}
 			}
