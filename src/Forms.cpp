@@ -192,6 +192,7 @@ namespace Gunslinger
 		weapEmbermill = Lookup<RE::TESObjectWEAP>(dh, 0x0BD7);
 		weapHushlockPistol = Lookup<RE::TESObjectWEAP>(dh, 0x0C3A);
 		weapShadowmarkCarbine = Lookup<RE::TESObjectWEAP>(dh, 0x0C3B);
+	weapReconifex = Lookup<RE::TESObjectWEAP>(dh, 0x0C60);
 		weapSithisBreath = Lookup<RE::TESObjectWEAP>(dh, 0x0C3C);
 		weapRosemary = Lookup<RE::TESObjectWEAP>(dh, 0x088E);
 		weapMortarHeart = Lookup<RE::TESObjectWEAP>(dh, 0x0B43);
@@ -205,6 +206,7 @@ namespace Gunslinger
 		projTonalLance = Lookup<RE::BGSProjectile>(dh, 0x0BF8);
 		projTonalOverload = Lookup<RE::BGSProjectile>(dh, 0x0BF9);
 		projSilentSubsonic = Lookup<RE::BGSProjectile>(dh, 0x0C39);
+	projReconGold = Lookup<RE::BGSProjectile>(dh, 0x0C63);
 		projJezzailFast = Lookup<RE::BGSProjectile>(dh, 0x0C4D);
 		spGildedMark = Lookup<RE::SpellItem>(dh, 0x0BF2);
 		efGildedMark = Lookup<RE::EffectSetting>(dh, 0x0BF3);
@@ -248,6 +250,7 @@ namespace Gunslinger
 		addAuto(0x0BD4, 0.16f, 7);                                // Trinity Breaker (7-barrel feed, Sunder on every hit)
 		addAuto(0x0BD0, 0.33f, 0x7FFFFFFF);                       // Alchemist's Maw (single glob per 0.33s; rate cut from 30/s 2026-12-10)
 		addAuto(0x0BD7, 0.25f, 0x7FFFFFFF, sndGatlingWindDown);   // Embermill (spin-up furnace rifle)
+	addAuto(0x0C60, 0.33f, 0x7FFFFFFF);                       // Reconifex (auto mode only; single-heavy gated in AutoLoader)
 
 		loaded = kwPistol && kwRifle && kwShotgun && kwHeavy && skillLevel;
 		logger::info("Resolved Gunslinger.esp forms: loaded={}, autoLoaders={}", loaded, autoLoaders.size());

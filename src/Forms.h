@@ -210,6 +210,7 @@ namespace Gunslinger
 		RE::TESObjectWEAP* weapSithisBreath{ nullptr };
 		RE::TESObjectWEAP* weapRosemary{ nullptr };
 		RE::TESObjectWEAP* weapMortarHeart{ nullptr };
+		RE::TESObjectWEAP* weapReconifex{ nullptr };
 
 		// v4.0 projectiles / spells / items
 		RE::BGSProjectile*          projAlchFlame{ nullptr };
@@ -222,6 +223,7 @@ namespace Gunslinger
 		RE::BGSProjectile*          projTonalOverload{ nullptr };
 		RE::BGSProjectile*          projSilentSubsonic{ nullptr };
 		RE::BGSProjectile*          projJezzailFast{ nullptr };
+		RE::BGSProjectile*          projReconGold{ nullptr };
 		RE::SpellItem*              spGildedMark{ nullptr };
 		RE::EffectSetting*          efGildedMark{ nullptr };
 		RE::SpellItem*              spTonalChain{ nullptr };

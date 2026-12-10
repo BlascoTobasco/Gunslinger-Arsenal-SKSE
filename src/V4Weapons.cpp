@@ -17,6 +17,12 @@ namespace Gunslinger
 			std::chrono::steady_clock::time_point alchBashStart{};
 			std::chrono::steady_clock::time_point lastGlowSync{};
 
+			// 8. Reconifex: 0 = Automatic repeater, 1 = Single gold slug (hold bash >= 0.35s to switch)
+			int                                   reconMode{ 0 };
+			bool                                  reconBashHolding{ false };
+			bool                                  reconBashSwitched{ false };
+			std::chrono::steady_clock::time_point reconBashStart{};
+
 			// 2. Gilded Sovereign: per-target opening salvo cooldown + draw window
 			std::unordered_map<RE::FormID, std::chrono::steady_clock::time_point> gildedLastHit;
 
@@ -120,6 +126,20 @@ namespace Gunslinger
 		return g_v4.alchMode;
 	}
 
+	int V4Weapons::GetReconMode()
+	{
+		std::scoped_lock lk(g_v4.mutex);
+		return g_v4.reconMode;
+	}
+
+	bool V4Weapons::ReconAutoAllowed(const RE::TESObjectWEAP* a_weap)
+	{
+		if (a_weap != Forms::Get().weapReconifex) {
+			return true;
+		}
+		return GetReconMode() == 0;
+	}
+
 	void V4Weapons::ResetState()
 	{
 		std::scoped_lock lk(g_v4.mutex);
@@ -127,6 +147,10 @@ namespace Gunslinger
 		g_v4.alchBashHolding = false;
 		g_v4.alchBashSwitched = false;
 		g_v4.alchBashStart = {};
+		g_v4.reconMode = 0;
+		g_v4.reconBashHolding = false;
+		g_v4.reconBashSwitched = false;
+		g_v4.reconBashStart = {};
 		g_v4.lastGlowSync = {};
 		g_v4.gildedLastHit.clear();
 		g_v4.tonalHolding = false;
@@ -152,12 +176,15 @@ namespace Gunslinger
 		const auto now = std::chrono::steady_clock::now();
 		bool playTonalReady = false;
 		bool alchDidSwitch = false;
+		bool reconDidSwitch = false;
 		bool syncMawGlow = false;
 		int  curAlchMode = 0;
+		int  curReconMode = 0;
 
 		auto* eq = a_player->GetEquippedObject(false);
 		auto* eqWeap = eq ? eq->As<RE::TESObjectWEAP>() : nullptr;
 		const bool holdingMaw = (eqWeap == f.weapAlchemistsMaw) && a_player->AsActorState() && a_player->AsActorState()->IsWeaponDrawn();
+		const bool holdingRecon = (eqWeap == f.weapReconifex) && a_player->AsActorState() && a_player->AsActorState()->IsWeaponDrawn();
 
 		{
 			std::scoped_lock lk(g_v4.mutex);
@@ -176,6 +203,19 @@ namespace Gunslinger
 				}
 			}
 			curAlchMode = g_v4.alchMode;
+
+			// Reconifex hold-bash (>= 0.35s) fire-mode toggle: 0 = Automatic, 1 = Single gold slug
+			if (g_v4.reconBashHolding) {
+				if (!holdingRecon) {
+					g_v4.reconBashHolding = false;
+					g_v4.reconBashSwitched = false;
+				} else if (!g_v4.reconBashSwitched && ElapsedSec(g_v4.reconBashStart, now) >= 0.35f) {
+					g_v4.reconBashSwitched = true;
+					g_v4.reconMode = (g_v4.reconMode + 1) % 2;
+					reconDidSwitch = true;
+				}
+			}
+			curReconMode = g_v4.reconMode;
 
 			// Periodic live glow sync (handles 1P<->3P switch, draw/sheathe, reload)
 			if (holdingMaw && !syncMawGlow && ElapsedSec(g_v4.lastGlowSync, now) >= 0.35f) {
@@ -208,6 +248,14 @@ namespace Gunslinger
 			};
 			PlaySnd(f.sndGoldfingerCharge);
 			RE::SendHUDMessage::ShowHUDMessage(kModeNames[curAlchMode]);
+		}
+		if (reconDidSwitch) {
+			static constexpr const char* kReconNames[2] = {
+				"Reconifex: Automatic Repeater",
+				"Reconifex: Single Gold Slug"
+			};
+			PlaySnd(f.sndGoldfingerCharge);
+			RE::SendHUDMessage::ShowHUDMessage(kReconNames[curReconMode]);
 		}
 		if (syncMawGlow) {
 			ApplyMawGlow(a_player, curAlchMode);
@@ -253,6 +301,32 @@ namespace Gunslinger
 						doNormalBash = !g_v4.alchBashSwitched;
 						g_v4.alchBashHolding = false;
 						g_v4.alchBashSwitched = false;
+					}
+				}
+				if (doNormalBash) {
+					a_player->NotifyAnimationGraph("bashStart");
+				}
+				return true;
+			}
+		}
+
+		// Reconifex: tap Left Attack (< 0.35s) = normal bash; hold >= 0.35s = switch Automatic/Single
+		if (weap == f.weapReconifex && a_userEvent == ue->leftAttack) {
+			const auto now = std::chrono::steady_clock::now();
+			if (a_isDown) {
+				std::scoped_lock lk(g_v4.mutex);
+				g_v4.reconBashHolding = true;
+				g_v4.reconBashSwitched = false;
+				g_v4.reconBashStart = now;
+				return true; // Wait for release (<0.35s -> bash) or hold (>=0.35s -> fire-mode switch)
+			} else {
+				bool doNormalBash = false;
+				{
+					std::scoped_lock lk(g_v4.mutex);
+					if (g_v4.reconBashHolding) {
+						doNormalBash = !g_v4.reconBashSwitched;
+						g_v4.reconBashHolding = false;
+						g_v4.reconBashSwitched = false;
 					}
 				}
 				if (doNormalBash) {
@@ -382,6 +456,14 @@ namespace Gunslinger
 			return 0;
 		}
 
+		// Reconifex: single-shot mode swaps to the gold slug projectile (automatic mode keeps Rifle Bullet)
+		if (a_weap == f.weapReconifex) {
+			if (GetReconMode() == 1 && f.projReconGold) {
+				a_data.projectileBase = f.projReconGold;
+			}
+			return 0;
+		}
+
 		// Shadowmark Carbine: swap standard Rifle Bullet projectile to truly silent subsonic projectile (SoundLevel 0)
 		if (a_weap == f.weapShadowmarkCarbine) {
 			if (f.projSilentSubsonic) {
@@ -406,6 +488,14 @@ namespace Gunslinger
 		const RE::FormID      vid = a_victim->GetFormID();
 		const RE::ActorHandle vHandle = a_victim->GetHandle();
 		const float           curHP = a_victim->AsActorValueOwner() ? a_victim->AsActorValueOwner()->GetActorValue(RE::ActorValue::kHealth) : 9999.0f;
+
+		// Reconifex single mode: triple damage per slug (mode read at hit time, Maw precedent)
+		if (a_weap == f.weapReconifex) {
+			if (GetReconMode() == 1) {
+				a_damage *= 3.0f;
+			}
+			return;
+		}
 
 		// 0. Alchemist's Maw: impact DoT from the active tank mode. Ground pools removed
 		// 2026-12-10 (sustained PlacedObject hazard placement correlated with the heap-

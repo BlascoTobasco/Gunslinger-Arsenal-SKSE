@@ -361,7 +361,12 @@ namespace Gunslinger
 							if (g_feed.feeding) {
 								g_feed.timer -= a_delta;
 								if (g_feed.timer <= 0.0f) {
-									if (g_feed.roundsLeft > 0) {
+									if (autoCfg->weapon == f.weapReconifex && !V4Weapons::ReconAutoAllowed(autoCfg->weapon)) {
+										// Reconifex switched to single mode mid-hold: stop feeding
+										// silently (no attackStop/clear; native release fires the slug)
+										g_feed.feeding = false;
+										g_feed.autoActive = false;
+									} else if (g_feed.roundsLeft > 0) {
 										float nextInterval = autoCfg->interval;
 										bool  allowFire = true;
 										if (autoCfg->weapon == f.weapEmbermill) {
@@ -513,6 +518,10 @@ namespace Gunslinger
 
 		const auto* autoCfg = f.FindAutoLoader(weap);
 		if (!autoCfg) {
+			return false;
+		}
+		// Reconifex single (heavy) mode: do not arm the autoloader; native tap shot only
+		if (!V4Weapons::ReconAutoAllowed(weap)) {
 			return false;
 		}
 

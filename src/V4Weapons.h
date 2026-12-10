@@ -8,6 +8,9 @@ namespace Gunslinger
 		static void ResetState();
 		static void Update(RE::PlayerCharacter* a_player, float a_delta);
 		static int  GetAlchemistMode();
+		static int  GetReconMode();
+		// AutoLoader gate: Reconifex single (heavy) mode feeds nothing; native tap shot only
+		static bool ReconAutoAllowed(const RE::TESObjectWEAP* a_weap);
 
 		// Called from Trigger AttackBlockProcessButtonHook (main thread)
 		// Returns true if input was consumed (e.g. Alchemist's Maw bash-to-cycle-mode)

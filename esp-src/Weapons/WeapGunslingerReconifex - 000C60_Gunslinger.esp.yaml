@@ -1,0 +1,47 @@
+FormKey: 000C60:Gunslinger.esp
+EditorID: WeapGunslingerReconifex
+ObjectBounds:
+  First: -8, -44, -6
+  Second: 8, 44, 19
+Name:
+  TargetLanguage: English
+  Value: Reconifex
+Model:
+  File: Weapons\Gunslinger\Rifles\GS_Reconifex.nif
+EquipmentType: 013F45:Skyrim.esm
+BlockBashImpact: 0193C6:Skyrim.esm
+AlternateBlockMaterial: 0774B6:Skyrim.esm
+Keywords:
+- 000805:Gunslinger.esp
+- 01E715:Skyrim.esm
+- 0937A4:Skyrim.esm
+Description:
+  TargetLanguage: English
+  Value: "Coil-caged siege rifle. Hold bash to switch fire modes: automatic repeater, or single devastating gold slug at triple damage."
+FirstPersonModel: 000C61:Gunslinger.esp
+AttackSound: 000C62:Gunslinger.esp
+AttackSound2D: 000C62:Gunslinger.esp
+AttackFailSound: 03C730:Skyrim.esm
+EquipSound: 03DE2C:Skyrim.esm
+UnequipSound: 03DE2D:Skyrim.esm
+BasicStats:
+  Value: 1800
+  Weight: 6
+  Damage: 24
+Data:
+  AnimationType: Crossbow
+  Unused: 0x000000
+  Speed: 1
+  Reach: 1.3
+  NumProjectiles: 1
+  AnimationAttackMult: 1
+  Unknown2: 1065353216
+  Unknown3: 0x000000000000000000000000
+Critical:
+  Unused: 21
+  PercentMult: 1
+  Flags:
+  - OnDeath
+  Unused2: 0x000000
+  Unused3: 1
+DetectionSoundLevel: Loud
