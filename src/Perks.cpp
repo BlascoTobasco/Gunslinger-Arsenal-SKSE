@@ -174,6 +174,14 @@ namespace Gunslinger
 			a_outKnockdown = false;
 			a_outFollowupMark = nullptr;
 
+			// Overwatch is a RIDER (knockdown + consumes the 3 s stand-still charge) that applies whenever it is
+			// armed, even when a stronger damage tier below wins the single-winner choice (v4.1).
+			const bool overwatchArmed = a_fam == GunFamily::Rifle && f.pkOverwatch && a_pl->HasPerk(f.pkOverwatch) && a_stationary;
+			if (overwatchArmed) {
+				a_outKnockdown = true;
+				g_state.lastMoveTime = a_now;  // consume: fresh 3s stationary required before next proc
+			}
+
 			const bool deadPair = a_leftHand
 				? (g_state.lastTgtRight == a_tgt->GetFormID() && ElapsedSec(g_state.lastTimeRight, a_now) <= 1.5f)
 				: (g_state.lastTgtLeft == a_tgt->GetFormID() && ElapsedSec(g_state.lastTimeLeft, a_now) <= 1.5f);
@@ -198,9 +206,7 @@ namespace Gunslinger
 			}
 
 			// 100%
-			if (a_fam == GunFamily::Rifle && f.pkOverwatch && a_pl->HasPerk(f.pkOverwatch) && a_stationary) {
-				a_outKnockdown = true;
-				g_state.lastMoveTime = a_now;  // consume: fresh 3s stationary required before next proc
+			if (overwatchArmed) {
 				return 1.00f;
 			}
 			if (a_fam == GunFamily::Pistol && f.pkDeadMan && a_pl->HasPerk(f.pkDeadMan) && a_akimbo && deadPair) {
@@ -233,7 +239,7 @@ namespace Gunslinger
 				}
 			}
 			if (a_fam == GunFamily::Rifle && f.pkSteady3 && a_pl->HasPerk(f.pkSteady3) && a_stationary) {
-				g_state.lastMoveTime = a_now;  // consume (see Overwatch)
+				// not consumed: "standing still for 3s adds +50%" holds for every shot while you stay still (v4.1)
 				return 0.50f;
 			}
 			if (a_fam == GunFamily::Rifle && g_state.chamberReady) {
@@ -246,6 +252,72 @@ namespace Gunslinger
 			}
 
 			return 0.0f;
+		}
+
+		// Position-based AoE perks (Shockwave / No Witnesses / Crater). They only need the victim's
+		// POSITION, so they also run when the victim died from the hit (v4.1: a killing blow used to
+		// skip them, which made No Witnesses -- it needs an enemy under 20% health -- almost never fire).
+		void ApplyAreaPerks(RE::PlayerCharacter* a_pl, GunFamily a_fam, RE::Actor* a_tgt, float a_dist, float a_hpPct, std::int32_t a_heavyStacks)
+		{
+			const auto& f = Forms::Get();
+			// Every hostile to the player within radius of a centre point. Handles are copied first so a
+			// cast that changes the process list cannot invalidate the iteration.
+			auto forEachHostileNear = [&](const RE::NiPoint3& centre, float radius, auto&& fn) {
+				if (auto* plists = RE::ProcessLists::GetSingleton()) {
+					std::vector<RE::ActorHandle> handles(plists->highActorHandles.begin(), plists->highActorHandles.end());
+					for (auto& ah : handles) {
+						auto  optr = ah.get();
+						auto* other = optr.get();
+						if (!other || other == a_pl || other->IsDead()) continue;
+						if (!other->IsHostileToActor(a_pl)) continue;
+						if (other->GetPosition().GetDistance(centre) > radius) continue;
+						fn(other);
+					}
+				}
+			};
+			const float shockRange = (f.pkShock2 && a_pl->HasPerk(f.pkShock2)) ? 300.0f : 200.0f;
+			if (a_fam == GunFamily::Shotgun && f.pkShock1 && a_pl->HasPerk(f.pkShock1) && a_dist <= shockRange) {
+				static std::atomic<int> s_shockLog{ 0 };
+				if (s_shockLog.fetch_add(1) < 25) {
+					logger::info("[Perks] Shockwave proc victim=0x{:08X} range={:.0f} victimDead={}", a_tgt->GetFormID(), shockRange, a_tgt->IsDead());
+				}
+				const auto centre = a_tgt->GetPosition();
+				const bool shock3 = f.pkShock3 && a_pl->HasPerk(f.pkShock3);
+				forEachHostileNear(centre, shockRange, [&](RE::Actor* other) {
+					if (shock3 && other->GetPosition().GetDistance(centre) <= 150.0f) {
+						Perks::Knockdown(a_pl, a_fam, other);
+					} else {
+						Perks::CastOn(f.spStaggerSingle, other, a_pl);
+					}
+				});
+			}
+			if (a_fam == GunFamily::Shotgun && f.pkNoWitnesses && a_pl->HasPerk(f.pkNoWitnesses) && a_hpPct < 0.20f) {
+				static std::atomic<int> s_fearLog{ 0 };
+				if (s_fearLog.fetch_add(1) < 25) {
+					logger::info("[Perks] No Witnesses proc victim=0x{:08X} victimDead={}", a_tgt->GetFormID(), a_tgt->IsDead());
+				}
+				const auto centre = a_tgt->GetPosition();
+				forEachHostileNear(centre, 400.0f, [&](RE::Actor* other) {
+					Perks::CastOn(f.spFear400, other, a_pl);
+				});
+			}
+			if (a_fam == GunFamily::Heavy && a_heavyStacks >= 10 && f.pkCrater1 && a_pl->HasPerk(f.pkCrater1)) {
+				static std::atomic<int> s_craterLog{ 0 };
+				if (s_craterLog.fetch_add(1) < 25) {
+					logger::info("[Perks] Crater proc victim=0x{:08X} stacks={} victimDead={}", a_tgt->GetFormID(), a_heavyStacks, a_tgt->IsDead());
+				}
+				const auto centre = a_tgt->GetPosition();
+				const bool crater3 = f.pkCrater3 && a_pl->HasPerk(f.pkCrater3);
+				const bool crater2 = f.pkCrater2 && a_pl->HasPerk(f.pkCrater2);
+				const float craterRange = (crater3 || crater2) ? 300.0f : 200.0f;
+				forEachHostileNear(centre, craterRange, [&](RE::Actor* other) {
+					if (crater3 && other->GetPosition().GetDistance(centre) <= 150.0f) {
+						Perks::Knockdown(a_pl, a_fam, other);
+					} else {
+						Perks::CastOn(f.spStaggerSingle, other, a_pl);
+					}
+				});
+			}
 		}
 
 		void ApplyControlAndRounds(RE::PlayerCharacter* a_pl, GunFamily a_fam, RE::Actor* a_tgt, float a_dist, float a_hpPct,
@@ -323,69 +395,12 @@ namespace Gunslinger
 					}
 				}
 			}
-			// Enumeration helper for the AoE perks below: every hostile to the player within
-			// radius of a centre point (Coup III / Breach III precedent). Spell-Area radii in
-			// feet around the victim understated the claimed 200/300/400u, hence exact units here.
-			auto forEachHostileNear = [&](const RE::NiPoint3& centre, float radius, auto&& fn) {
-				if (auto* plists = RE::ProcessLists::GetSingleton()) {
-					for (auto& ah : plists->highActorHandles) {
-						auto  optr = ah.get();
-						auto* other = optr.get();
-						if (!other || other == a_pl || other->IsDead()) continue;
-						if (!other->IsHostileToActor(a_pl)) continue;
-						if (other->GetPosition().GetDistance(centre) > radius) continue;
-						fn(other);
-					}
-				}
-			};
-			const float shockRange = (f.pkShock2 && a_pl->HasPerk(f.pkShock2)) ? 300.0f : 200.0f;
-			if (a_fam == GunFamily::Shotgun && f.pkShock1 && a_pl->HasPerk(f.pkShock1) && a_dist <= shockRange) {
-				static std::atomic<int> s_shockLog{ 0 };
-				if (s_shockLog.fetch_add(1) < 25) {
-					logger::info("[Perks] Shockwave proc victim=0x{:08X} range={:.0f}", a_tgt->GetFormID(), shockRange);
-				}
-				const auto centre = a_tgt->GetPosition();
-				const bool shock3 = f.pkShock3 && a_pl->HasPerk(f.pkShock3);
-				forEachHostileNear(centre, shockRange, [&](RE::Actor* other) {
-					if (shock3 && other->GetPosition().GetDistance(centre) <= 150.0f) {
-						Perks::Knockdown(a_pl, a_fam, other);
-					} else {
-						Perks::CastOn(f.spStaggerSingle, other, a_pl);
-					}
-				});
-			}
+			ApplyAreaPerks(a_pl, a_fam, a_tgt, a_dist, a_hpPct, a_heavyStacks);
 			if (a_fam == GunFamily::Shotgun && f.pkDouble3 && a_pl->HasPerk(f.pkDouble3) && a_shotIndex >= 3) {
 				Perks::Knockdown(a_pl, a_fam, a_tgt);
 			}
-			if (a_fam == GunFamily::Shotgun && f.pkNoWitnesses && a_pl->HasPerk(f.pkNoWitnesses) && a_hpPct < 0.20f) {
-				static std::atomic<int> s_fearLog{ 0 };
-				if (s_fearLog.fetch_add(1) < 25) {
-					logger::info("[Perks] No Witnesses proc victim=0x{:08X}", a_tgt->GetFormID());
-				}
-				const auto centre = a_tgt->GetPosition();
-				forEachHostileNear(centre, 400.0f, [&](RE::Actor* other) {
-					Perks::CastOn(f.spFear400, other, a_pl);
-				});
-			}
 			if (a_fam == GunFamily::Rifle && f.pkCold3 && a_pl->HasPerk(f.pkCold3) && !a_detected) {
 				Perks::CastOn(f.spStaggerSingle, a_tgt, a_pl);
-			}
-			if (a_fam == GunFamily::Heavy && a_heavyStacks >= 10 && f.pkCrater1 && a_pl->HasPerk(f.pkCrater1)) {
-				static std::atomic<int> s_craterLog{ 0 };
-				if (s_craterLog.fetch_add(1) < 25) {
-					logger::info("[Perks] Crater proc victim=0x{:08X} stacks={}", a_tgt->GetFormID(), a_heavyStacks);
-				}
-				const auto centre = a_tgt->GetPosition();
-				const bool crater3 = f.pkCrater3 && a_pl->HasPerk(f.pkCrater3);
-				const bool crater2 = f.pkCrater2 && a_pl->HasPerk(f.pkCrater2);
-				const float craterRange = (crater3 || crater2) ? 300.0f : 200.0f;
-				forEachHostileNear(centre, craterRange, [&](RE::Actor* other) {
-					if (crater3 && other->GetPosition().GetDistance(centre) <= 150.0f) {
-						Perks::Knockdown(a_pl, a_fam, other);
-					} else {
-						Perks::CastOn(f.spStaggerSingle, other, a_pl);
-					}
-				});
 			}
 			if (a_fam == GunFamily::Heavy && f.pkOverpressure && a_pl->HasPerk(f.pkOverpressure)) {
 				const auto cap = StackCap(a_pl);
@@ -461,6 +476,7 @@ namespace Gunslinger
 				auto* pl = RE::PlayerCharacter::GetSingleton();
 
 				bool            postEffects = false;
+				bool            postCounted = true;  // shotgun: only the counted (first) pellet runs post-effects
 				bool            coupLethal = false;
 				RE::NiPoint3    coupVictimPos{};
 				RE::Actor*      victim = nullptr;
@@ -539,6 +555,7 @@ namespace Gunslinger
 								coupVictimPos = victim->GetPosition();
 							}
 							postEffects = true;
+							postCounted = countedHit;
 						}
 					}
 				}
@@ -568,7 +585,7 @@ namespace Gunslinger
 					}
 				}
 				const bool res = func(a_this, a_data);
-				if (postEffects && victim) {  // queue even on synchronous kill: Coup III branch needs the dead victim; other branches guard on alive inside the task
+				if (postEffects && victim && (fam != GunFamily::Shotgun || postCounted)) {  // queue even on synchronous kill: Coup III branch needs the dead victim; other branches guard on alive inside the task
 					const RE::ActorHandle victimHandle = victim->GetHandle();
 					if (auto* tasks = SKSE::GetTaskInterface()) {
 						tasks->AddTask([victimHandle, fam, dist, hpPct, akimbo, fresh, detected, leftHand, hStacks, sIdx, knockdown, followupMark, now, coupLethal, coupVictimPos]() {
@@ -595,7 +612,12 @@ namespace Gunslinger
 									}
 								}
 							}
-							if (!tgt || tgt->IsDead()) {
+							if (!tgt) {
+								return;
+							}
+							if (tgt->IsDead()) {
+								// Killing blow: victim-specific effects are moot but the position-based AoE perks still apply
+								ApplyAreaPerks(p, fam, tgt, dist, hpPct, hStacks);
 								return;
 							}
 							if (knockdown) {
@@ -713,14 +735,18 @@ namespace Gunslinger
 						a_damage *= mult;
 						V4Weapons::OnWeaponHit(pl, weap, a_this, a_damage, dist, false);
 
-						if (!a_this->IsDead()) {
+						if (!a_this->IsDead() && (fam != GunFamily::Shotgun || countedHit)) {
 							const RE::ActorHandle victimHandle = a_this->GetHandle();
 							if (auto* tasks = SKSE::GetTaskInterface()) {
 								tasks->AddTask([victimHandle, fam, dist, hpPct, fresh, detected, hStacks, sIdx, knockdown, now]() {
 									auto* p = RE::PlayerCharacter::GetSingleton();
 									auto  tgtPtr = victimHandle.get();
 									auto* tgt = tgtPtr.get();
-									if (!p || !tgt || tgt->IsDead()) {
+									if (!p || !tgt) {
+										return;
+									}
+									if (tgt->IsDead()) {
+										ApplyAreaPerks(p, fam, tgt, dist, hpPct, hStacks);
 										return;
 									}
 									if (knockdown) {
