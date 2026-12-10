@@ -61,7 +61,6 @@ namespace
 					}
 				};
 				grantSpell(f.powerRoundSwap, "RoundSwap power");
-				grantSpell(f.spDiagProbe, "DiagProbe ability (temp)");
 			}
 			break;
 		default:

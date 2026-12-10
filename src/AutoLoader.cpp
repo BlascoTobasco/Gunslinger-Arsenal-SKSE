@@ -210,10 +210,6 @@ namespace Gunslinger
 					return RE::BSEventNotifyControl::kContinue;
 				}
 				const std::string_view tag = a_event->tag.data() ? a_event->tag.data() : "";
-				static std::atomic<int> s_animProbe{ 0 };
-				if (s_animProbe.fetch_add(1) < 25) {
-					logger::info("[Probe] AnimEvent tid={} tag={}", GetCurrentThreadId(), tag);
-				}
 				Trigger::OnAnimEvent(tag);
 				if (tag == "FootLeft" || tag == "FootRight" || tag == "JumpUp") {
 					Perks::OnPlayerMoved();
@@ -289,10 +285,6 @@ namespace Gunslinger
 					if (f.powerRoundSwap && !pl->HasSpell(f.powerRoundSwap)) {
 						pl->AddSpell(f.powerRoundSwap);
 						logger::info("[GS] granted RoundSwap power (deferred retry)");
-					}
-					if (f.spDiagProbe && !pl->HasSpell(f.spDiagProbe)) {
-						pl->AddSpell(f.spDiagProbe);
-						logger::info("[GS] granted DiagProbe ability (deferred retry, temp)");
 					}
 				}
 				if (cfg.bCrosshairAimCorrection) {

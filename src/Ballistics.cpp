@@ -26,14 +26,11 @@ namespace Gunslinger
 			bool enforce{ false };
 			bool isPrimary{ false };
 			std::uint8_t ticks{ 0 };
-			bool loggedImpact{ false };
 			bool snapFix{ false };  // v5: cancel engine +Y init advance at ticks 1-2 (position only)
 		};
 
 		std::mutex                                        g_trajMutex;
 		std::unordered_map<RE::FormID, DesiredTrajectory> g_desiredTraj;
-		std::uint32_t                                     g_tdmLogCount{ 0 };
-		std::uint32_t                                     g_freeLogCount{ 0 };
 		std::atomic<float>                                g_crosshairNormX{ 0.5f };
 		std::atomic<float>                                g_crosshairNormY{ 0.5f };
 		std::atomic<float>                                g_crosshairRawX{ 0.0f };
@@ -56,7 +53,7 @@ namespace Gunslinger
 			if (g_desiredTraj.size() > 1024) {
 				g_desiredTraj.clear();
 			}
-			g_desiredTraj[a_id] = { a_origin, a_aimPoint, a_angleX, a_angleZ, a_zeroGrav, a_tdmLocked, a_enforce, a_isPrimary, 0, false, a_snapFix };
+			g_desiredTraj[a_id] = { a_origin, a_aimPoint, a_angleX, a_angleZ, a_zeroGrav, a_tdmLocked, a_enforce, a_isPrimary, 0, a_snapFix };
 		}
 
 		void EraseDesiredTrajectory(RE::FormID a_id)
@@ -316,94 +313,11 @@ namespace Gunslinger
 					snappedOrigin = true;
 				}
 			}
-			// v3 diagnostic (2026-12-10): tick-1/2 pre-update velocity. Launch-time
-			// postVel reads 0 (velocity initializes in/after first UpdateImpl), and
-			// flight direction is two-state (parallel vs engine-converged) — this log
-			// shows where the divergence appears. preAng values are already degrees.
-			if (a_outTick == 1 || a_outTick == 2) {
-				static std::atomic<int> s_velPreLog{ 0 };
-				if (s_velPreLog.fetch_add(1) < 120) {
-					const float spdPre = preVel.Length();
-					float       yawZPre = std::atan2(preVel.x, preVel.y) * (180.0f / std::numbers::pi_v<float>);
-					if (yawZPre < 0.0f) {
-						yawZPre += 360.0f;
-					}
-					const float pitchUpPre = (spdPre > 1.0f) ? std::asin(std::clamp(preVel.z / spdPre, -1.0f, 1.0f)) * (180.0f / std::numbers::pi_v<float>) : 0.0f;
-					logger::info("[Ballistics:velPre] fid=0x{:08X} tick={} velYawZ={:.2f} velPitchUp={:.2f} spd={:.0f} preAng=({:.2f},{:.2f}) distMoved={:.1f} enforce={} tdm={}",
-						a_proj->GetFormID(), static_cast<int>(a_outTick), yawZPre, pitchUpPre, spdPre, preAngX, preAngZ, preDist, a_outTraj.enforce, a_outTraj.tdmLocked);
-				}
-			}
 			(void)snappedOrigin;
+			(void)preVel;
+			(void)preAngX;
+			(void)preAngZ;
 			return true;
-		}
-
-		void PostUpdateCheck(RE::Projectile* a_proj, const DesiredTrajectory& a_traj, std::uint8_t a_tick)
-		{
-			if (!a_proj) {
-				return;
-			}
-			auto&      rt = a_proj->GetProjectileRuntimeData();
-			const bool hasImpact = !rt.impacts.empty();
-
-			// v3 diagnostic: post-update velocity at ticks 1-2 (after engine UpdateImpl
-			// has initialized velocity) — compare with [Ballistics:velPre] same fid.
-			if (a_tick == 1 || a_tick == 2) {
-				static std::atomic<int> s_velPostLog{ 0 };
-				if (s_velPostLog.fetch_add(1) < 120) {
-					const RE::NiPoint3& pv = rt.linearVelocity;
-					const float         spdPost = pv.Length();
-					float               yawZPost = std::atan2(pv.x, pv.y) * (180.0f / std::numbers::pi_v<float>);
-					if (yawZPost < 0.0f) {
-						yawZPost += 360.0f;
-					}
-					const float pitchUpPost = (spdPost > 1.0f) ? std::asin(std::clamp(pv.z / spdPost, -1.0f, 1.0f)) * (180.0f / std::numbers::pi_v<float>) : 0.0f;
-					logger::info("[Ballistics:velPost] fid=0x{:08X} tick={} velYawZ={:.2f} velPitchUp={:.2f} spd={:.0f} dataAng=({:.2f},{:.2f}) autoAimFlag={}",
-						a_proj->GetFormID(), static_cast<int>(a_tick), yawZPost, pitchUpPost, spdPost,
-						a_proj->data.angle.x * (180.0f / std::numbers::pi_v<float>), a_proj->data.angle.z * (180.0f / std::numbers::pi_v<float>),
-						rt.flags.any(RE::Projectile::Flags::kAutoAim));
-				}
-			}
-
-			if (hasImpact && a_traj.isPrimary) {
-				bool doLog = false;
-				{
-					std::scoped_lock lk(g_trajMutex);
-					auto             it = g_desiredTraj.find(a_proj->GetFormID());
-					if (it != g_desiredTraj.end() && !it->second.loggedImpact) {
-						g_desiredTraj.erase(it);  // consume on log: recycled FormIDs must not inherit this entry
-						doLog = true;
-					}
-				}
-				if (doLog) {
-					RE::NiPoint3 impLoc = a_proj->GetPosition();
-					RE::FormID   colId = 0;
-					std::string  colName = "world";
-					if (auto* imp = rt.impacts.front()) {
-						impLoc = imp->desiredTargetLoc;
-						if (auto ref = imp->collidee.get()) {
-							colId = ref->GetFormID();
-							if (const char* n = ref->GetName(); n && n[0]) {
-								colName = n;
-							}
-						}
-					}
-					const float      errDist = (impLoc - a_traj.aimPoint).Length();
-					const RE::FormID impFid = a_proj->GetFormID();
-					// Screen projection deferred to a main-thread task: this hook runs on
-					// BSJobs job threads, where touching WorldRootCamera races rendering.
-					if (auto* tasks = SKSE::GetTaskInterface()) {
-						tasks->AddTask([impFid, a_tick, impLoc, aimPoint = a_traj.aimPoint, errDist, colName, colId]() {
-							float sx = -1.0f, sy = -1.0f, sz = -1.0f;
-							ProjectWorldToScreen(impLoc, sx, sy, sz);
-							logger::info("[Ballistics:imp] fid=0x{:08X} t={} impPos=({:.1f},{:.1f},{:.1f}) aimPt=({:.1f},{:.1f},{:.1f}) err={:.1f} impScr=({:.3f},{:.3f}) hit='{}'(0x{:08X})",
-								impFid, a_tick,
-								impLoc.x, impLoc.y, impLoc.z,
-								aimPoint.x, aimPoint.y, aimPoint.z,
-								errDist, sx, sy, colName, colId);
-						});
-					}
-				}
-			}
 		}
 
 		struct ArrowUpdateImplHook
@@ -412,11 +326,8 @@ namespace Gunslinger
 			{
 				DesiredTrajectory traj{};
 				std::uint8_t      tick = 0;
-				const bool        tracked = PreUpdateLock(a_this, traj, tick);
+				(void)PreUpdateLock(a_this, traj, tick);
 				func(a_this, a_delta);
-				if (tracked) {
-					PostUpdateCheck(a_this, traj, tick);
-				}
 			}
 			static inline REL::Relocation<decltype(Thunk)> func;
 		};
@@ -427,11 +338,8 @@ namespace Gunslinger
 			{
 				DesiredTrajectory traj{};
 				std::uint8_t      tick = 0;
-				const bool        tracked = PreUpdateLock(a_this, traj, tick);
+				(void)PreUpdateLock(a_this, traj, tick);
 				func(a_this, a_delta);
-				if (tracked) {
-					PostUpdateCheck(a_this, traj, tick);
-				}
 			}
 			static inline REL::Relocation<decltype(Thunk)> func;
 		};
@@ -559,16 +467,6 @@ namespace Gunslinger
 								// v5: track deferred pellets/volleys for tick1/2 advance snap.
 								RecordDesiredTrajectory(extraProj->GetFormID(), w.origin, w.origin + a_dir * 1000.0f, ld.angleX, ld.angleZ, w.zeroGrav, w.tdmLocked, false, false, true);
 							}
-							const RE::FormID sid = extraProj->GetFormID();
-							if (a_isPellet) {
-								// pellet-scale registry removed (was write-only, never read)
-								static std::atomic<int> s_pelletLog{ 0 };
-								if (s_pelletLog.fetch_add(1) < 25) {
-									logger::info("[Ballistics:pellet] fid=0x{:08X} origin=({:.1f},{:.1f},{:.1f}) ang=({:.2f},{:.2f})",
-										sid, ld.origin.x, ld.origin.y, ld.origin.z,
-										ld.angleX * (180.0f / std::numbers::pi_v<float>), ld.angleZ * (180.0f / std::numbers::pi_v<float>));
-								}
-							}
 							if (w.mismatched) {
 								// mismatch registry removed (was write-only, never read)
 							}
@@ -645,8 +543,8 @@ namespace Gunslinger
 				return g_origLaunch(a_result, a_data);
 			}
 			const bool isGS = f.IsGunslingerGun(weap);
-			if (!isGS && cfg.bCrosshairAimCorrection) {
-				return g_origLaunch(a_result, a_data);  // ON-mode machinery is GS-only by design; OFF falls through for diagnostics
+			if (!isGS) {
+				return g_origLaunch(a_result, a_data);  // all Ballistics machinery is GS-only; vanilla/NPC launches untouched
 			}
 
 			const int v4VolleyExtra = V4Weapons::OnProjectileLaunch(pl, weap, a_data);
@@ -842,19 +740,6 @@ namespace Gunslinger
 					targetAngleX = convX;
 					targetAngleZ = convZ;
 					dir = toTarget;
-					static std::atomic<int> s_v5Log{ 0 };
-					if (s_v5Log.fetch_add(1) < 120) {
-						float magicDelta = -1.0f;
-						if (auto* procNow = pl->GetActorRuntimeData().currentProcess) {
-							if (auto* mnode = procNow->GetMagicNode(pl->GetBiped2())) {
-								magicDelta = (mnode->world.translate - convergeOrigin).Length();
-							}
-						}
-						logger::info("[Ballistics:v5] weap=0x{:08X} '{}' projected={} projFwd={:.1f} origin=({:.1f},{:.1f},{:.1f}) magicDelta={:.1f} origAng=({:.2f},{:.2f}) convAng=({:.2f},{:.2f}) tgtDist={:.0f}",
-							weap->GetFormID(), weap->GetName(), projected, projFwd, convergeOrigin.x, convergeOrigin.y, convergeOrigin.z, magicDelta,
-							origXDeg, origZDeg,
-							convX * (180.0f / std::numbers::pi_v<float>), convZ * (180.0f / std::numbers::pi_v<float>), toTargetDist);
-					}
 				}
 			}
 			const bool isAlchStream = (weap == f.weapAlchemistsMaw);
@@ -869,30 +754,11 @@ namespace Gunslinger
 			}
 
 			EraseDesiredTrajectory(spawned->GetFormID());  // drop any stale entry recycled onto this FormID before recording ours
-			const auto  postLaunchPos = spawned->GetPosition();
-			const auto  postLaunchVel = spawned->GetProjectileRuntimeData().linearVelocity;
-			const float postLaunchAngX = spawned->data.angle.x * (180.0f / std::numbers::pi_v<float>);
-			const float postLaunchAngZ = spawned->data.angle.z * (180.0f / std::numbers::pi_v<float>);
-
-			bool logShot = false;
-			{
-				std::scoped_lock lk(g_trajMutex);
-				if (tdmLocked) {
-					if (g_tdmLogCount < 10) {
-						++g_tdmLogCount;
-						logShot = true;
-					}
-				} else {
-					if (g_freeLogCount < 120) {
-						++g_freeLogCount;
-						logShot = true;
-					}
-				}
-			}
+			const auto postLaunchPos = spawned->GetPosition();
 
 			if (cfg.bCrosshairAimCorrection) {
 				EnforceVelocity(spawned.get(), targetAngleX, targetAngleZ, zeroGrav);
-				RecordDesiredTrajectory(spawned->GetFormID(), origin, aimPoint, targetAngleX, targetAngleZ, zeroGrav, tdmLocked, true, logShot);
+				RecordDesiredTrajectory(spawned->GetFormID(), origin, aimPoint, targetAngleX, targetAngleZ, zeroGrav, tdmLocked, true, false);
 			} else {
 				// Native Skyrim / SmoothCam / TDM aiming: do NOT override primary shot velocity or angles!
 				// Read the engine's actual launched position & direction so extra shotgun pellets / volleys
@@ -907,11 +773,9 @@ namespace Gunslinger
 					std::cos(targetAngleZ) * std::cos(targetAngleX),
 					-std::sin(targetAngleX)
 				};
-				// v5: record GS zero-grav primaries unconditionally (snap-fix coverage must
-				// not stop at the 120-shot diagnostic cap); imp-logging stays capped via
-				// isPrimary=logShot (PostUpdateCheck only logs/consumes primaries).
-				if (logShot || (isGS && zeroGrav)) {
-					RecordDesiredTrajectory(spawned->GetFormID(), origin, origin + dir * 1000.0f, targetAngleX, targetAngleZ, zeroGrav, false, false, logShot, isGS && zeroGrav);
+				// v5: record GS zero-grav primaries for the tick1/2 advance snap.
+				if (isGS && zeroGrav) {
+					RecordDesiredTrajectory(spawned->GetFormID(), origin, origin + dir * 1000.0f, targetAngleX, targetAngleZ, zeroGrav, false, false, false, true);
 				}
 			}
 
@@ -981,97 +845,6 @@ namespace Gunslinger
 				DispatchDeferredShotWork(std::move(work));
 			}
 
-			// (camera probing for diagnostics deferred to a main-thread task below)
-			if (logShot) {
-				auto*       pcam = RE::PlayerCamera::GetSingleton();
-				// wcam removed: job-thread camera reads deferred to main-thread task
-				const bool  is1P = pcam && pcam->IsInFirstPerson();
-				const float plYawDeg = pl->GetAngleZ() * (180.0f / std::numbers::pi_v<float>);
-				// aim screen projection deferred to main-thread task
-				// (ProjectWorldToScreen deferred)
-
-				// relRFU camera-frame offsets removed (job-thread camera reads deferred)
-
-				std::string pickName = "none";
-				RE::FormID  pickId = 0;
-				if (g_lastPickRef) {
-					pickId = g_lastPickRef->GetFormID();
-					if (const char* n = g_lastPickRef->GetName(); n && n[0]) {
-						pickName = n;
-					}
-				}
-				// screen/camera reads removed here (deferred to main-thread task)
-
-				logger::info("[Ballistics:launch] fid=0x{:08X} weap='{}' 1P={} arrow={} useOrigIn={} autoAimIn={} plYaw={:.1f} origAng=({:.1f},{:.1f}) wantAng=({:.1f},{:.1f}) postAng=({:.1f},{:.1f})",
-					spawned->GetFormID(), weap->GetName(), is1P, isArrow, useOrigIn, autoAimIn, plYawDeg,
-					origXDeg, origZDeg,
-					targetAngleX * (180.0f / std::numbers::pi_v<float>), targetAngleZ * (180.0f / std::numbers::pi_v<float>),
-					postLaunchAngX, postLaunchAngZ);
-				logger::info("[Ballistics:geom] fid=0x{:08X} inOrig=({:.1f},{:.1f},{:.1f}) spawnPos=({:.1f},{:.1f},{:.1f}) pull={} aimPt=({:.1f},{:.1f},{:.1f}) hitDist={:.0f} pick='{}'(0x{:08X},L={}) tdmLock={} postVel=({:.0f},{:.0f},{:.0f})",
-					spawned->GetFormID(),
-					inOrigin.x, inOrigin.y, inOrigin.z,
-					postLaunchPos.x, postLaunchPos.y, postLaunchPos.z,
-					g_lastPulledOrigin,
-					aimPoint.x, aimPoint.y, aimPoint.z,
-					hitDist, pickName, pickId, g_lastPickLayer, tdmLocked,
-					postLaunchVel.x, postLaunchVel.y, postLaunchVel.z);
-				// Camera diagnostics deferred to a main-thread task: this thunk can run
-				// on BSJobs job threads, where WindowPointToRay / camera reads race rendering.
-				if (auto* tasks = SKSE::GetTaskInterface()) {
-					const RE::FormID diagFid = spawned->GetFormID();
-					const RE::NiPoint3 diagSpawnPos = postLaunchPos;
-					const float diagPostAngX = postLaunchAngX;
-					const bool diagCrosshair = cfg.bCrosshairAimCorrection;
-					tasks->AddTask([diagFid, diagSpawnPos, diagPostAngX, diagCrosshair]() {
-						auto* pl2 = RE::PlayerCharacter::GetSingleton();
-						if (!pl2) {
-							return;
-						}
-						auto* pcam2 = RE::PlayerCamera::GetSingleton();
-						const bool is1P2 = pcam2 && pcam2->IsInFirstPerson();
-						RE::NiPoint3 camPos2{}, camFwd2{};
-						if (!Ballistics::GetCameraForward(pl2, camPos2, camFwd2)) {
-							return;
-						}
-						const RE::NiPoint3 relCam = diagSpawnPos - camPos2;
-						const float fwdAlong = relCam.Dot(camFwd2);
-						const RE::NiPoint3 latVec = relCam - camFwd2 * fwdAlong;
-						const float latOff = latVec.Length();
-						// Signed lateral/vertical spawn offset (2026-12-10 diagnostic): latOff alone
-						// is unsigned and hid left-vs-right spawn flips between shots.
-						RE::NiPoint3 camRight = camFwd2.Cross(RE::NiPoint3{ 0.0f, 0.0f, 1.0f });
-						if (camRight.Length() > 0.01f) {
-							camRight.Unitize();
-						} else {
-							camRight = { 1.0f, 0.0f, 0.0f };
-						}
-						const RE::NiPoint3 camUp = camRight.Cross(camFwd2);
-						const float latR = latVec.Dot(camRight);
-						const float latU = latVec.Dot(camUp);
-						// Weapon-node bore direction at task time (diagnostic): separates
-						// bore-aligned travel from aim-angle travel on native launches.
-						float boreYaw = 0.0f, borePitch = 0.0f;
-						bool  haveBore = false;
-						RE::NiPoint3 boreVec{};
-						if (auto* proc = pl2->GetActorRuntimeData().currentProcess) {
-							if (auto* wnode = proc->GetWeaponNode(pl2->GetBiped2())) {
-								const RE::NiPoint3 boreDir = wnode->world.rotate.GetVectorY();
-								if (boreDir.Length() > 0.5f) {
-									boreYaw = std::atan2(-boreDir.x, boreDir.y) * (180.0f / std::numbers::pi_v<float>);
-									borePitch = std::asin(std::clamp(boreDir.z, -1.0f, 1.0f)) * (180.0f / std::numbers::pi_v<float>);
-									boreVec = boreDir;
-									haveBore = true;
-								}
-							}
-						}
-						const float camPitchDeg = std::asin(std::clamp(camFwd2.z, -1.0f, 1.0f)) * (180.0f / std::numbers::pi_v<float>);
-						const float postPitchUpDeg = -diagPostAngX;  // angle.x is down-positive; camPitch is up-positive
-						const bool tdmLockedNow = g_tdmApi && g_tdmApi->GetTargetLockState();
-						logger::info("[Ballistics:aimdiag] fid=0x{:08X} 1P={} crosshairCfg={} tdmLockNow={} postAngX={:.1f} postPitchUp={:.1f} camPitch={:.1f} pitchGap={:.1f} latOff={:.1f} fwdAlong={:.1f} latR={:.1f} latU={:.1f} boreYP=({:.1f},{:.1f}) haveBore={} boreVec=({:.3f},{:.3f},{:.3f})",
-							diagFid, is1P2, diagCrosshair, tdmLockedNow, diagPostAngX, postPitchUpDeg, camPitchDeg, postPitchUpDeg - camPitchDeg, latOff, fwdAlong, latR, latU, boreYaw, borePitch, haveBore, boreVec.x, boreVec.y, boreVec.z);
-					});
-				}
-			}
 
 			return res;
 		}
@@ -1166,8 +939,6 @@ namespace Gunslinger
 	{
 		std::scoped_lock lk(g_trajMutex);
 		g_desiredTraj.clear();
-		g_tdmLogCount = 0;
-		g_freeLogCount = 0;
 		g_crosshairNormX.store(0.5f, std::memory_order_relaxed);
 		g_crosshairNormY.store(0.5f, std::memory_order_relaxed);
 	}
