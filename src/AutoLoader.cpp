@@ -85,7 +85,7 @@ namespace Gunslinger
 			return true;
 		}
 
-		void PlaySound(RE::BGSSoundDescriptorForm* a_sound)
+		void PlaySound(RE::BGSSoundDescriptorForm* a_sound, const RE::NiPoint3* a_pos = nullptr, std::uint32_t a_flags = 18)
 		{
 			if (!a_sound) {
 				return;
@@ -115,16 +115,32 @@ namespace Gunslinger
 						}
 					}
 				}
-				// Back to am->Play(descriptor) (2026-12-10): the sound-handle path
-				// reported played=true yet stayed inaudible even with the
-				// Gatling-mimicked descriptor loaded correctly (diag above).
-				// am->Play is the path proven on Gatling/Heavy Cannon; the
-				// Reconifex descriptor fields/wav now match theirs exactly.
-				const bool played = am->Play(a_sound);
+				// Engine-native playback pattern (PapyrusExtender evidence,
+				// 2026-12-10): am->Play(descriptor) creates a positional voice
+				// at the world origin with default flags -> distance-attenuated
+				// to silence beyond maxDist from origin (Gatling also silent
+				// with amPlay=true every shot). Player's own weapon sounds are
+				// played by the engine as 2D: attackSound2D + flags 18,
+				// positioned, via sound handle. Callers pass flags 18/16.
+				RE::BSSoundHandle handle{};
+				const bool        got = am->GetSoundHandle(handle, a_sound, a_flags);
+				bool              played = false;
+				bool              valid = false;
+				std::uint32_t     soundID = RE::BSSoundHandle::kInvalidID;
+				std::uint64_t     dur = 0;
+				if (got) {
+					valid = handle.IsValid();
+					soundID = handle.soundID;
+					if (a_pos) {
+						handle.SetPosition(*a_pos);
+					}
+					played = handle.Play();
+					dur = handle.GetDuration();
+				}
 				static std::atomic<int> s_playLog{ 0 };
 				if (s_playLog.fetch_add(1) < 60) {
-					logger::info("[AutoLoader:diag] PlaySound snd={:p} amPlay={}",
-						static_cast<void*>(a_sound), played);
+					logger::info("[AutoLoader:diag] PlaySound form=0x{:08X} flags={} got={} valid={} soundID={} dur={} played={}",
+						a_sound->GetFormID(), a_flags, got, valid, soundID, dur, played);
 				}
 			}
 		}
@@ -197,9 +213,9 @@ namespace Gunslinger
 			static std::atomic<int> s_diagFire{ 0 };
 			const bool              diagFire = s_diagFire.fetch_add(1) < 60;
 			if (diagFire) {
-				logger::info("[AutoLoader:diag] FireAutoRound weap='{}' ammo=0x{:08X} carried={} atkSnd={:p} failSnd={:p}",
+				logger::info("[AutoLoader:diag] FireAutoRound weap='{}' ammo=0x{:08X} carried={} atkSnd={:p} atkSnd2D={:p} failSnd={:p}",
 					a_weap->GetName(), ammo->GetFormID(), carried,
-					static_cast<void*>(a_weap->attackSound), static_cast<void*>(a_weap->attackFailSound));
+					static_cast<void*>(a_weap->attackSound), static_cast<void*>(a_weap->attackSound2D), static_cast<void*>(a_weap->attackFailSound));
 			}
 
 			RE::NiPoint3 origin = a_pl->GetPosition();
@@ -237,7 +253,13 @@ namespace Gunslinger
 				logger::info("[AutoLoader:diag] launched spawned={} then PlaySound(attackSound)", handle.get() != nullptr);
 			}
 			a_pl->RemoveItem(ammo, 1, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
-			PlaySound(a_weap->attackSound);
+			// Player's own shots: engine uses attackSound2D + flags 18 (2D,
+			// distance-independent); fall back to attackSound + flags 16.
+			if (a_weap->attackSound2D) {
+				PlaySound(a_weap->attackSound2D, &origin, 18);
+			} else {
+				PlaySound(a_weap->attackSound, &origin, 16);
+			}
 			Perks::OnShotFired(a_weap, false);
 			return true;
 		}
