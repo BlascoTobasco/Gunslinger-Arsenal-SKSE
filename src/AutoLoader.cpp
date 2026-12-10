@@ -90,7 +90,23 @@ namespace Gunslinger
 				return;
 			}
 			if (auto* am = RE::BSAudioManager::GetSingleton()) {
-				am->Play(a_sound);
+				// Sound-handle path (engine 3D playback): am->Play(descriptor) was
+				// inaudible for the new Reconifex descriptor (2026-12-10 diag:
+				// FireAutoRound reached PlaySound with valid ptr, no audio).
+				RE::BSSoundHandle handle{};
+				const bool        got = am->GetSoundHandle(handle, a_sound);
+				bool              played = false;
+				if (got) {
+					if (auto* plNow = RE::PlayerCharacter::GetSingleton()) {
+						handle.SetPosition(plNow->GetPosition());
+					}
+					played = handle.Play();
+				}
+				static std::atomic<int> s_playLog{ 0 };
+				if (s_playLog.fetch_add(1) < 60) {
+					logger::info("[AutoLoader:diag] PlaySound snd={:p} gotHandle={} played={}",
+						static_cast<void*>(a_sound), got, played);
+				}
 			}
 		}
 
