@@ -743,11 +743,38 @@ namespace Gunslinger
 			// surface point, with autoAim=false (deferred-pellet precedent) so the engine does
 			// not re-converge on top. GS Arrow primaries only, zero-gravity projectiles only,
 			// Maw excluded; staff and vanilla weapons stay native. ON mode untouched.
+			//
+			// v4 (2026-12-10, live-test addendum 22): v3 centred impacts at the picked range
+			// but tracers still spawned ~53u off-axis (latR-47/latU-24 aimed) and angled in
+			// diagonally. Vanilla spawn is ON-ray (latR+0.4/latU-2.5, fwd~44) and its 1P gun
+			// tip is likewise near-ray. In 1P only, project the spawn origin onto the aim ray
+			// at the magic node's forward distance (vanilla-style on-ray spawn, straight
+			// flight, residual convergence = pitchGap only). 3P keeps v3 convergence from
+			// the magic node (diagonal-from-gun is vanilla-normal there).
 			if (!cfg.bCrosshairAimCorrection && isGS && isArrow && zeroGrav && weap != f.weapAlchemistsMaw) {
-				const RE::NiPoint3 convergeOrigin = origin;
-				RE::NiPoint3       targetPoint{};
-				RE::NiPoint3       camFwdTmp{};
-				bool               haveTarget = Ballistics::ComputeCrosshairAimPoint(pl, convergeOrigin, targetPoint, &camFwdTmp);
+				RE::NiPoint3 convergeOrigin = origin;
+				bool         projected = false;
+				float        projFwd = -1.0f;
+				if (auto* pcamNow = RE::PlayerCamera::GetSingleton(); pcamNow && pcamNow->IsInFirstPerson()) {
+					RE::NiPoint3 camPosTmp{};
+					RE::NiPoint3 camFwdTmp2{};
+					if (Ballistics::GetCameraForward(pl, camPosTmp, camFwdTmp2)) {
+						const RE::NiPoint3 aimDirTmp{
+							std::sin(a_data.angleZ) * std::cos(a_data.angleX),
+							std::cos(a_data.angleZ) * std::cos(a_data.angleX),
+							-std::sin(a_data.angleX)
+						};
+						const float fwdAlongTmp = (convergeOrigin - camPosTmp).Dot(aimDirTmp);
+						if (fwdAlongTmp > 10.0f) {
+							convergeOrigin = camPosTmp + aimDirTmp * fwdAlongTmp;
+							projected = true;
+							projFwd = fwdAlongTmp;
+						}
+					}
+				}
+				RE::NiPoint3 targetPoint{};
+				RE::NiPoint3 camFwdTmp{};
+				bool         haveTarget = Ballistics::ComputeCrosshairAimPoint(pl, convergeOrigin, targetPoint, &camFwdTmp);
 				if (!haveTarget) {
 					RE::NiPoint3 camPosTmp{};
 					if (Ballistics::GetCameraForward(pl, camPosTmp, camFwdTmp)) {
@@ -771,16 +798,16 @@ namespace Gunslinger
 					targetAngleX = convX;
 					targetAngleZ = convZ;
 					dir = toTarget;
-					static std::atomic<int> s_v3Log{ 0 };
-					if (s_v3Log.fetch_add(1) < 120) {
+					static std::atomic<int> s_v4Log{ 0 };
+					if (s_v4Log.fetch_add(1) < 120) {
 						float magicDelta = -1.0f;
 						if (auto* procNow = pl->GetActorRuntimeData().currentProcess) {
 							if (auto* mnode = procNow->GetMagicNode(pl->GetBiped2())) {
 								magicDelta = (mnode->world.translate - convergeOrigin).Length();
 							}
 						}
-						logger::info("[Ballistics:v3] weap=0x{:08X} '{}' origin=({:.1f},{:.1f},{:.1f}) magicDelta={:.1f} origAng=({:.2f},{:.2f}) convAng=({:.2f},{:.2f}) tgtDist={:.0f}",
-							weap->GetFormID(), weap->GetName(), convergeOrigin.x, convergeOrigin.y, convergeOrigin.z, magicDelta,
+						logger::info("[Ballistics:v4] weap=0x{:08X} '{}' projected={} projFwd={:.1f} origin=({:.1f},{:.1f},{:.1f}) magicDelta={:.1f} origAng=({:.2f},{:.2f}) convAng=({:.2f},{:.2f}) tgtDist={:.0f}",
+							weap->GetFormID(), weap->GetName(), projected, projFwd, convergeOrigin.x, convergeOrigin.y, convergeOrigin.z, magicDelta,
 							origXDeg, origZDeg,
 							convX * (180.0f / std::numbers::pi_v<float>), convZ * (180.0f / std::numbers::pi_v<float>), toTargetDist);
 					}
