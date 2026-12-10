@@ -158,6 +158,15 @@ namespace Gunslinger
 				return false;
 			}
 
+			// TEMP diagnostic (auto-sound hunt 2026-12-10): capped per-shot trace
+			static std::atomic<int> s_diagFire{ 0 };
+			const bool              diagFire = s_diagFire.fetch_add(1) < 60;
+			if (diagFire) {
+				logger::info("[AutoLoader:diag] FireAutoRound weap='{}' ammo=0x{:08X} carried={} atkSnd={:p} failSnd={:p}",
+					a_weap->GetName(), ammo->GetFormID(), carried,
+					static_cast<void*>(a_weap->attackSound), static_cast<void*>(a_weap->attackFailSound));
+			}
+
 			RE::NiPoint3 origin = a_pl->GetPosition();
 			origin.z += a_pl->IsSneaking() ? 75.0f : 115.0f;
 			RE::NiAVObject* fireNode = nullptr;
@@ -189,6 +198,9 @@ namespace Gunslinger
 			RE::ProjectileHandle handle{};
 			RE::Projectile::Launch(&handle, ld);
 
+			if (diagFire) {
+				logger::info("[AutoLoader:diag] launched spawned={} then PlaySound(attackSound)", handle.get() != nullptr);
+			}
 			a_pl->RemoveItem(ammo, 1, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
 			PlaySound(a_weap->attackSound);
 			Perks::OnShotFired(a_weap, false);
