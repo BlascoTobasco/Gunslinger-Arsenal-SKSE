@@ -419,6 +419,7 @@ namespace Gunslinger
 				// Round tiers are gated by Gunsmith Kit II/III perks (Papyrus menu also gates selection)
 				if ((r == 3 || r == 4) && !(f.pkKit2 && a_pl->HasPerk(f.pkKit2))) {
 					rSpell = nullptr;
+					rExp = nullptr;  // shock round's explosion must not leak without Kit II
 				}
 				if (r >= 5 && !(f.pkKit3 && a_pl->HasPerk(f.pkKit3))) {
 					rSpell = nullptr;

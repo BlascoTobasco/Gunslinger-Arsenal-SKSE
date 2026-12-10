@@ -6,7 +6,7 @@
     "cameraRightPoint": 2
   },
   "showMenu": "Gunslinger.esp|AE6",
-  "_doc_xp": "XP maths, verified against the Custom Skills Framework source (Skill.cpp). A shot calls CustomSkills.AdvanceSkill('Gunslinging', 1.5), which grants xp = 1.5 * useMult (0.6) = 0.9. The bar fills against threshold(level) = level^fSkillUseCurve(1.95) * improveMult + improveOffset. So shots-per-level = level^1.95 * improveMult / 0.9. With improveMult 1.5 (the old value) that was 327 shots at level 15 and ~12,000 at level 90, i.e. the skill looked frozen. improveMult 0.10 gives ~22 shots at 15, ~50 at 25, ~145 at 40, ~315 at 60, ~880 at 90. To retune, change improveMult only: shots at level 15 = 218 * improveMult.",
+  "_doc_xp": "XP maths, verified against the Custom Skills Framework source (Skill.cpp). A shot calls CustomSkills.AdvanceSkill('Gunslinging', 1.5), which grants xp = 1.5 * useMult (0.6) = 0.9. The bar fills against threshold(level) = level^fSkillUseCurve(1.95) * improveMult + improveOffset. So shots-per-level = level^1.95 * improveMult / 0.9. improveMult 0.07 (v4.1; was 0.10, originally 1.5 which froze the skill) gives cumulative shots from level 15 of about 98 to level 20, 1282 to 40, 4457 to 60, 15027 to 90 and 20565 to 100. To retune, change improveMult only: shots at level 15 = 218 * improveMult.",
   "skills": [
     {
       "$schema": "https://raw.githubusercontent.com/Exit-9B/CustomSkills/main/docs/schema/skill.json",
@@ -20,7 +20,7 @@
       "experienceFormula": {
         "useMult": 0.6,
         "useOffset": 0.0,
-        "improveMult": 0.1,
+        "improveMult": 0.07,
         "improveOffset": 0.0,
         "enableXPPerRank": true
       },
