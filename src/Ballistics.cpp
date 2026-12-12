@@ -521,7 +521,6 @@ namespace Gunslinger
 				return g_origLaunch ? g_origLaunch(a_result, a_data) : a_result;
 			}
 
-			Perks::EnsureMTSlot();  // catch late slot overwrites before this shot's impact application
 			const auto& cfg = Settings::Get();
 			const auto& f = Forms::Get();
 			auto*       pl = RE::PlayerCharacter::GetSingleton();

@@ -382,7 +382,6 @@ namespace Gunslinger
 					return;
 				}
 				Trigger::Update(pl);
-				Perks::EnsureMTSlot();
 				Perks::UpdateDetectionCache();
 				V4Weapons::Update(pl, a_delta);
 				// Grant retry: PostLoadGame AddSpell can silently miss timing on some loads;

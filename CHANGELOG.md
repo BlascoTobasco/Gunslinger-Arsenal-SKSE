@@ -2,6 +2,13 @@
 
 Tracks releases and post-release bugfix intake. Newest first.
 
+## v4.1.1 (2026-12-12) — DLL-only hotfix
+
+- **Fixed:** crash on loading a save (stack overflow, `0xC00000FD`, in the `MagicTarget::AddTarget` hook) reported by two users on v4.1.0. The MT/CH "slot guard" re-asserted our vtable hooks on the first player update; when another plugin had wrapped the same slot (chaining to our hook) this created a call cycle. The slot guard is removed entirely.
+- **Hardening:** the `AddTarget` and `HandleHealthDamage` hooks drop the call and log once if re-entered more than 8 deep on one thread, so a hook cycle with another plugin can no longer overflow the stack.
+- **Log:** startup line now reports the real version.
+- No ESP or asset changes; drop `Gunslinger.dll` over v4.1.0.
+
 ## v4.1.0 (2026-12-10)
 
 - **New:** Reconifex (coil-caged siege rifle, hold-bash fire-mode switch: automatic repeater / single gold slug x3). Sold by high-level blacksmiths from level 20 (no forge recipe). Auto mode uses the Gatling Gun shot sound.
